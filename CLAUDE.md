@@ -6,7 +6,7 @@ The listing's facts (prizes, rules, judging, submission) are in the claude.ai do
 
 ## Status (Dec 6)
 
-The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept, the methodology and the architecture are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. The build plan's open decisions are Pim's; until answered, its recommendations are the working assumptions.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept, the methodology and the architecture are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 

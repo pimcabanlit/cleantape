@@ -1,7 +1,7 @@
 # Build plan
 
 How CleanTape gets from an empty repo to a Long Tail submission in the Analytics, Data & Media track. It
-lists what is already decided, what is still Pim's to decide, the order of work with a test for when each
+lists what is already decided, any question still open, the order of work with a test for when each
 task is done, the budget, the risks and their fallbacks, the judge's walkthrough and the submission
 checklist. The spike log at the end holds what was measured, with dates.
 
@@ -73,24 +73,21 @@ right (the validation set), and never gives a trade call. It shares no code or l
 | Key and tools (Dec 6) | The Analyst key is claimed and in Pim's local `.env`; the local MCP servers and the claude.ai CoinGecko connector work ([setup.md](setup.md)) |
 | Commits (Dec 6) | Authored as Pim with the Claude co-author trailer |
 | Spending needs a yes (Dec 6) | Production deploys, env var changes, database resets and any paid service need Pim's go-ahead |
+| The verdict's shape (Pim, Dec 6) | **Two plain answers, no composite score.** "Activity: mostly a few wallets / mixed / spread across many traders" and "Exit: thin / tight / deep", each with the numbers, the window and the links behind it. One score invites "should I buy?", which is the trading recipe's question, and hides which half is weak |
+| The headline signal (Pim, Dec 6) | **The measured signals, not the strategy file's Volume Integrity Waterfall.** CoinGecko flagged 1 of 1,871 sampled trades as anomalous (a $0.00000006 dust trade, Spike log, spike 1), so the waterfall's first step is nearly always zero. Trades per trader, average trade size, the share of a sample from the top 5 wallets, turnover against depth, and round-trip traders do move. The anomalous count stays as one line of evidence |
+| The front page (Pim, Dec 6) | **Today's tape with search on top:** the trending Solana pools, checked once a day. The track asks what people read and share; a daily page with a link per token is that, and it costs about 200 calls a day (Budget) |
+| Solana beyond the data (Pim, Dec 6) | **Onchain data and a read-only wallet check** (paste an address, or connect) in the plan; **a Blink that shares a token check** as the first stretch goal; **no SPL Memo "proof"**. The wallet check is useful on its own and needs no signature. A Blink must return a transaction to sign, and X only unfurls registered Blinks, so it waits for spike 9. A memo proves only that someone saved a hash, which few people would check |
+| How thresholds are set (Pim, Dec 6) | **Fixed, published thresholds, chosen and checked on the validation set** (Phase 3, task 4), with a daily cohort's spread as context only if time allows (Phase 6). Spike 2 shows why a cohort alone misleads: three very different pools all had 48 to 81% of a sample from 5 wallets |
+| Holders with no buy history (Pim, Dec 6) | **Shown apart, as "wallets that didn't buy on the market"**, with confidence lowered when they dominate, and never called insiders. On ZEREBRO, 29 of the top 40 holders have no buy history and one holds 46% of supply (Spike log, spike 3): a lock, a treasury or an exchange that CleanTape can't tell apart |
+| Look and feel (Pim, Dec 6) | **Chosen from a `ui-ux-pro-max` exploration:** two or three directions with a clickable mockup, Pim picks one, recorded in `look-and-feel.md` (Phase 1, task 1). It must look nothing like the Builder Kit recipes |
+| Repo visibility (Pim, Dec 6) | **Private until Phase 7**, then public after a full-history gitleaks scan. Pim can still post progress on X (tagging `@coingecko_api` and `@superteam`, as the listing suggests) with screenshots |
+| The demo video (Pim, Dec 6) | **Pim records and narrates; Claude writes the script, the shot list and the on-screen captions**, and rehearses the path on the live site first (Phase 7, task 3) |
+| Solana RPC (Pim, Dec 6) | **None for the plan.** Wallet balances come from Coingecko, and a read-only connect needs only the address. A Blink or anything that signs (stretch) would need one, decided then |
 
 ## Open decisions (Pim)
 
-Each one blocks the task named in "Needed by". The recommendation is what this plan assumes until Pim
-decides.
-
-| Decision | Options | Recommendation | Needed by |
-| --- | --- | --- | --- |
-| The verdict's shape | One composite score (the strategy file's 0 to 100), or two plain answers, each with its evidence and confidence | **Two plain answers.** "Activity: mostly a few wallets / mixed / spread across many traders" and "Exit: thin / tight / deep", each with the numbers, the window and the links behind it. One score invites "should I buy?", which is the trading recipe's question, and hides which half is weak | Phase 1, task 1 |
-| The headline signal | The strategy file's Volume Integrity Waterfall (headline volume minus CoinGecko's anomalous trades minus a wash estimate), or the measured signals | **The measured signals.** CoinGecko flagged 1 of 1,871 sampled trades as anomalous (a $0.00000006 dust trade, Spike log, spike 1), so the waterfall's first step is nearly always zero. Trades per trader, average trade size, the share of a sample from the top 5 wallets, turnover against depth, and round-trip traders do move. The anomalous count stays as one line of evidence | Phase 1, task 1 |
-| The front page | A search box only, or **Today's tape** (the trending Solana pools, checked once a day) with search on top | **Today's tape with search.** The track asks what people read and share; a daily page with a link per token is that, and it costs about 200 calls a day (Budget) | Phase 1, task 1 |
-| Solana beyond the data | (a) Onchain data only; (b) plus a read-only wallet check (paste an address, or connect); (c) plus a Blink that shares a token check; (d) plus an SPL Memo "proof" transaction | **(a) and (b) in the plan, (c) as the first stretch goal, (d) dropped.** The wallet check is useful on its own and needs no signature. A Blink must return a transaction to sign, and X only unfurls registered Blinks, so it waits for spike 9. A memo proves only that someone saved a hash, which few people would check | Phase 1, task 1 |
-| How thresholds are set | Fixed numbers from intuition, fixed numbers checked on the validation set, or percentiles against a daily cohort of liquid pools | **Fixed, published thresholds, chosen and checked on the validation set** (Phase 3, task 4), with the cohort's spread as context only if time allows (Phase 6). Spike 2 shows why a cohort alone misleads: three very different pools all had 48 to 81% of a sample from 5 wallets | Phase 3, task 1 |
-| Holders with no buy history | Count them in the exit test, leave them out, or show them apart | **Show them apart, as "wallets that didn't buy on the market"**, with confidence lowered when they dominate. On ZEREBRO, 29 of the top 40 holders have no buy history and one holds 46% of supply (Spike log, spike 3): a lock, a treasury or an exchange that CleanTape can't tell apart | Phase 3, task 2 |
-| Look and feel | The world the app lives in | **Chosen from a `ui-ux-pro-max` exploration**, two or three directions with a clickable mockup, Pim picks, recorded in `look-and-feel.md`. It must look nothing like the Builder Kit recipes | Phase 2, task 1 |
-| Repo visibility | Public now (build in public), or at launch | **Private until Phase 7**, then public after a full-history gitleaks scan. Pim can still post progress on X (tagging `@coingecko_api` and `@superteam`, as the listing suggests) with screenshots | Phase 7, task 2 |
-| The demo video | Who records and narrates | **Pim records and narrates; Claude writes the script, the shot list and the on-screen captions**, and rehearses the path on the live site first | Phase 7, task 3 |
-| Solana RPC | None, a public endpoint, or a free provider key | **None for the plan.** Wallet balances come from Coingecko, and a read-only connect needs only the address. A Blink or anything that signs (stretch) would need one, decided then | Phase 4, task 3 |
+None open. Pim accepted every recommendation on Dec 6, and each is now in the table above, marked
+"(Pim, Dec 6)". New questions go here, each with the options, a recommendation and the task it blocks.
 
 ## Phases
 
@@ -118,10 +115,11 @@ The rules for every phase:
 1. **Docs and decisions.** This plan, then `concept.md`, `methodology.md`, `validation.md` (the list and
    expected answers of task 2), `architecture.md`, `data-dictionary.md`, `requirements-map.md` and
    `look-and-feel.md` with a clickable mockup in `docs/mockup/`, each reviewed and merged, with
-   `CLAUDE.md` and the README pointing to them. The open decisions above are answered.
-   Done when: the PRs are merged, every open decision has Pim's answer or a dated "assumed", and
-   `CLAUDE.md` lists the docs as the source of truth.
-   Status (Dec 6): this plan is written, from the first spikes.
+   `CLAUDE.md` and the README pointing to them.
+   Done when: the PRs are merged, every open decision has Pim's answer, and `CLAUDE.md` lists the docs
+   as the source of truth.
+   Status (Dec 6): this plan is written from the first spikes (PR 1), and Pim accepted all ten of its
+   recommendations the same day (Decisions already made).
 2. **The validation set.** About 10 Solana tokens, chosen to test both answers and the false positives
    the strategy review warned about, each with its expected answer and the evidence for it (Solscan
    links to the trades, holders or liquidity events a person checked by hand), written before
