@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledMcpjsonServers": [
+    "coingecko",
+    "coingecko-docs",
+    "solana-mcp",
+    "vercel",
+    "mui-mcp"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-secrets.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.coingecko.com)",
+      "WebFetch(domain:brand.coingecko.com)",
+      "WebFetch(domain:solana.com)",
+      "WebFetch(domain:docs.dialect.to)",
+      "WebFetch(domain:llms.mui.com)",
+      "WebFetch(domain:vercel.com)",
+      "WebFetch(domain:neon.com)",
+      "Bash(node .claude/hooks/block-secrets.mjs --self-test)",
+      "Bash(cg status)",
+      "Bash(cg commands)",
+      "Bash(cg * --dry-run*)",
+      "Bash(vercel --version)",
+      "Bash(vercel ls*)",
+      "Bash(vercel inspect *)",
+      "Bash(vercel logs *)",
+      "Bash(vercel env ls*)",
+      "Bash(npx vercel@latest docs *)"
+    ],
+    "ask": [
+      "Bash(vercel deploy *--prod*)",
+      "Bash(vercel --prod*)",
+      "Bash(vercel promote*)",
+      "Bash(vercel rollback*)",
+      "Bash(vercel env add*)",
+      "Bash(vercel env rm*)",
+      "Bash(vercel env pull*)",
+      "Bash(vercel link*)",
+      "Bash(vercel project*)",
+      "Bash(vercel domains*)",
+      "Bash(vercel remove*)",
+      "Bash(npx neonctl*)",
+      "Bash(neonctl*)",
+      "Bash(cg auth*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.production)",
+      "Read(./.vercel/**)",
+      "Read(~/.config/coingecko/**)",
+      "Read(~/.config/cg/**)",
+      "Read(~/.config/solana/**)",
+      "Read(**/*keypair*.json)",
+      "Read(**/id.json)",
+      "Bash(*x-cg-pro-api-key*)",
+      "Bash(*x-cg-demo-api-key*)",
+      "Bash(cg auth --key*)",
+      "Bash(*--token *)",
+      "Bash(*--token=*)",
+      "Bash(vercel env ls*--decrypt*)",
+      "Bash(*solana-keygen*)",
+      "Bash(*drizzle-kit push*)"
+    ]
+  }
+}

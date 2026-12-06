@@ -1,0 +1,22 @@
+# Secrets: real values live only in .env locally and in the host's environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+*.keypair.json
+id.json
+
+# Hosting CLIs' local state (project link, pulled env files)
+.vercel/
+.netlify/
+
+# Personal Claude Code settings (machine-specific permissions, tokens)
+.claude/settings.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Python bytecode (the ui-ux-pro-max skill runs Python)
+__pycache__/

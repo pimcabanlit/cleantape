@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "coingecko": {
+      "type": "http",
+      "url": "https://mcp.pro-api.coingecko.com/mcp"
+    },
+    "coingecko-docs": {
+      "type": "http",
+      "url": "https://docs.coingecko.com/mcp"
+    },
+    "solana-mcp": {
+      "type": "http",
+      "url": "https://mcp.solana.com/mcp"
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com"
+    },
+    "mui-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mui/mcp@0.1.11"
+      ]
+    }
+  }
+}

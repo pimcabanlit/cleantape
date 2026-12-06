@@ -1,0 +1,68 @@
+# Setup
+
+How CleanTape's accounts, keys, hosting and AI tools are set up, and how to set them up again. Key
+names only, never values. Status as of Dec 6, 2026.
+
+## Status
+
+| Item | Status |
+|---|---|
+| Private GitHub repo `pimcabanlit/cleantape` | Created Dec 6 (make it public before submitting) |
+| Repo configuration (this commit) | Done Dec 6 |
+| Superteam Earn profile and hackathon registration | Pim, to do |
+| Coingecko Analyst key (form closes 12 Dec, 23:59 UTC) | Pim, to do |
+| Builders Telegram group | Pim, to do |
+| Demo Solana wallet with real SPL holdings | To do |
+| Solana RPC provider (free tier) | To decide in planning |
+| Vercel Hobby project | To do in planning (free, no card) |
+| Neon Free project | To do in planning (free, no card) |
+| Claude.ai custom connectors for cloud threads | Optional, below |
+
+## One-time steps, in order
+
+Pim does these, one at a time (`CLAUDE.md`, Working with Pim).
+
+1. Join the hackathon on Superteam Earn: https://superteam.fun/earn/hackathon/long-tail
+2. Claim the Analyst key with the access form: https://tally.so/r/4arjxO. It arrives by email.
+3. Put the key in a local `.env` (copy `env.example`). Never paste it into chat.
+4. Locally, in this folder, start Claude Code and approve the project MCP servers when asked, then run
+   `/mcp` and authenticate `coingecko` (a browser tab asks for the key) and `vercel` (OAuth).
+5. Optional, for cloud threads: add claude.ai custom connectors (Settings > Connectors > Add custom
+   connector) for `https://mcp.pro-api.coingecko.com/mcp`, `https://docs.coingecko.com/mcp`,
+   `https://mcp.solana.com/mcp` and `https://mcp.vercel.com`. Cloud threads don't load `.mcp.json`.
+6. Optional, locally: the Coingecko CLI, `npm install -g @coingecko/cg`, then `cg auth` (interactive)
+   and `cg status`.
+7. Optional, locally: Vercel's agent plugin, `npx plugins add vercel/vercel-plugin`.
+
+## What's in the repo
+
+| File | What it does |
+|---|---|
+| `CLAUDE.md` | Project instructions: dates, decisions so far, guardrails, Coingecko and Solana rules, tools, how Pim works |
+| `REVIEW.md` | What the AI reviewer reports as Important, and the risk tiers |
+| `.github/pull_request_template.md` | Every PR's summary, evidence, tier and revert plan |
+| `.github/workflows/checks.yml` | gitleaks secret scan on every push and PR; the hook self-test; `npm run check` once `package.json` exists |
+| `.claude/settings.json` | Permissions (deny reading `.env`, keypairs and key headers; ask before production deploys and env changes) and the secret-blocking hook |
+| `.claude/hooks/block-secrets.mjs` | Refuses a Write or Edit that contains a Coingecko key or a Solana secret key; `--self-test` checks it |
+| `.mcp.json` | `coingecko`, `coingecko-docs`, `solana-mcp`, `vercel`, `mui-mcp` (URLs only, no keys) |
+| `.claude/skills/coingecko/` | Coingecko's Agent Skill, vendored (its `README.md` names the commit) |
+| `.claude/skills/solana-dev/` | The Solana Foundation's dev skill, vendored |
+| `.claude/skills/ui-ux-pro-max/` | The design search skill, copied from Overnight |
+| `docs/kit-notes.md` | The Builder Kit facts that affect code |
+| `env.example` | `COINGECKO_API_KEY`, `SOLANA_RPC_URL`, `DATABASE_URL`, empty |
+
+## Verified on Dec 6
+
+- The Coingecko, Docs, Solana and Vercel MCP URLs match each provider's docs.
+- The two vendored skills were read before committing: instructions and Markdown only, no scripts.
+- `node .claude/hooks/block-secrets.mjs --self-test` passes (6 cases), and the hook blocks a fake
+  `CG-` key with exit code 2.
+
+## Free-plan limits to plan around
+
+- Vercel Hobby: 1M function invocations, 4 active CPU-hours, 100 GB transfer a month, 100 deployments
+  a day; over a limit the feature pauses (often for 30 days) instead of billing. Personal,
+  non-commercial use. https://vercel.com/docs/plans/hobby
+- Neon Free: 100 compute-hours a month per project, 1 GB storage, scales to zero after 5 minutes idle;
+  over a limit the compute is suspended until next month. https://neon.com/docs/introduction/free-tier
+- Coingecko Analyst (hackathon): 500 calls a minute, 500k calls a month, until 31 Dec.
