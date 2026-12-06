@@ -6,7 +6,7 @@ The listing's facts (prizes, rules, judging, submission) are in the claude.ai do
 
 ## Status (Dec 6)
 
-The repo has its configuration only. The concept, the build plan and the architecture are **not written yet**: that is the planning phase, and it comes before any app code.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept, the methodology and the architecture are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. The build plan's open decisions are Pim's; until answered, its recommendations are the working assumptions.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 
@@ -24,14 +24,14 @@ Open for planning, from the review of `CoinGecko_Long_Tail_Winning_Strategy.md`:
 
 ## Key documents (to write in planning, before app code)
 
-The docs in `docs/` will be the source of truth, and code follows them. If code and a doc disagree, raise it, and update the doc in the same PR once agreed. Write them in this order:
+The docs in `docs/` will be the source of truth, and code follows them. If code and a doc disagree, raise it, and update the doc in the same PR once agreed. `docs/build-plan.md` is the order of work: update a task's status there in the same PR that finishes it, and record each spike's answer in its log. Write the rest in this order:
 
 - `docs/setup.md`: accounts, keys (names only, never values), hosting, connectors, how to set it all up again, what was verified. **Exists (configuration only).**
 - `docs/kit-notes.md`: the Builder Kit facts that affect code. **Exists.**
 - `docs/concept.md`: the problem, the user, what CleanTape does and doesn't do, positioning against the recipes, the demo moment.
 - `docs/methodology.md`: every metric's formula, the Coingecko fields it reads, its sample window, its known false positives, and how confidence drops when Beta data is missing.
 - `docs/validation.md`: about 10 known tokens (rugged, wash-traded, healthy), what CleanTape says about each and whether it was right.
-- `docs/build-plan.md`: decisions, phases by day with a "Done when" test per task, risks, the judge's walkthrough, the submission checklist, the spike log.
+- `docs/build-plan.md`: decisions made and open, phases by day with a "Done when" test per task, the budget, risks, the judge's walkthrough, the submission checklist, the spike log. **Exists (Dec 6).**
 - `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment.
 - `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time.
 - `docs/requirements-map.md`: every listing rule and judging criterion against what is built.
@@ -53,7 +53,7 @@ The docs in `docs/` will be the source of truth, and code follows them. If code 
 - Use the hackathon key with the pro base URL `https://pro-api.coingecko.com/api/v3` and the `x-cg-pro-api-key` header. Solana's network ID is `solana`.
 - Use the official TypeScript SDK `@coingecko/coingecko-typescript` (`new Coingecko({ proAPIKey, environment: 'pro', maxRetries: 2 })`), one client instance, never raw `fetch` or `axios` for Coingecko. Method names are not always predictable: before using one, read the endpoint's page at `https://docs.coingecko.com/reference/{operationId}.md` and copy its SDK Examples snippet. The full method list is `https://docs.coingecko.com/docs/sdk-typescript-methods.md`. Rely on the SDK's `maxRetries`; don't write retry loops. Catch `Coingecko.RateLimitError`, `NotFoundError` and `APIError` by type.
 - Before using any endpoint or parameter, read its reference page (append `.md`); don't work from memory or from the strategy file. The `coingecko` skill and the Docs MCP do this.
-- Known limits (verify again before relying on them): `trades/range` is Analyst+, windows of at most 30 days, cursor pagination, up to 300 per page, cached 60 s; `include_anomalous` and `is_anomalous` were added to the trades endpoints on 20 Oct 2026. Top holders are Beta and capped at 40 on Solana. Top traders (Beta) cover only tokens created after 1 Sep 2023 and exclude stablecoins and wrapped native tokens. Megafilter's `no_honeypot` check isn't supported on Solana. Beta endpoints can return empty: show reduced confidence, never fail or guess. Webhooks are not part of hackathon access.
+- Known limits (verify again before relying on them): `trades/range` is Analyst+, windows of at most 30 days, cursor pagination, up to 300 per page, cached 60 s; `include_anomalous` and `is_anomalous` were added to the trades endpoints on 20 Oct 2026. Top holders are Beta and capped at 40 on Solana: ask with `holders: '40'`, because `'max'` returned only 10 on Dec 6. Liquidity events were tracked on PumpSwap but not on Raydium or Meteora on Dec 6 (`400`, "not tracked for this network or DEX"), with at most 50 a page. Anomalous trades were rare on the pools sampled (1 of 1,871). Details in the build plan's spike log. Top traders (Beta) cover only tokens created after 1 Sep 2023 and exclude stablecoins and wrapped native tokens. Megafilter's `no_honeypot` check isn't supported on Solana. Beta endpoints can return empty: show reduced confidence, never fail or guess. Webhooks are not part of hackathon access.
 - Tests never call the live API: they use recorded responses in `test/fixtures/` with every key removed.
 
 ## Solana rules
