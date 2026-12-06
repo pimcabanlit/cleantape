@@ -9,13 +9,15 @@ names only, never values. Status as of Dec 6, 2026.
 |---|---|
 | Private GitHub repo `pimcabanlit/cleantape` | Created Dec 6 (make it public before submitting) |
 | Repo configuration (this commit) | Done Dec 6 |
-| Superteam Earn profile and hackathon registration | Pim, to do |
-| Coingecko Analyst key (form closes 12 Dec, 23:59 UTC) | Pim, to do |
-| Builders Telegram group | Pim, to do |
+| Superteam Earn profile (@demidemi7) | Done Dec 6 (Long Tail has no separate registration: you enter by submitting to a track listing) |
+| Coingecko Analyst key | Done Dec 6: received, in Pim's local `.env`, first call (SOL price on the pro endpoint) works |
+| Builders Telegram group | Joined Dec 6 |
 | Demo Solana wallet with real SPL holdings | To do |
 | Solana RPC provider (free tier) | To decide in planning |
 | Vercel Hobby project | To do in planning (free, no card) |
 | Neon Free project | To do in planning (free, no card) |
+| Local Claude Code MCP servers | Done Dec 6: all five connected, `coingecko` and `vercel` signed in |
+| Vercel account (Hobby) | Signed in Dec 6 through the `vercel` MCP server; no project yet |
 | Claude.ai custom connectors for cloud threads | Optional, below |
 
 ## One-time steps, in order
