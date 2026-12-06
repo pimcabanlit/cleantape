@@ -6,7 +6,7 @@ The listing's facts (prizes, rules, judging, submission) are in the claude.ai do
 
 ## Status (Dec 6)
 
-The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look (`docs/look-and-feel.md`, Solana night, with a clickable mockup) are written too. What is left of the planning phase (build plan, Phase 1) is the open spikes and recording the validation set, and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 
@@ -22,9 +22,9 @@ Open for planning, from the review of `CoinGecko_Long_Tail_Winning_Strategy.md`:
 - **Competition.** The listing showed 149 submissions on Dec 6, so finish and accuracy decide the winners.
 - The strategy file also lists webhooks as included; they are **not** part of hackathon access.
 
-## Key documents (to write in planning, before app code)
+## Key documents (read before changing behaviour)
 
-The docs in `docs/` will be the source of truth, and code follows them. If code and a doc disagree, raise it, and update the doc in the same PR once agreed. `docs/build-plan.md` is the order of work: update a task's status there in the same PR that finishes it, and record each spike's answer in its log. Write the rest in this order:
+The docs in `docs/` are the source of truth, and code follows them. If code and a doc disagree, raise it, and update the doc in the same PR once agreed. `docs/build-plan.md` is the order of work: update a task's status there in the same PR that finishes it, and record each spike's answer in its log. Write the rest in this order:
 
 - `docs/setup.md`: accounts, keys (names only, never values), hosting, connectors, how to set it all up again, what was verified. **Exists (configuration only).**
 - `docs/kit-notes.md`: the Builder Kit facts that affect code. **Exists.**
@@ -32,10 +32,10 @@ The docs in `docs/` will be the source of truth, and code follows them. If code 
 - `docs/methodology.md`: every metric's formula, the Coingecko fields it reads, its sample window, its known false positives, and how confidence drops when Beta data is missing. **Exists (Dec 6, thresholds provisional).**
 - `docs/validation.md`: about 10 known tokens (rugged, wash-traded, healthy), what CleanTape says about each and whether it was right. **Exists (Dec 6, expectations only).**
 - `docs/build-plan.md`: decisions made and open, phases by day with a "Done when" test per task, the budget, risks, the judge's walkthrough, the submission checklist, the spike log. **Exists (Dec 6).**
-- `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment.
-- `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time.
+- `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment. **Exists (Dec 6, before code).**
+- `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time. **Exists (Dec 6, before code).**
 - `docs/requirements-map.md`: every listing rule and judging criterion against what is built. **Exists (Dec 6).**
-- `docs/look-and-feel.md`: the visual direction, chosen with `ui-ux-pro-max`, distinct from the Builder Kit recipes.
+- `docs/look-and-feel.md`: the visual direction, chosen with `ui-ux-pro-max`, distinct from the Builder Kit recipes. **Exists (Dec 6: Solana night, with `docs/mockup/index.html`).**
 
 ## Guardrails
 
