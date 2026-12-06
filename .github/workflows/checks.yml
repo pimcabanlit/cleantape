@@ -12,6 +12,12 @@ jobs:
   secrets:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
+    # On a pull request, gitleaks-action lists the PR's commits through the API, which needs
+    # pull-requests: read. It would also comment on the PR when it finds a leak, which needs write;
+    # comments are turned off below, so read is enough and a finding still fails the job.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,6 +25,7 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
 
   check:
     name: Hook self-test and app checks
