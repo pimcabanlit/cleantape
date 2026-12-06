@@ -8,7 +8,7 @@ needs the validation set's results before and after (REVIEW.md, `CLAUDE.md`).
 **Status (Dec 6):** v1 draft, written from the Dec 6 spikes and the validation evidence gathered the
 same day ([validation.md](validation.md)). **Every threshold below is provisional** and marked `T`; they
 are set once on the validation set in Phase 3, task 4, then published here with how often they were
-right. One question is open for Pim (Open questions, below).
+right. Pim settled its one open question on Dec 6 (Decided questions, below).
 
 ## Conventions
 
@@ -94,7 +94,7 @@ Checked in order; the first that matches is the answer. All three labels are Pim
 3. **Mixed:** anything else.
 
 Alongside the label, one line names the strongest pattern, if any: "mostly micro-trades" when A6 ≥
-`T_micro_share` (pending Pim's answer, Open questions), "x% from market makers or arbitrage bots" when
+`T_micro_share` (Pim, Dec 6), "x% from market makers or arbitrage bots" when
 A7 set wallets aside, "turnover x times its depth" when A3 ≥ `T_turnover` (20) on a market that isn't
 established.
 
@@ -159,13 +159,13 @@ locked, an exchange or a team; trades on other networks or on centralized exchan
 trade sample's window except through the pool's counts; the price impact of a real sell on a
 concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
 
-## Open questions
+## Decided questions
 
-1. **Many wallets making tiny trades (Pim).** QI on Dec 6: 600 trades in about 6 minutes from 116
+1. **Many wallets making tiny trades (Pim, Dec 6).** QI on Dec 6: 600 trades in about 6 minutes from 116
    wallets, the top 5 making only 19%, but 589 of the 600 under $5. "Mostly a few wallets" would be
-   wrong, and "mixed" hides the pattern. Recommended: keep the three labels and add the line "mostly
-   micro-trades" whenever A6 ≥ `T_micro_share`, so the answer reads "Mixed, mostly micro-trades".
-   Alternatives: a fourth label, or the micro-trade share in the detail only.
+   wrong, and "mixed" alone hides the pattern. Pim chose to keep the three labels and add the line
+   "mostly micro-trades" whenever A6 ≥ `T_micro_share`, so the answer reads "Mixed, mostly
+   micro-trades".
 
 ## Thresholds
 

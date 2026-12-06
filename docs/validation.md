@@ -56,8 +56,8 @@ Dec 6, not CleanTape's output.
 - Evidence: 24 h, 254,410 trades by 8,547 traders, $877k on a $109.5k pool (8 times its value), about
   $3.45 a trade. A 2-page sample at 2:10 PM: 600 trades over 6.3 minutes from 116 wallets, the top 5
   making 19%, **589 of the 600 under $5**, $4.63 on average.
-- **Activity, expected "mixed", with "mostly micro-trades"** (pending Pim's answer, methodology Open
-  questions). Must not be "mostly a few wallets" (the sample doesn't show that) or "spread across many
+- **Activity, expected "mixed", with "mostly micro-trades"** (the line Pim chose on Dec 6, methodology,
+  Decided questions). Must not be "mostly a few wallets" (the sample doesn't show that) or "spread across many
   traders" (the micro-trade share rules it out).
 - **Exit: not scored.**
 
