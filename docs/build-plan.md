@@ -83,11 +83,16 @@ right (the validation set), and never gives a trade call. It shares no code or l
 | Repo visibility (Pim, Dec 6) | **Private until Phase 7**, then public after a full-history gitleaks scan. Pim can still post progress on X (tagging `@coingecko_api` and `@superteam`, as the listing suggests) with screenshots |
 | The demo video (Pim, Dec 6) | **Pim records and narrates; Claude writes the script, the shot list and the on-screen captions**, and rehearses the path on the live site first (Phase 7, task 3) |
 | Solana RPC (Pim, Dec 6) | **None for the plan.** Wallet balances come from Coingecko, and a read-only connect needs only the address. A Blink or anything that signs (stretch) would need one, decided then |
+| Tiny trades from many wallets (Pim, Dec 6) | **Keep the three activity labels and add the line "mostly micro-trades"** when most of a trade sample is under $5, so QI reads "Mixed, mostly micro-trades" (spike 12, [methodology.md](methodology.md)). Calling it "a few wallets" would be wrong, and "mixed" alone would hide the pattern |
 
 ## Open decisions (Pim)
 
-None open. Pim accepted every recommendation on Dec 6, and each is now in the table above, marked
-"(Pim, Dec 6)". New questions go here, each with the options, a recommendation and the task it blocks.
+Pim accepted every recommendation on Dec 6, and each is now in the table above, marked "(Pim, Dec 6)".
+New questions go here, each with the options, a recommendation and the task it blocks.
+
+| Question | Options | Recommendation | Blocks |
+| --- | --- | --- | --- |
+| Which look? Three directions on the [design canvas](https://claude.ai/artifact/JWopoXypkDQVyfyFNumctr): A Paper tape, B Lab report, C Night terminal | A, B or C | **A, Paper tape**: nothing like the recipes or a dark crypto dashboard | Phase 1, task 1 (`look-and-feel.md`), Phase 2, task 1 |
 
 ## Phases
 
@@ -121,7 +126,8 @@ The rules for every phase:
    Status (Dec 6): this plan is written from the first spikes (PR 1), and Pim accepted all ten of its
    recommendations the same day (Decisions already made). [concept.md](concept.md) and
    [requirements-map.md](requirements-map.md) are written (PR 3). The look is between three directions
-   on a design canvas, for Pim to pick.
+   on a design canvas, for Pim to pick. [methodology.md](methodology.md) (every signal, rule,
+   confidence step and provisional threshold) and [validation.md](validation.md) are written (PR 4).
 2. **The validation set.** About 10 Solana tokens, chosen to test both answers and the false positives
    the strategy review warned about, each with its expected answer and the evidence for it (Solscan
    links to the trades, holders or liquidity events a person checked by hand), written before
@@ -142,6 +148,9 @@ The rules for every phase:
    reported separately.
    Done when: `validation.md` lists each token with its expected answers, evidence links and the date,
    and its recordings are in `test/fixtures/validation/` with gitleaks passing.
+   Status (Dec 6): eleven tokens with expected answers, evidence and Solscan links are in
+   [validation.md](validation.md) (PR 4). The recordings wait for the CoinGecko module (Phase 2, task 3),
+   drained pools first, since they may leave CoinGecko's data within days.
 3. **Spikes.** Answer each question in the Spike log with what was run and a date. They decide the
    architecture before code depends on it. Spikes 1 to 6 were answered on Dec 6 with the claude.ai
    CoinGecko connector (about 30 calls). Still open:
@@ -405,6 +414,7 @@ Live data: the numbers are a snapshot of that hour.
 | 4. Top traders | Dec 6 | `topTraders.get` with `traders: 'max'` and `include_address_label: true` for QAURA and ZEREBRO | **50 traders each, no labels.** Fields: realized and unrealized PnL, balance, average buy and sell price, buy and sell counts, amounts and USD. Bots show plainly: a ZEREBRO trader with 12,002 buys and 12,639 sells at average prices of $0.2604 and $0.2636 (a market maker or arbitrage bot, not wash trading). QAURA's top trader bought once and sold 94 times for $137k realized |
 | 5. Liquidity events: coverage | Dec 6 | `liquidityEvents.get` on QAURA and CLAUDIA (PumpSwap), ZEREBRO (Raydium), TRUMP/USDC and STRK/USDC (Meteora) | **Tracked on PumpSwap only, of these.** Raydium and Meteora answered `400` "Liquidity events are not tracked for this network or DEX". `per_page` is at most 50. QAURA had none (its LP is 100% locked); CLAUDIA had 23 since Nov 9, all small (about $79 added, $77 removed). Each event has kind, amounts, prices, `volume_in_usd`, `tx_from_address` and `tx_hash`. So a liquidity-drain signal works for PumpSwap tokens only, and the exit answer can't depend on it |
 | 6. Holders chart, token info, megafilter, call accounting | Dec 6 | `holdersChart.get` (7 days), `tokens.info.get`, `megafilter.get` (Solana, `good_gt_score`, depth over $50k, volume over $100k), `key.get` | **All work.** Holders chart: QAURA from 3,109 to 12,251 holders in about a day (98 points); ZEREBRO flat at about 52,300 (409 points). Token info: GT score, mint and freeze authority, holder count with the top 10, 11 to 20 and 21 to 40 shares, developer holding, launchpad details (QAURA graduated from pump.fun on Dec 5). Megafilter returned 20 pools a page, led by SOL/USDC. `/key`: plan "Other", 500 a minute, 500,000 a month; about one call counted per request |
+| 12. Validation evidence | Dec 6 | Token pools for JUP, ZEREBRO, ACT and QI; pool search for QAURA, BONK and SOL/USDC; QAURA's pool data; a 2-page QI trade sample; megafilter for PumpSwap pools with under $5k of reserve and over $20k of 24-hour volume, then removals for the first 12 (about 30 calls, 1:45 to 2:15 PM Manila) | **Four things the methodology now handles.** (a) **Look-alike mints:** "QAURA" matched three mints, one with a $27.4M pool, and a second "QI" with its liquidity pulled; a token is its mint, never its symbol. (b) **Pulled liquidity is common on PumpSwap:** all 12 pools found had $17M to $34M of 24-hour volume, a reserve of $0, and one to six removals within hours of creation, the largest worth $137k to $194k (one more read $11.56B). (c) **Bad values:** one removal read $11.56 billion, so a sanity limit drops impossible values. (d) **Pool dates:** old pools (SOL/USDC, BONK) show `pool_created_at` 2026-05-01 00:00, a re-index date, so age comes from the token, not the pool. Also: QI's sample was 600 trades in 6 minutes from 116 wallets, the top 5 only 19%, 589 under $5, which led to Pim's Dec 6 decision to add a "mostly micro-trades" line. BONK's mint is `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` |
 | 7. Vercel and Neon on the free plans | | Pending: needs the Vercel project, a preview deploy and the key set by Pim | |
 | 8. A read-only wallet in Vite | | Pending | |
 | 9. A Blink for a token check | | Pending, only if Phase 6 starts | |

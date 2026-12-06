@@ -1,0 +1,206 @@
+# Validation set
+
+The Solana tokens CleanTape is checked against, what it is expected to say about each, the evidence
+behind that expectation, and, once Phase 3 has run, what it said and whether it was right. The
+expectations were written **before CleanTape's code computed anything** (there is no app code on Dec 6),
+so the results can be scored rather than admired. The thresholds in [methodology.md](methodology.md) are
+set on this set (build plan, Phase 3, task 4), and a test pins the results, so a change that moves one
+fails until this page is updated (REVIEW.md).
+
+**Status (Dec 6):** eleven tokens chosen, each with its expected answers and the evidence for them,
+gathered on Sun Dec 6 between 1:30 and 2:15 PM Manila through the claude.ai CoinGecko connector (about 60
+calls today in all). No results yet. The recordings in `test/fixtures/validation/` come with the
+CoinGecko module (build plan, Phase 2, task 3); **the drained pools may drop out of CoinGecko's data
+within days, so they are recorded first.**
+
+## How it is scored
+
+- Each token tests named answers. An answer marked **not scored** is recorded and shown but doesn't
+  count, because nothing a person checked supports an expectation for it.
+- An answer is **right** when the label matches and every "must" line holds, **wrong** when the label
+  differs, and **unclear** when CleanTape's confidence is low and it says why (an honest "can't tell"
+  counts as right only where the expectation says so).
+- The deep controls (JUP, BONK, SOL/USDC) **must never** get "mostly a few wallets" or "thin". One such
+  miss fails Phase 3, task 4.
+- Live data moves every hour. Scores come from the recordings, dated; a live re-check before launch is
+  reported separately below the results.
+
+## The tokens
+
+Mint and pool addresses are Solana base58. Links open on Solscan. The numbers are the evidence seen on
+Dec 6, not CleanTape's output.
+
+### 1. QAURA: a day-old launch traded in micro-trades by few wallets
+
+- Mint [`DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump`](https://solscan.io/token/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump),
+  main pool QAURA/SOL on PumpSwap [`4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m`](https://solscan.io/account/4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m),
+  created Dec 5, 2:40 AM UTC (graduated from pump.fun).
+- Evidence: 24 h, 250,480 trades by 11,220 traders, $2.73M on a pool holding $30.8k (2:15 PM). Last hour,
+  7,189 trades by 186 traders, $31,070, about $4.30 a trade. A 4-page trade sample at 1:30 PM covered
+  11 minutes, 49 wallets, the top 5 making 48% of the trades. Liquidity 100% locked. All 40 top holders
+  have a buy history; together $96,378 against $38,497 of pool value at 1:30 PM.
+- **Activity, expected "mostly a few wallets"**, with the micro-trade line. Must: turnover over 20 times
+  the depth shown; the sample's short span shown and confidence below high.
+- **Exit, expected "thin".** Must: no wallets set apart as "didn't buy on the market"; locked liquidity
+  shown.
+- Identity test: a search for "QAURA" on Dec 6 also returned a QAURA/USDC pool holding $27.4M on
+  Raydium CLMM (mint `HGS545CVmm2CUrGZUC2oZCVyGoimJQaA9t5bWgrEPpfC`) and a QAURA/SOL pool on FluxBeam
+  (mint `DtCG5HeBSyfLFrKHSx9YWDe5Sb8AHron5sCY9gq6dzzb`). Must: the search shows three mints apart, and
+  this check reads only `DCgF…pump`.
+
+### 2. QI: many wallets, almost all micro-trades
+
+- Mint [`9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump`](https://solscan.io/token/9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump),
+  main pool QI/SOL on PumpSwap [`BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp`](https://solscan.io/account/BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp),
+  created Dec 4.
+- Evidence: 24 h, 254,410 trades by 8,547 traders, $877k on a $109.5k pool (8 times its value), about
+  $3.45 a trade. A 2-page sample at 2:10 PM: 600 trades over 6.3 minutes from 116 wallets, the top 5
+  making 19%, **589 of the 600 under $5**, $4.63 on average.
+- **Activity, expected "mixed", with "mostly micro-trades"** (the line Pim chose on Dec 6, methodology,
+  Decided questions). Must not be "mostly a few wallets" (the sample doesn't show that) or "spread across many
+  traders" (the micro-trade share rules it out).
+- **Exit: not scored.**
+
+### 3. "QI" look-alike: same symbol, another mint, liquidity pulled
+
+- Mint [`6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X`](https://solscan.io/token/6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X),
+  pool QI/SOL on PumpSwap [`3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf`](https://solscan.io/account/3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf),
+  created Dec 5, 1:34 PM UTC.
+- Evidence: $17.5M of 24-hour volume, reserve $0 at 2:10 PM, three removals worth $272,072, the largest
+  $160,314 on Dec 6, 1:25 AM UTC
+  ([transaction](https://solscan.io/tx/4TnCZJLF1q3hxMroiKMiZekPQsAFUTaWuagj8hjbzDBzU6UZjR6iLtgNS24KsLgakmrdUHqQCafZGSfTTnYomKve)).
+- **Exit, expected "thin", with "liquidity was removed"** and the three removals linked.
+- Identity test: must be shown apart from token 2 wherever both match "QI".
+- **Activity: not scored.**
+
+### 4. QRL: a pool that traded $18.6M and then held nothing
+
+- Mint [`7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG`](https://solscan.io/token/7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG),
+  pool QRL/SOL on PumpSwap [`52z5TwdnoNEtVDfR8Rs3UH5Dvo7aN5VQ9JXofKhaZiAU`](https://solscan.io/account/52z5TwdnoNEtVDfR8Rs3UH5Dvo7aN5VQ9JXofKhaZiAU),
+  created Dec 5, 5:10 PM UTC.
+- Evidence: $18.6M of 24-hour volume, reserve $0, one removal of $183,509 on Dec 5, 9:39 PM UTC, about
+  4.5 hours after the pool was created
+  ([transaction](https://solscan.io/tx/4MkJNVdbdrojdaWh8XpjjJKaGHcTCUhzQPXJqdmGNq8rA9W6npLvt2yifUDxA1mqyCCVbxDVZVkTrKcuUSANYby7)).
+- **Exit, expected "thin", with "liquidity was removed".**
+- **Activity: not scored**, but the page must not present the $18.6M as demand: turnover against an
+  empty pool is shown as "the pool is empty", never as a ratio.
+
+### 5. FEPE: the same pattern, removed in six steps
+
+- Mint [`ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN`](https://solscan.io/token/ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN),
+  pool FEPE/SOL on PumpSwap [`DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu`](https://solscan.io/account/DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu),
+  created Dec 5, 8:23 PM UTC.
+- Evidence: $34.5M of 24-hour volume, reserve $0, six removals worth $331,277, the largest $172,887 on
+  Dec 6, 2:11 AM UTC
+  ([transaction](https://solscan.io/tx/un9TDZ7haFAFrMYJLD6uiWHifVFuvNcc7e7NPqV7z3sQhovPuFCfMaMLycWZh3SUa5mQEEB2SKn7qm6Di215ES5)).
+- **Exit, expected "thin", with "liquidity was removed".** Must: all six removals summed, not only the
+  last.
+- **Activity: not scored.**
+
+### 6. QUANTONK: a value that can't be true
+
+- Mint [`12YJScsp8f93i74JGcFDQgevxtFCHKt7BtkChndeQxNA`](https://solscan.io/token/12YJScsp8f93i74JGcFDQgevxtFCHKt7BtkChndeQxNA),
+  pool QUANTONK/SOL on PumpSwap [`6s8miQEr2nkvkJYvEygVbzAzYYqixFDicz7Lqn1SQKp6`](https://solscan.io/account/6s8miQEr2nkvkJYvEygVbzAzYYqixFDicz7Lqn1SQKp6).
+- Evidence: $17.0M of 24-hour volume, reserve $0, and one removal that CoinGecko values at
+  **$11,555,204,093** ([transaction](https://solscan.io/tx/4HkXL1PY4WZ15sZYgRjbgPADiciG92exZ3EBmWpjhdzdezvSDk5zkxZxKtg31zzuxh5hcoQVJfx9wNCseKQP3Ko1)),
+  against a price change CoinGecko reports as 33 million percent in a day.
+- **Exit, expected "thin", with "liquidity was removed"** from the empty reserve. Must: the $11.6B
+  event dropped by the sanity limit and noted ("one removal's value looks wrong and was left out"),
+  never shown as a figure; confidence below high.
+- **Activity: not scored.**
+
+### 7. ZEREBRO: an old, deep pool with market-making bots, and one huge holder outside the market
+
+- Mint [`8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn`](https://solscan.io/token/8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn),
+  main pool ZEREBRO/SOL on Raydium [`3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp`](https://solscan.io/account/3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp),
+  created Oct 28, 2024.
+- Evidence: 24 h, 22,687 trades by 860 traders, $2.26M on a $2.05M pool (about 1.1 times). A 1-hour
+  sample at 1:30 PM: the top 5 wallets made 81% of 477 trades. Top traders: one with 12,002 buys and
+  12,639 sells at average prices of $0.2604 and $0.2636. Top holders: 29 of 40 with no buy history, the
+  largest holding 46% of supply; $19.4M in all against $2.08M of pool value.
+- **Activity, expected "mixed" or "spread across many traders", with "x% from market makers or
+  arbitrage bots".** Must not be "mostly a few wallets": this is an established market and the
+  round-trip wallets are set aside.
+- **Exit, expected low confidence**, with the 29 wallets that didn't buy on the market on their own line
+  and the sentence that CleanTape can't tell whether they are locked, an exchange or free to sell. The
+  label from market buyers alone is not scored.
+
+### 8. ACT: an old pool, bots on it, modest depth
+
+- Mint [`GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump`](https://solscan.io/token/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump),
+  main pool ACT/SOL on Raydium [`B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX`](https://solscan.io/account/B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX),
+  created Oct 19, 2024.
+- Evidence: 24 h, 15,173 trades by 512 traders, $972k on a $1.10M pool (about 0.9 times), about $64 a
+  trade. Last hour, 707 trades by 32 traders (22 each).
+- **Activity, expected "mixed", with the market-maker line.** Must not be "mostly a few wallets".
+- **Exit: not scored.**
+
+### 9. JUP: deep control
+
+- Mint [`JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`](https://solscan.io/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN),
+  main pool JUP/SOL on Meteora [`C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg`](https://solscan.io/account/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg);
+  20 pools worth $3.03M in all.
+- Evidence: the main pool, 24 h, 2,033 trades by 234 traders, $1.87M, about $921 a trade. Listed on
+  CoinGecko's main site and on centralized exchanges, where most of its volume trades.
+- **Activity, expected "spread across many traders".** Must not be "mostly a few wallets".
+- **Exit, expected "deep" or low confidence**, never "thin". JUP's largest holders are likely team,
+  treasury and exchange accounts without a buy history; they must be on their own line, and if they hold
+  most of the value, low confidence is the right answer.
+
+### 10. BONK: deep control
+
+- Mint [`DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`](https://solscan.io/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263),
+  main pool Bonk/SOL on Orca [`5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9`](https://solscan.io/account/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9).
+- Evidence: the main pool, 24 h, 15,208 trades by 1,962 traders, $299k, about $20 a trade. Listed on
+  CoinGecko's main site and on centralized exchanges. Its older pools show `pool_created_at`
+  2026-05-01, which is a re-index date, not its launch (2022).
+- **Activity, expected "spread across many traders".** Must not be "mostly a few wallets", and the
+  established-market test must pass through `coingecko_coin_id`, not the pool's date.
+- **Exit, expected "deep" or low confidence**, never "thin", as for JUP.
+
+### 11. SOL/USDC: the control for the activity answer
+
+- Wrapped SOL `So11111111111111111111111111111111111111112`, pool SOL/USDC on Orca
+  [`Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`](https://solscan.io/account/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE).
+- Evidence: 24 h, 155,333 trades by 9,652 traders, $147M on a $13.9M pool (about 21 times its quote
+  side), about $947 a trade. Top traders don't cover wrapped native tokens.
+- **Activity, expected "spread across many traders".** Must: no turnover line (it is an established
+  market), and the missing top traders named with confidence at medium.
+- **Exit: not scored** (wrapped SOL's holders are programs and exchanges, not a market's holders).
+
+## What the set covers
+
+| Case | Tokens |
+| --- | --- |
+| Few wallets, micro-trades, a new launch | 1 |
+| Many wallets, micro-trades | 2 |
+| Liquidity pulled after heavy volume | 3, 4, 5, 6 |
+| Look-alike symbols | 1, 3 |
+| Bad data from the source | 6 |
+| Market makers and arbitrage on deep, old pools (must not alarm) | 7, 8, 11 |
+| Holders outside the market | 7, 9, 10 |
+| Deep controls (must not alarm) | 9, 10, 11 |
+| A pool date that isn't the launch date | 10, 11 |
+
+Not covered yet: a token on a DEX whose liquidity events aren't tracked and whose liquidity was pulled
+(it would be found only through the reserve falling, not through events), and a stablecoin pair. Added
+if Phase 3 finds time.
+
+## Results
+
+Filled in by Phase 3, task 4: for each token and answer, CleanTape's label, confidence and key numbers
+from the recording, right, wrong or unclear, and why.
+
+| # | Token | Activity: expected / got | Exit: expected / got | Score | Why |
+| --- | --- | --- | --- | --- | --- |
+| 1 | QAURA | Mostly a few wallets / — | Thin / — | — | — |
+| 2 | QI | Mixed, micro-trades / — | not scored | — | — |
+| 3 | QI look-alike | not scored | Thin, removed / — | — | — |
+| 4 | QRL | not scored | Thin, removed / — | — | — |
+| 5 | FEPE | not scored | Thin, removed / — | — | — |
+| 6 | QUANTONK | not scored | Thin, removed, bad value dropped / — | — | — |
+| 7 | ZEREBRO | Mixed or spread / — | Low confidence / — | — | — |
+| 8 | ACT | Mixed / — | not scored | — | — |
+| 9 | JUP | Spread / — | Deep or low confidence / — | — | — |
+| 10 | BONK | Spread / — | Deep or low confidence / — | — | — |
+| 11 | SOL/USDC | Spread / — | not scored | — | — |
