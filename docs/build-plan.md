@@ -127,7 +127,9 @@ The rules for every phase:
    recommendations the same day (Decisions already made). [concept.md](concept.md) and
    [requirements-map.md](requirements-map.md) are written (PR 3). The look is between three directions
    on a design canvas, for Pim to pick. [methodology.md](methodology.md) (every signal, rule,
-   confidence step and provisional threshold) and [validation.md](validation.md) are written (PR 4).
+   confidence step and provisional threshold) and [validation.md](validation.md) are written (PR 4). [architecture.md](architecture.md) and
+   [data-dictionary.md](data-dictionary.md) are written (PR 5), before any code: Phase 2 and spikes 7,
+   8, 10 and 11 may change them.
 2. **The validation set.** About 10 Solana tokens, chosen to test both answers and the false positives
    the strategy review warned about, each with its expected answer and the evidence for it (Solscan
    links to the trades, holders or liquidity events a person checked by hand), written before
