@@ -18,7 +18,7 @@ names only, never values. Status as of Dec 6, 2026.
 | Neon Free project | To do in planning (free, no card) |
 | Local Claude Code MCP servers | Done Dec 6: all five connected, `coingecko` and `vercel` signed in |
 | Vercel account (Hobby) | Signed in Dec 6 through the `vercel` MCP server; no project yet |
-| Claude.ai custom connectors for cloud threads | Optional, below |
+| Claude.ai custom connectors for cloud threads | CoinGecko connector added Dec 6 (OAuth sign-in, key entered on CoinGecko's page); the others are optional, below |
 
 ## One-time steps, in order
 
