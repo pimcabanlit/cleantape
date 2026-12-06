@@ -119,7 +119,9 @@ The rules for every phase:
    Done when: the PRs are merged, every open decision has Pim's answer, and `CLAUDE.md` lists the docs
    as the source of truth.
    Status (Dec 6): this plan is written from the first spikes (PR 1), and Pim accepted all ten of its
-   recommendations the same day (Decisions already made).
+   recommendations the same day (Decisions already made). [concept.md](concept.md) and
+   [requirements-map.md](requirements-map.md) are written (PR 3). The look is between three directions
+   on a design canvas, for Pim to pick.
 2. **The validation set.** About 10 Solana tokens, chosen to test both answers and the false positives
    the strategy review warned about, each with its expected answer and the evidence for it (Solscan
    links to the trades, holders or liquidity events a person checked by hand), written before

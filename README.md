@@ -4,7 +4,7 @@ An entry in the **Long Tail** hackathon by Coingecko API and Superteam Earn, Ana
 track. CleanTape reads Coingecko's market and onchain data for Solana tokens and shows whether a
 token's trading activity and liquidity are what they seem.
 
-**Status:** configuration and the build plan (`docs/build-plan.md`). The concept and methodology come next; there is no app yet.
+**Status:** configuration, the build plan (`docs/build-plan.md`), the concept (`docs/concept.md`) and the requirements map (`docs/requirements-map.md`). The methodology and validation set come next; there is no app yet.
 
 CleanTape is built from scratch during the hackathon (from 1 Dec 2026). It is not based on the Long
 Tail Builder Kit recipes.
