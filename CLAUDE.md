@@ -6,7 +6,7 @@ The listing's facts (prizes, rules, judging, submission) are in the claude.ai do
 
 ## Status (Dec 6)
 
-The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept, the methodology and the architecture are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`) and the requirements map are written too. The methodology, the validation set and the architecture are **not written yet**: that is the rest of the planning phase (build plan, Phase 1), and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 
@@ -28,13 +28,13 @@ The docs in `docs/` will be the source of truth, and code follows them. If code 
 
 - `docs/setup.md`: accounts, keys (names only, never values), hosting, connectors, how to set it all up again, what was verified. **Exists (configuration only).**
 - `docs/kit-notes.md`: the Builder Kit facts that affect code. **Exists.**
-- `docs/concept.md`: the problem, the user, what CleanTape does and doesn't do, positioning against the recipes, the demo moment.
+- `docs/concept.md`: the problem, the user, what CleanTape does and doesn't do, positioning against the recipes, the demo moment. **Exists (Dec 6).**
 - `docs/methodology.md`: every metric's formula, the Coingecko fields it reads, its sample window, its known false positives, and how confidence drops when Beta data is missing.
 - `docs/validation.md`: about 10 known tokens (rugged, wash-traded, healthy), what CleanTape says about each and whether it was right.
 - `docs/build-plan.md`: decisions made and open, phases by day with a "Done when" test per task, the budget, risks, the judge's walkthrough, the submission checklist, the spike log. **Exists (Dec 6).**
 - `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment.
 - `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time.
-- `docs/requirements-map.md`: every listing rule and judging criterion against what is built.
+- `docs/requirements-map.md`: every listing rule and judging criterion against what is built. **Exists (Dec 6).**
 - `docs/look-and-feel.md`: the visual direction, chosen with `ui-ux-pro-max`, distinct from the Builder Kit recipes.
 
 ## Guardrails
