@@ -44,14 +44,14 @@
         "ai"
       ],
       "holders": {
-        "count": 52323,
+        "count": 52320,
         "distribution_percentage": {
-          "top_10": "74.7739",
+          "top_10": "74.7865",
           "11_20": "7.6833",
-          "21_40": "6.0573",
-          "rest": "11.4855"
+          "21_40": "6.0521",
+          "rest": "11.4781"
         },
-        "last_updated": "2026-12-08T01:23:11Z"
+        "last_updated": "2026-12-08T02:10:55Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",

@@ -2,10 +2,10 @@
   "token": "ZEREBRO",
   "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
   "mainPool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp",
-  "recordedAt": "2026-12-08T01:23:37.903Z",
+  "recordedAt": "2026-12-08T02:12:45.250Z",
   "tradeWindow": {
-    "from": "2026-12-08T00:23",
-    "to": "2026-12-08T01:23"
+    "from": "2026-12-07T02:12",
+    "to": "2026-12-08T02:12"
   },
   "via": "CleanTape CoinGecko module (scripts/record-validation.ts)",
   "calls": [
@@ -18,7 +18,7 @@
         "include": "base_token,quote_token,dex"
       },
       "status": 200,
-      "ms": 482
+      "ms": 638
     },
     {
       "file": "tokenInfo.json",
@@ -26,7 +26,7 @@
       "path": "/onchain/networks/solana/tokens/8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn/info",
       "params": {},
       "status": 200,
-      "ms": 448
+      "ms": 330
     },
     {
       "file": "pool.json",
@@ -38,7 +38,7 @@
         "include_composition": "true"
       },
       "status": 200,
-      "ms": 358
+      "ms": 345
     },
     {
       "file": "pools.json",
@@ -49,34 +49,62 @@
         "include_composition": "true"
       },
       "status": 200,
-      "ms": 403
+      "ms": 439
     },
     {
       "file": "trades.json",
       "endpoint": "trades",
       "path": "/onchain/networks/solana/pools/3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp/trades/range",
       "params": {
-        "from": "2026-12-08T00:23",
-        "to": "2026-12-08T01:23",
+        "from": "2026-12-07T02:12",
+        "to": "2026-12-08T02:12",
         "per_page": "300",
         "include_anomalous": "true"
       },
       "status": 200,
-      "ms": 580
+      "ms": 693
     },
     {
       "file": "trades-2.json",
       "endpoint": "trades",
       "path": "/onchain/networks/solana/pools/3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp/trades/range",
       "params": {
-        "from": "2026-12-08T00:23",
-        "to": "2026-12-08T01:23",
+        "from": "2026-12-07T02:12",
+        "to": "2026-12-08T02:12",
         "per_page": "300",
         "include_anomalous": "true",
-        "cursor": "eyJidCI6IjIwMjYtMTItMDhUMDA6MjQ6MDIuMDAwMDAwMDAwWiIsImJuIjo0Nzg3ODgyMDAsInR4IjoiM040MTl0SEdqblFyeDJhb2ZwNUxRaGE4eWZQRXR4YnpGd0pBRXVUVTViQXU2Umg2akhrdVhXOVJDQVZVb3lFZEo1VjFLVzRvN0R3NHl6TGo2ZmNWempSayIsImxpIjoyMCwid2YiOjE3OTY2ODkzODAsImZwIjoiMjJlOTgxMTVlNzJhNDA2ODc5NjU5ZDBhYjRhN2Y2MTRjMGVkZjBmNGE5MGY0Y2Q0NTU1ODZhYWY5YTYxY2QzNSIsImlhdCI6MTc5NjY5MzAyMX0"
+        "cursor": "eyJidCI6IjIwMjYtMTItMDhUMDA6NTE6MzkuMDAwMDAwMDAwWiIsImJuIjo0Nzg3OTU5NjAsInR4IjoiMzVLQ0gzRmRVcktnbXlMc0dDb25Sa01abXBBam1DclhZQ3JNcnVkQkZNNktoUWd1WHpXaHpQd0FvamJpRW83UGpzeFBOZFJCamZNSG96a3RnQmtKN1F6OCIsImxpIjoyMCwid2YiOjE3OTY2MDk1MjAsImZwIjoiMWMyY2I1NGI4Y2FhMWQ0OGRjNTQ0NjY2YTNiZjc1OGExMmI0MjQ5YjgwNjBjMmVmY2NmYTIwYmEyMmRjMzdkYSIsImlhdCI6MTc5NjY5NTk2OX0"
       },
       "status": 200,
-      "ms": 336
+      "ms": 933
+    },
+    {
+      "file": "trades-3.json",
+      "endpoint": "trades",
+      "path": "/onchain/networks/solana/pools/3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp/trades/range",
+      "params": {
+        "from": "2026-12-07T02:12",
+        "to": "2026-12-08T02:12",
+        "per_page": "300",
+        "include_anomalous": "true",
+        "cursor": "eyJidCI6IjIwMjYtMTItMDdUMjM6MzI6MjAuMDAwMDAwMDAwWiIsImJuIjo0Nzg3NzM2NjAsInR4IjoiMmdXY3hZblVuaXVkOENObXV3Q0RYdmtZdlRCaXpYd1NyYnNqYXJmWm9NU3FIRzVNOGZ6V05QaExnVXpzMVhGOUVpaHZHUGJHaHo4Qko1ZHdUdTJ4M0E3MyIsImxpIjo0MCwid2YiOjE3OTY2MDk1MjAsImZwIjoiMWMyY2I1NGI4Y2FhMWQ0OGRjNTQ0NjY2YTNiZjc1OGExMmI0MjQ5YjgwNjBjMmVmY2NmYTIwYmEyMmRjMzdkYSIsImlhdCI6MTc5NjY5NTk3MH0"
+      },
+      "status": 200,
+      "ms": 571
+    },
+    {
+      "file": "trades-4.json",
+      "endpoint": "trades",
+      "path": "/onchain/networks/solana/pools/3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp/trades/range",
+      "params": {
+        "from": "2026-12-07T02:12",
+        "to": "2026-12-08T02:12",
+        "per_page": "300",
+        "include_anomalous": "true",
+        "cursor": "eyJidCI6IjIwMjYtMTItMDdUMjE6MTc6MjYuMDAwMDAwMDAwWiIsImJuIjo0Nzg3MzU3NzksInR4IjoiNWVwd0xvVmlkenFNS0pCOXFRVU5reWhrU0Fwb1BvYWpyUlQyS0ptU3IxZkFLM2puR25UYVlpamFlcmVobnJDckZEZkQ2ZDZNN0g2YXRtc2pNVlJnbkhyciIsImxpIjozMCwid2YiOjE3OTY2MDk1MjAsImZwIjoiMWMyY2I1NGI4Y2FhMWQ0OGRjNTQ0NjY2YTNiZjc1OGExMmI0MjQ5YjgwNjBjMmVmY2NmYTIwYmEyMmRjMzdkYSIsImlhdCI6MTc5NjY5NTk3MX0"
+      },
+      "status": 200,
+      "ms": 638
     },
     {
       "file": "topTraders.json",
@@ -87,7 +115,7 @@
         "include_address_label": "true"
       },
       "status": 200,
-      "ms": 1422
+      "ms": 1679
     },
     {
       "file": "topHolders.json",
@@ -98,7 +126,7 @@
         "include_pnl_details": "true"
       },
       "status": 200,
-      "ms": 599
+      "ms": 636
     },
     {
       "file": "holdersChart.json",
@@ -108,7 +136,7 @@
         "days": "7"
       },
       "status": 200,
-      "ms": 591
+      "ms": 394
     },
     {
       "file": "liquidityRemovals.json",
@@ -119,7 +147,7 @@
         "per_page": "50"
       },
       "status": 400,
-      "ms": 485
+      "ms": 382
     }
   ]
 }

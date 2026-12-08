@@ -40,14 +40,14 @@
         "pump-fun"
       ],
       "holders": {
-        "count": 218,
+        "count": 217,
         "distribution_percentage": {
-          "top_10": "99.9022",
-          "11_20": "0.0543",
-          "21_40": "0.0256",
-          "rest": "0.0179"
+          "top_10": "99.9057",
+          "11_20": "0.0531",
+          "21_40": "0.0238",
+          "rest": "0.0174"
         },
-        "last_updated": "2026-12-08T01:20:54Z"
+        "last_updated": "2026-12-08T02:10:53Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",

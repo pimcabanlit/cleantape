@@ -6,7 +6,7 @@
 // Run on a machine whose git-ignored .env holds COINGECKO_API_KEY (never paste it into a command). The
 // module runs against a throwaway in-memory Postgres (PGlite), so its budgets and cache work as in
 // production and nothing is written to Neon. Each token costs about 12 calls: token info, its pools,
-// the main pool, every pool at once, up to 4 trade pages for the last hour, top traders, top holders,
+// the main pool, every pool at once, up to 4 trade pages over the last 24 hours, top traders, top holders,
 // the holders chart and up to 2 pages of liquidity removals.
 //
 // The module's fetch is wrapped to keep each response body exactly as received, which is what the
@@ -18,6 +18,8 @@ import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
+import { sampleWindow } from '../server/checks/gather.js';
+import { pickMainPool } from '../server/checks/market.js';
 import { createCoingecko } from '../server/coingecko.js';
 import type { Db } from '../server/db/client.js';
 import * as schema from '../server/db/schema.js';
@@ -28,7 +30,6 @@ interface Token {
   token: string;
   folder: string;
   mint: string;
-  mainPool: string;
 }
 
 interface Call {
@@ -79,13 +80,14 @@ for (const token of tokens) {
   const calls: Call[] = [];
   const bodies = new Map<string, string>();
   const pages = new Map<string, number>();
+  let mainPool = ''; // picked from the token's pools, as a check picks it (server/checks/market.ts)
 
   const recordingFetch = async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
     const started = Date.now();
     const response = await fetch(input, init);
     const text = await response.clone().text();
-    const base = fileFor(url.pathname, token.mainPool);
+    const base = fileFor(url.pathname, mainPool);
     if (base) {
       const n = (pages.get(base) ?? 0) + 1;
       pages.set(base, n);
@@ -112,28 +114,33 @@ for (const token of tokens) {
 
   const cg = createCoingecko({ db: db as unknown as Db, settings: readSettings(), fetch: recordingFetch });
   const now = new Date();
-  const minute = (d: Date) => d.toISOString().slice(0, 16);
-  const window = { from: minute(new Date(now.getTime() - 3_600_000)), to: minute(now) };
+  const window = sampleWindow(now);
 
   const pools = await cg.tokenPools(token.mint);
   if (pools.refusal === 'key_unset') {
     console.error('record:validation: no key. Put COINGECKO_API_KEY in the git-ignored .env, then run this again.');
     process.exit(1);
   }
+  const main = pickMainPool(pools.data?.data ?? []);
+  if (!main) {
+    console.error(`record:validation: ${token.token} has no pool that holds anything and traded in 24 hours. Nothing written.`);
+    continue;
+  }
+  mainPool = main.address;
   await cg.tokenInfo(token.mint);
-  await cg.pool(token.mainPool);
+  await cg.pool(mainPool);
   const addresses = (pools.data?.data ?? []).map((p) => p.attributes.address);
   if (addresses.length) await cg.pools(addresses);
-  await cg.trades(token.mainPool, window);
+  await cg.trades(mainPool, window);
   await cg.topTraders(token.mint);
   await cg.topHolders(token.mint);
   await cg.holdersChart(token.mint);
-  await cg.liquidityRemovals(token.mainPool);
+  await cg.liquidityRemovals(mainPool);
 
   const recording = {
     token: token.token,
     mint: token.mint,
-    mainPool: token.mainPool,
+    mainPool,
     recordedAt: now.toISOString(),
     tradeWindow: window,
     via: 'CleanTape CoinGecko module (scripts/record-validation.ts)',

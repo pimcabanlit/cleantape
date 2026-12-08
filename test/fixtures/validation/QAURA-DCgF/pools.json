@@ -7,11 +7,11 @@
         "base_token_price_usd": "0.00000164257783413695213323801750047250112801598139899071992925808961",
         "base_token_price_native_currency": "0.0000000272313532459257",
         "base_token_balance": "926661494.261252",
-        "base_token_liquidity_usd": "1485.674370845143482717881520248355058932317608206290356846431",
+        "base_token_liquidity_usd": "1493.9986363181053741116273910643126939545573833415213129570242",
         "quote_token_price_usd": "59.168356553905404436775203429805469403840067117",
         "quote_token_price_native_currency": "1.0",
         "quote_token_balance": "7.969979925",
-        "quote_token_liquidity_usd": "469.235129156358077787265420654580430972117",
+        "quote_token_liquidity_usd": "471.8642636834045996693448893249193296743894",
         "base_token_price_quote_token": "0.00000002723135325",
         "quote_token_price_base_token": "36722376.2612539",
         "address": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
@@ -81,7 +81,7 @@
           "h6": "9.7943373986",
           "h24": "96.0988371067"
         },
-        "reserve_in_usd": "1954.9095",
+        "reserve_in_usd": "1965.8629",
         "locked_liquidity_percentage": "100.0"
       },
       "relationships": {
@@ -112,11 +112,11 @@
         "base_token_price_usd": "0.0006507998932468116512677644718419368273538031559871910509994938",
         "base_token_price_native_currency": "0.0000113974081416759",
         "base_token_balance": "1658.776226",
-        "base_token_liquidity_usd": "1.1155297025176138120909150065042",
+        "base_token_liquidity_usd": "1.1155788816254266064220039680616",
         "quote_token_price_usd": "57.99272541082658376261652762186845136664658762",
         "quote_token_price_native_currency": "1.0",
         "quote_token_balance": "0.019536895",
-        "quote_token_liquidity_usd": "1.152770297684821145136",
+        "quote_token_liquidity_usd": "1.152821118577017275328",
         "base_token_price_quote_token": "0.00001139740814",
         "quote_token_price_base_token": "87739.2462891092",
         "address": "5UcZsDQ4yyn64KwWuhjNYX6mkXVuUAt3LwHE8S6ivqSt",
@@ -186,7 +186,7 @@
           "h6": "0.0",
           "h24": "0.0"
         },
-        "reserve_in_usd": "2.2683",
+        "reserve_in_usd": "2.2684",
         "locked_liquidity_percentage": null
       },
       "relationships": {

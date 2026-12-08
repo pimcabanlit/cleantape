@@ -38,14 +38,14 @@
         "perpetuals-platforms"
       ],
       "holders": {
-        "count": 824919,
+        "count": 824917,
         "distribution_percentage": {
-          "top_10": "64.6877",
+          "top_10": "64.6878",
           "11_20": "6.4325",
-          "21_40": "5.6161",
-          "rest": "23.2637"
+          "21_40": "5.6159",
+          "rest": "23.2638"
         },
-        "last_updated": "2026-12-08T01:23:05Z"
+        "last_updated": "2026-12-08T02:09:54Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",

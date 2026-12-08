@@ -14,7 +14,7 @@ One folder per token, `<symbol>-<first 4 characters of the mint>`:
 | `tokenPools.json` | `GET /onchain/networks/solana/tokens/{mint}/pools`, page 1, with `base_token,quote_token,dex` |
 | `pool.json` | `GET /onchain/networks/solana/pools/{main pool}` with `include_volume_breakdown`, `include_composition` |
 | `pools.json` | `GET /onchain/networks/solana/pools/multi/{up to 20 pools}` with `include_composition` |
-| `trades[-n].json` | `GET /onchain/networks/solana/pools/{main pool}/trades/range`, the last hour, 300 a page, `include_anomalous`, at most 4 pages |
+| `trades[-n].json` | `GET /onchain/networks/solana/pools/{main pool}/trades/range` over the window in `recording.json` (the last 24 hours since the Dec 8 change; the last hour before it), 300 a page, `include_anomalous`, at most 4 pages, newest first |
 | `topTraders.json` | `GET /onchain/networks/solana/tokens/{mint}/top_traders`, `traders: 'max'`, `include_address_label` |
 | `topHolders.json` | `GET /onchain/networks/solana/tokens/{mint}/top_holders`, `holders: '40'`, `include_pnl_details` |
 | `holdersChart.json` | `GET /onchain/networks/solana/tokens/{mint}/holders_chart`, 7 days |
@@ -31,7 +31,7 @@ onchain data (token, pool, trade and holder addresses as CoinGecko publishes the
 ## Recording through the module
 
 Tokens 1, 2 and 7 to 11 are recorded by `npm run record:validation` (`scripts/record-validation.ts`, the
-list in `scripts/validation-tokens.json`), on a machine whose git-ignored `.env` holds the key. The script
+list in `scripts/validation-tokens.json`, each token's main pool picked as a check picks it), on a machine whose git-ignored `.env` holds the key. The script
 runs the CleanTape CoinGecko module against a throwaway in-memory Postgres, wraps its fetch to keep each
 response body as received, keeps no header, and stops without writing if any recorded text contains a
 `CG-`-shaped string (every CoinGecko key has that shape). About 12 calls a token. `test/fixtures.test.ts` checks every folder here.

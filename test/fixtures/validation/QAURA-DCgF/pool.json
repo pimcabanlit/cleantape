@@ -6,11 +6,11 @@
       "base_token_price_usd": "0.00000164257783413695213323801750047250112801598139899071992925808961",
       "base_token_price_native_currency": "0.0000000272313532459257",
       "base_token_balance": "926661494.261252",
-      "base_token_liquidity_usd": "1485.674370845143482717881520248355058932317608206290356846431",
+      "base_token_liquidity_usd": "1493.9986363181053741116273910643126939545573833415213129570242",
       "quote_token_price_usd": "59.168356553905404436775203429805469403840067117",
       "quote_token_price_native_currency": "1.0",
       "quote_token_balance": "7.969979925",
-      "quote_token_liquidity_usd": "469.235129156358077787265420654580430972117",
+      "quote_token_liquidity_usd": "471.8642636834045996693448893249193296743894",
       "base_token_price_quote_token": "0.00000002723135325",
       "quote_token_price_base_token": "36722376.2612539",
       "address": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
@@ -104,7 +104,7 @@
         "h6": "0.0",
         "h24": "32.7640096288"
       },
-      "reserve_in_usd": "1954.9095",
+      "reserve_in_usd": "1965.8629",
       "locked_liquidity_percentage": "100.0"
     },
     "relationships": {
