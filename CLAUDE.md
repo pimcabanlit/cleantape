@@ -120,6 +120,7 @@ npm run check                                     # types (tsc), every test (Vit
 npm test                                          # Vitest: the colour tokens against docs/look-and-feel.md, the migrations on PGlite (a real Postgres in memory) against docs/data-dictionary.md's tables, the API router and /api/health, the CoinGecko module through the real SDK against a fake fetch serving the recorded fixtures (every call, the cache, stale answers, each budget and cap refusing, each error state, paging, wallet privacy, the logs), the settings and limits against the data dictionary, a walk of the repo finding the SDK, the API host and the key in `server/coingecko.ts` only, the input rules, every page rendering with one h1, the attribution and the disclaimer, and no secret reaching the browser. No network, no key
 npm run db:generate -- --name <slug>              # after changing server/db/schema.ts: writes the next migration into db/migrations/ (never drizzle-kit push or migrate)
 npm run db:migrate                                # applies db/migrations/ to DATABASE_URL; does nothing when it is unset. Runs in the Vercel build (vercel-build)
+npm run record:validation [-- TOKEN ...]           # Pim's machine only, with the key in .env: records the validation tokens through the CoinGecko module into test/fixtures/validation/ (about 12 calls a token)
 node .claude/hooks/block-secrets.mjs --self-test  # the secret-blocking hook refuses a fake key and allows normal text
 ```
 

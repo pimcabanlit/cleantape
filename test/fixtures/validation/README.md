@@ -9,7 +9,7 @@ One folder per token, `<symbol>-<first 4 characters of the mint>`:
 
 | File | What it holds |
 | --- | --- |
-| `recording.json` | The token, its mint and main pool, when it was recorded and how, and for each call its file, endpoint, parameters, HTTP status and time taken |
+| `recording.json` | The token, its mint and main pool, when it was recorded and how, and for each call its file, endpoint, parameters, HTTP status and time taken. Recordings made by the script also give each call's path and the trade window |
 | `tokenInfo.json` | `GET /onchain/networks/solana/tokens/{mint}/info` |
 | `tokenPools.json` | `GET /onchain/networks/solana/tokens/{mint}/pools`, page 1, with `base_token,quote_token,dex` |
 | `pool.json` | `GET /onchain/networks/solana/pools/{main pool}` with `include_volume_breakdown`, `include_composition` |
@@ -27,3 +27,12 @@ them). A call that failed holds `{ "status": <HTTP status>, "error": <the error 
 No headers are kept, and no request ever carried the key in a file: the Dec 8 recordings were made through
 the claude.ai CoinGecko connector, which holds the key on CoinGecko's side. Everything here is public
 onchain data (token, pool, trade and holder addresses as CoinGecko publishes them).
+
+## Recording through the module
+
+Tokens 1, 2 and 7 to 11 are recorded by `npm run record:validation` (`scripts/record-validation.ts`, the
+list in `scripts/validation-tokens.json`), on a machine whose git-ignored `.env` holds the key. The script
+runs the CleanTape CoinGecko module against a throwaway in-memory Postgres, wraps its fetch to keep each
+response body as received, keeps no header, and stops without writing if any recorded text contains the
+key or a `CG-`-shaped string. About 12 calls a token. `test/fixtures.test.ts` checks every folder here.
+
