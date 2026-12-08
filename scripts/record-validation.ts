@@ -11,7 +11,8 @@
 //
 // The module's fetch is wrapped to keep each response body exactly as received, which is what the
 // tests serve back through the real SDK. No header is kept, so the key can't be; the script also stops
-// before writing if any recorded text contains the key or anything shaped like one.
+// before writing if any recorded text holds anything shaped like a key. The script never reads the key
+// itself: .env is loaded into the environment, and the module reads it from there (test/one-module.test.ts).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
@@ -46,11 +47,6 @@ try {
   process.loadEnvFile('.env');
 } catch {
   // No .env: the key may already be in the environment.
-}
-const key = process.env.COINGECKO_API_KEY;
-if (!key) {
-  console.error('record:validation: COINGECKO_API_KEY is not set (in .env or the environment).');
-  process.exit(1);
 }
 
 const all: Token[] = JSON.parse(readFileSync(join('scripts', 'validation-tokens.json'), 'utf8')).tokens;
@@ -114,12 +110,16 @@ for (const token of tokens) {
     return response;
   };
 
-  const cg = createCoingecko({ db: db as unknown as Db, settings: readSettings(), apiKey: key, fetch: recordingFetch });
+  const cg = createCoingecko({ db: db as unknown as Db, settings: readSettings(), fetch: recordingFetch });
   const now = new Date();
   const minute = (d: Date) => d.toISOString().slice(0, 16);
   const window = { from: minute(new Date(now.getTime() - 3_600_000)), to: minute(now) };
 
   const pools = await cg.tokenPools(token.mint);
+  if (pools.refusal === 'key_unset') {
+    console.error('record:validation: no key. Put COINGECKO_API_KEY in the git-ignored .env, then run this again.');
+    process.exit(1);
+  }
   await cg.tokenInfo(token.mint);
   await cg.pool(token.mainPool);
   const addresses = (pools.data?.data ?? []).map((p) => p.attributes.address);
@@ -143,7 +143,7 @@ for (const token of tokens) {
   files.set('recording.json', `${JSON.stringify(recording, null, 2)}\n`);
 
   for (const [file, text] of files) {
-    if (text.includes(key) || KEY_SHAPED.test(text)) {
+    if (KEY_SHAPED.test(text)) {
       console.error(`record:validation: ${token.token}/${file} holds something shaped like a key. Nothing written.`);
       process.exit(1);
     }
