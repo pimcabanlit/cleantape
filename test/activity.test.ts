@@ -361,6 +361,41 @@ describe('the activity answer', () => {
   });
 });
 
+// --------------------------------------------------------------------------------------- coverage
+
+describe('confidence and coverage', () => {
+  const inputs = ['tokenPools', 'tokenInfo', 'pool', 'trades', 'topTraders'] as const;
+
+  it('starts from an answer at high confidence with every input read', () => {
+    const a = activityAnswer(input());
+    expect(a.confidence).toBe('high');
+    expect(Object.values(a.coverage).map((c) => c.status)).toEqual(['ok', 'ok', 'ok', 'ok', 'ok']);
+    expect(a.coverage.trades!.pages).toEqual([]);
+  });
+
+  for (const name of inputs) {
+    for (const status of ['error', 'missing'] as const) {
+      it(`drops below high and says why when ${name} is ${status}`, () => {
+        const base = activityAnswer(input());
+        const a = activityAnswer(input({ [name]: failed(status) }));
+        expect(a.confidence).not.toBe('high');
+        expect(a.coverage[name]!.status).toBe(status);
+        const notes = a.gaps.map((g) => g.note);
+        expect(notes.length).toBeGreaterThan(base.gaps.length);
+        expect(a.lines.map((l) => l.code), 'a failed read is never "no trades"').not.toContain('no_trades');
+        if (name === 'topTraders') expect(a.gaps.map((g) => g.code)).toContain('top_traders_missing');
+        else expect(notes.join(' | ')).toMatch(new RegExp(status === 'missing' ? 'came back empty' : 'failed'));
+      });
+    }
+  }
+
+  it('names an input that was not fetched because there was no pool', () => {
+    const a = activityAnswer(input({ tokenPools: ok(tokenPools(poolItem('drained', 0, 0))), pool: null, trades: null }));
+    expect(a.coverage.pool!.status).toBe('not_fetched');
+    expect(a.gaps.map((g) => g.code)).toEqual(['no_main_pool']);
+  });
+});
+
 // --------------------------------------------------------------------------------------- recordings
 
 describe('the validation recordings', () => {

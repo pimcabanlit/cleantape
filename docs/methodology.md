@@ -169,6 +169,8 @@ A gap is never filled with a guess, and each one is named on the page.
 | Wallets that didn't buy on the market hold more than half of counted value | — | low |
 | Composition missing for pools holding more than half the depth, so their depth is half the reserve | — | drops |
 | A value dropped by a sanity limit | drops if in its inputs | drops if in its inputs |
+| Any other input that failed, came back empty or was refused (token info, the pools, the main or exit pool's data, the trade sample, the holders chart, liquidity events other than "not tracked") | drops, and names it | drops, and names it |
+| Liquidity events not tracked for the DEX | — | shown as "not tracked for this DEX", not a gap |
 | Data older than its cache time because CoinGecko was unreachable | both drop, and the time is shown | |
 
 ## What CleanTape can't see
@@ -217,6 +219,13 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
 11. **Deep needs depth** (Rules, 3): on Dec 8 QAURA's pools held $473 in all and its market buyers $114,
     which made it "deep" by the ratios alone. Under `T_mainpool_depth` in all, the answer is at most
     "tight".
+
+**Dec 8, confidence and coverage** (Phase 3, task 3):
+
+12. **Every input that failed is a gap** (Confidence): token info or the holders chart failing used to
+    leave an answer at high confidence. Each answer now lists every input with its status, fetch time
+    and cache key, and names each one that failed. A failed read is never reported as "no trades" or
+    "no pool".
 
 ## Decided questions
 
