@@ -1,0 +1,20 @@
+# Gitleaks: the default rules, plus one narrow allowlist for public Solana addresses.
+#
+# CoinGecko's responses name tokens, pools and wallets by their base58 address, in keys such as
+# "base_token_address". The default generic-api-key rule reads "token" in the key and the address's
+# entropy as a secret (PR 9's fixtures, Dec 8). An address is public by design.
+#
+# The allowlist only matches a JSON key ending in "address" (or "_mint") whose whole value is 32 to 44
+# base58 characters: a public key's length. It can't hide a CoinGecko key (they start "CG-", and "-"
+# isn't base58), a Solana secret key (64 bytes, about 88 base58 characters, or a JSON array), or a
+# connection string. Any other finding still fails the scan.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public Solana addresses in CoinGecko responses"
+regexTarget = "line"
+regexes = [
+  '''^\s*"[a-z_]*(address|_mint)":\s*"[1-9A-HJ-NP-Za-km-z]{32,44}",?\s*$''',
+]
