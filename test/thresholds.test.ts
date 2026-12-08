@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ACTIVITY_SIGNALS } from '../server/checks/activity';
+import { EXIT_SIGNALS } from '../server/checks/exit';
 import * as thresholds from '../server/thresholds';
 
 const doc = readFileSync('docs/methodology.md', 'utf8');
@@ -20,7 +21,7 @@ const tableRows = (text: string) =>
     .split('\n')
     .filter((l) => l.startsWith('| ') && !l.startsWith('| ---'))
     .slice(1)
-    .map((l) => l.slice(2, -2).split(' | '));
+    .map((l) => l.split(/(?<!\\)\|/).slice(1, -1).map((cell) => cell.trim()));
 
 /** "$10k" → 10000, "70%" → 0.7, "15 minutes" → 15, "10×" → 10, "0.5" → 0.5. */
 function parseValue(text: string): number {
@@ -61,6 +62,19 @@ describe('activity signals', () => {
     expect(rows.map((r) => r[0])).toEqual(Object.keys(ACTIVITY_SIGNALS));
     for (const [id, name, formula] of rows) {
       const s = ACTIVITY_SIGNALS[id as keyof typeof ACTIVITY_SIGNALS];
+      expect(name, id).toBe(s.name);
+      expect(formula, id).toBe(s.formula);
+    }
+  });
+});
+
+describe('exit signals', () => {
+  it('match the methodology table word for word', () => {
+    const exit = doc.slice(doc.indexOf('\n## The exit answer'));
+    const rows = tableRows(exit.slice(0, exit.indexOf('\n### Rules'))).filter((r) => /^E\d$/.test(r[0]!));
+    expect(rows.map((r) => r[0])).toEqual(Object.keys(EXIT_SIGNALS));
+    for (const [id, name, formula] of rows) {
+      const s = EXIT_SIGNALS[id as keyof typeof EXIT_SIGNALS];
       expect(name, id).toBe(s.name);
       expect(formula, id).toBe(s.formula);
     }

@@ -25,6 +25,9 @@ Pim settled its one open question on Dec 6 (Decided questions, below).
   the ones most worth checking, and on Dec 8 QAURA's and QI's pools held under $2k. The activity answer
   reads the main pool; the exit answer reads every pool the token has. When the main pool holds under
   half the token's 24-hour volume, the answer says so and confidence drops one step.
+- **The exit pool** is the pool the exit answer's rule 1, E7 and E8 read: the main pool, or when no pool
+  holds anything or traded (a drained token), the pool with the largest reserve, then the most 24-hour
+  volume, then the first listed.
 - **Windows.** Counts and volumes compared with each other always come from the same window of the same
   response (the pool data's `transactions` and `volume_usd` for 5 m, 15 m, 30 m, 1 h, 6 h and 24 h). The
   trade sample's real span is measured from its first and last trade and always shown ("600 trades over
@@ -36,10 +39,10 @@ Pim settled its one open question on Dec 6 (Decided questions, below).
 - **Missing is not zero.** An empty Beta answer, a `400` "not tracked", or a field absent from a response
   is recorded as missing, shown as missing, and lowers confidence (Confidence, below). It never enters a
   formula as 0.
-- **Sanity limits.** A value that can't be true is dropped and noted, not used: a liquidity event worth
-  more than `T_event_sanity` (10) times the pool's largest 24-hour volume or reserve seen (on Dec 6 one
-  PumpSwap removal read $11.56 billion on a pool that traded $17M), a negative reserve, a trade with a
-  zero or missing price.
+- **Sanity limits.** A value that can't be true is dropped and noted, not used: a liquidity event whose
+  stated `volume_in_usd` is more than `T_event_sanity` (10) times twice its other side's value (on Dec 6
+  one PumpSwap removal read $11.56 billion; its SOL side was worth $78k), a negative reserve, a trade
+  with a zero or missing price.
 - **Untrusted text.** Names, symbols, labels and URLs from any response are escaped where shown and
   never used in a formula, a file name or a prompt.
 - **Wording.** Labels describe what the data shows. Words such as scam, rug, insider, wash trading or
@@ -118,24 +121,29 @@ counts and prices, the sample's span, and the pool data's counts for each window
 
 | # | Signal | Formula | Notes and known false positives |
 | --- | --- | --- | --- |
-| E1 | Holders counted | Top 40 holders, minus any labelled `LP`, any address equal to one of the token's pool addresses, and the burn address `1nc1nerator11111111111111111111111111111111` | Exchange, treasury, vesting and lock accounts have no label and can't be removed by address; E3 sets them apart instead |
+| E1 | Holders counted | Top 40 holders, minus any labelled `LP` or `Pool Authority`, any address equal to one of the token's pool addresses, and the burn address `1nc1nerator11111111111111111111111111111111` | Exchange, treasury, vesting and lock accounts can't be removed by address, and their labels vary (`Wallet 3`, `1`, `2` on Dec 8); E3 sets them apart instead |
 | E2 | Market buyers | Counted holders with a buy count of at least 1 | Their value and unrealized PnL are shown |
 | E3 | Wallets that didn't buy on the market | Counted holders with no buy history | A team, a treasury, an exchange, a lock or an airdrop look the same here. Never called insiders. ZEREBRO, Dec 6: 29 of 40, the largest holding 46% of supply |
 | E4 | Exit ratio | E2's total value ÷ the depth of all the token's pools | Concentrated-liquidity pools (CLMM, DLMM) hold depth in a price range, so a large sell can cost more than the ratio suggests; said in the detail |
 | E5 | The same for the top 10 | The 10 largest market buyers' value ÷ depth | Shows whether a few holders alone could empty the pools |
 | E6 | The largest market buyer | Its value ÷ depth, and its share of supply | |
-| E7 | Locked liquidity | The main pool's `locked_liquidity_percentage` | Missing on many DEXes; shown only when present. Not evidence of safety on its own: the four drained PumpSwap pools in the validation set still read 100% on Dec 8, after their reserve was removed |
-| E8 | Liquidity removed | Sum of removals in the last 7 days ÷ (that sum + current reserve), main pool | PumpSwap only, as of Dec 6. Elsewhere shown as "not tracked for this DEX", which is not a gap in the answer |
+| E7 | Locked liquidity | The exit pool's `locked_liquidity_percentage` | Missing on many DEXes; shown only when present. Not evidence of safety on its own: the four drained PumpSwap pools in the validation set still read 100% on Dec 8, after their reserve was removed |
+| E8 | Liquidity removed | Sum of removals in the last 7 days ÷ (that sum + current reserve), exit pool, each removal valued at twice its other side (SOL, USDC) | PumpSwap only, as of Dec 6. Elsewhere shown as "not tracked for this DEX", which is not a gap in the answer |
 | E9 | Holder growth | Holders now ÷ holders 7 days ago | Airdrops and dust sends inflate holder counts; context only |
 
 ### Rules
 
-1. **Liquidity pulled:** when E8 ≥ `T_pulled` (80%) or the main pool's reserve is under `T_empty` ($1k)
-   after having been at least 10 times that, the answer is **Thin**, with the line "liquidity was
-   removed" and the removal transactions linked. (Dec 6: QRL/SOL traded $18.6M in 24 hours and held $0
-   after one $183,509 removal.)
+0. **No label** when the token has no pool, the exit pool's data is missing, or (after rule 1) top
+   holders are empty or fewer than 20, or the depth is missing.
+1. **Liquidity pulled:** when E8 ≥ `T_pulled` (80%) or the exit pool's reserve is under `T_empty` ($1k)
+   after having been at least 10 times that (its removals plus its reserve, or its 24-hour volume, reach
+   10 times `T_empty`), the answer is **Thin**, with the line "liquidity was removed" (or "the pool is
+   empty") and the removal transactions linked. (Dec 6: QRL/SOL traded $18.6M in 24 hours and held $0
+   after one $183,509 removal.) Holder values are not shown then: they come from a price set by an
+   empty pool, not a price anyone could sell at.
 2. **Thin:** E4 > `T_thin` (2): market buyers hold more than twice what the pools could absorb.
-3. **Deep:** E4 ≤ `T_deep` (0.5) and E6 ≤ `T_deep_one` (0.1).
+3. **Deep:** E4 ≤ `T_deep` (0.5), E6 ≤ `T_deep_one` (0.1), and the pools hold at least
+   `T_mainpool_depth` ($10k) in all.
 4. **Tight:** anything else.
 
 Wallets that didn't buy on the market are always shown on their own line, with their value against the
@@ -159,7 +167,7 @@ A gap is never filled with a guess, and each one is named on the page.
 | The main pool holds under half the token's 24-hour volume | drops | — |
 | Top holders empty or fewer than 20 returned | — | low, and no label: "not enough holder data" |
 | Wallets that didn't buy on the market hold more than half of counted value | — | low |
-| Composition missing, depth from half the reserve | — | drops |
+| Composition missing for pools holding more than half the depth, so their depth is half the reserve | — | drops |
 | A value dropped by a sanity limit | drops if in its inputs | drops if in its inputs |
 | Data older than its cache time because CoinGecko was unreachable | both drop, and the time is shown | |
 
@@ -194,6 +202,21 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
    wallets". BONK's busiest pool held $64k, its pools about $357k. Every signal still reads the main
    pool's depth. Known false positive: a young token could pad its pools list with a pool against a
    worthless token of its own, which is why age or a CoinGecko listing is also required.
+
+**Dec 8, building the exit answer on the 24-hour recordings** (Phase 3, task 2):
+
+8. **E8 values each removal at twice its other side.** On a drained pool the token's own price is set by
+   an empty pool: QUANTONK's one removal was stated at $11.56 billion, but its SOL side was worth $78k.
+   Twice the SOL or USDC side gives a value comparable with a reserve, and the sanity limit now compares
+   the stated value with it, rather than with the pool's volume or reserve, which are both near zero by
+   the time a drained pool is checked (the four drained pools traded $0 in the 24 hours before Dec 8).
+9. **The exit pool** (Conventions): a drained token has no main pool, since nothing in it holds or
+   trades, yet its pool is the one rule 1 reads.
+10. **`Pool Authority` is a pool account** (E1): SOL's top holders on Dec 8 had 15 accounts labelled
+    `LP`, one labelled `Pool Authority`, and seven pool addresses.
+11. **Deep needs depth** (Rules, 3): on Dec 8 QAURA's pools held $473 in all and its market buyers $114,
+    which made it "deep" by the ratios alone. Under `T_mainpool_depth` in all, the answer is at most
+    "tight".
 
 ## Decided questions
 
