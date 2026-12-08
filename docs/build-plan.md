@@ -272,6 +272,14 @@ The rules for every phase:
    pools, labelled as an estimate, or not at all if `methodology.md` can't justify it.
    Done when: as task 1, plus tests that an LP account or a pool address is never counted as a holder,
    and that a token whose top holder has no buy history shows "unclear" with lowered confidence.
+   Status (Dec 8): **done in code.** `server/checks/exit.ts` holds E1 to E9, the exit pool, the depth of
+   all pools, the rules and the evidence, and `test/exit.test.ts` checks each one on hand-made inputs and
+   every recording through the module. "Unclear" is the methodology's wording: wallets that didn't buy
+   on the market are set apart on their own line, and when they hold most of the value the confidence
+   is low with the sentence that CleanTape can't tell whether they are locked, an exchange or free to
+   sell. No price-impact estimate: the methodology can't justify one across CLMM and DLMM pools. Four
+   methodology changes came from the recordings (its Changes, 8 to 11). All four drained pools are
+   thin with their removals linked; JUP and BONK are never thin.
 3. **Confidence and coverage.** Each answer says what it read and what was missing: a Beta endpoint
    empty, top traders not covered (tokens created before Sep 1, 2023, stablecoins, wrapped tokens),
    liquidity events not tracked for the DEX, a trade sample covering only minutes. Confidence drops

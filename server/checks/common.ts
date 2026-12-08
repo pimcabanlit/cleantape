@@ -39,7 +39,10 @@ export interface Gap {
     | 'value_dropped'
     | 'stale'
     | 'no_main_pool'
-    | 'no_trades';
+    | 'no_trades'
+    | 'holders_missing'
+    | 'outside_market_majority'
+    | 'depth_estimated';
   note: string;
 }
 

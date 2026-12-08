@@ -19,7 +19,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { sampleWindow } from '../server/checks/gather.js';
-import { pickMainPool } from '../server/checks/market.js';
+import { pickExitPool } from '../server/checks/exit.js';
 import { createCoingecko } from '../server/coingecko.js';
 import type { Db } from '../server/db/client.js';
 import * as schema from '../server/db/schema.js';
@@ -80,7 +80,7 @@ for (const token of tokens) {
   const calls: Call[] = [];
   const bodies = new Map<string, string>();
   const pages = new Map<string, number>();
-  let mainPool = ''; // picked from the token's pools, as a check picks it (server/checks/market.ts)
+  let mainPool = ''; // picked from the token's pools as a check picks it: the main pool, or a drained token's pool (server/checks/exit.ts)
 
   const recordingFetch = async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
@@ -121,12 +121,12 @@ for (const token of tokens) {
     console.error('record:validation: no key. Put COINGECKO_API_KEY in the git-ignored .env, then run this again.');
     process.exit(1);
   }
-  const main = pickMainPool(pools.data?.data ?? []);
-  if (!main) {
-    console.error(`record:validation: ${token.token} has no pool that holds anything and traded in 24 hours. Nothing written.`);
+  const picked = pickExitPool(pools.data?.data ?? []);
+  if (!picked) {
+    console.error(`record:validation: ${token.token} has no pool. Nothing written.`);
     continue;
   }
-  mainPool = main.address;
+  mainPool = picked;
   await cg.tokenInfo(token.mint);
   await cg.pool(mainPool);
   const addresses = (pools.data?.data ?? []).map((p) => p.attributes.address);
