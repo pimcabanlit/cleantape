@@ -63,10 +63,11 @@ All through the one CoinGecko module, on Solana (`network: 'solana'`). Cache tim
 
 ## Context: is this an established market?
 
-Busy trading by a few wallets means different things on a day-old pool and on a deep, old one. A pool
+Busy trading by a few wallets means different things on a day-old pool and on a deep, old one. A token
 counts as an **established market** when both hold:
 
-- its depth is at least `T_established_depth` ($250k), and
+- its market's depth is at least `T_established_depth` ($250k): half of each pool's `reserve_in_usd`,
+  summed over the token's pools list (its first page, up to 20 pools), and
 - the token is at least `T_established_age` (30) days old, or it has a `coingecko_coin_id` (listed on
   CoinGecko's main site).
 
@@ -187,6 +188,12 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
    had no trade in the last hour on Dec 8).
 5. **Age is a lower bound** from the launchpad date or the earliest pool (Context).
 6. **No label without trades** (Rules, 0).
+7. **An established market is judged by all its pools, not the main pool alone** (Context). On the
+   24-hour recordings JUP's busiest pool held $243k of depth, just under `T_established_depth`, while its
+   20 listed pools held about $1.6M, so its market makers counted against it and JUP came out "mostly a few
+   wallets". BONK's busiest pool held $64k, its pools about $357k. Every signal still reads the main
+   pool's depth. Known false positive: a young token could pad its pools list with a pool against a
+   worthless token of its own, which is why age or a CoinGecko listing is also required.
 
 ## Decided questions
 

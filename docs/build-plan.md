@@ -259,9 +259,10 @@ The rules for every phase:
    Status (Dec 8): **done in code.** `server/thresholds.ts` holds every `T_` (a test reads the
    methodology's table), `server/checks/` the signals A1 to A8, the main pool, depth, age, the rules and
    the evidence, and `test/activity.test.ts` checks each one by hand-made inputs and every recording end
-   to end through the module. Building it on the recordings corrected the methodology in six places
-   (its Changes section), and the recorder now picks the main pool itself and samples the last 24
-   hours, so QAURA and JUP need recording again before task 4.
+   to end through the module. Building it on the recordings corrected the methodology in seven places
+   (its Changes section). The recorder now picks the main pool itself and samples the last 24 hours, and
+   Pim recorded the seven tokens again that way on Dec 8: no deep control comes out "mostly a few
+   wallets", and every one is seen as an established market.
 2. **Could the pool absorb the big holders leaving?** The top 40 holders with LP-labelled accounts and
    every pool address of the token removed; their total value against the depth of all the token's
    pools; the same for the top 10; holders who bought on the market (with their unrealized profit)

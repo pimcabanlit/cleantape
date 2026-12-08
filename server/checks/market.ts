@@ -1,4 +1,4 @@
-// The main pool, a pool's depth, the token's age and whether a pool is an established market
+// The main pool, a pool's depth, the market's depth, the token's age and whether it is an established market
 // (docs/methodology.md, Conventions and Context).
 import type { Pool, TokenInfo, TokenPools } from '../coingecko.js';
 import { T_established_age, T_established_depth, T_mainpool_depth } from '../thresholds.js';
@@ -80,8 +80,18 @@ export function ageOf(info: TokenInfo | null, pools: TokenPools['data'], now: Da
   return { days: Math.max(0, days(oldest.iso)), from: oldest.from };
 }
 
-/** Established market: depth ≥ T_established_depth, and age ≥ T_established_age days or listed on CoinGecko. */
-export function isEstablished(depth: Depth, age: Age, info: TokenInfo | null): boolean {
+/**
+ * The market's depth: half of each pool's `reserve_in_usd`, summed over the token's pools list (its first
+ * page, up to 20 pools). Null when no pool reports a reserve. Context only: the activity signals read the
+ * main pool's depth.
+ */
+export function marketDepthOf(pools: TokenPools['data']): number | null {
+  const reserves = pools.map((p) => num(p.attributes.reserve_in_usd)).filter((r): r is number => r !== null && r >= 0);
+  return reserves.length ? reserves.reduce((sum, r) => sum + r / 2, 0) : null;
+}
+
+/** Established market: market depth ≥ T_established_depth, and age ≥ T_established_age days or listed on CoinGecko. */
+export function isEstablished(marketDepth: number | null, age: Age, info: TokenInfo | null): boolean {
   const listed = !!(info?.attributes as Record<string, unknown> | undefined)?.coingecko_coin_id;
-  return (depth.usd ?? 0) >= T_established_depth && ((age.days ?? 0) >= T_established_age || listed);
+  return (marketDepth ?? 0) >= T_established_depth && ((age.days ?? 0) >= T_established_age || listed);
 }

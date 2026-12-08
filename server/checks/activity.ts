@@ -29,7 +29,7 @@ import {
   type Line,
   type Signal,
 } from './common.js';
-import { ageOf, depthOf, isEstablished, pickMainPool, type Age, type Depth } from './market.js';
+import { ageOf, depthOf, isEstablished, marketDepthOf, pickMainPool, type Age, type Depth } from './market.js';
 
 /** Each signal's name and formula, word for word as methodology.md's table has them (a test compares). */
 export const ACTIVITY_SIGNALS = {
@@ -113,7 +113,10 @@ export interface ActivityAnswer {
   confidence: Confidence;
   gaps: Gap[];
   established: boolean;
+  /** The main pool's depth, which A3 reads. */
   depth: Depth;
+  /** Half the reserve of every pool in the token's pools list, which the established-market test reads. */
+  marketDepth: number | null;
   age: Age;
   uniqueTraders24h: number | null;
   sample: Omit<Sample, 'trades'> & { size: number };
@@ -317,7 +320,8 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
   const pool = usable(input.pool) ? input.pool.data : null;
   const depth: Depth = pool ? depthOf(pool.data, mint) : { usd: null, from: null };
   const age = ageOf(info, pools, now);
-  const established = isEstablished(depth, age, info);
+  const marketDepth = marketDepthOf(pools);
+  const established = isEstablished(marketDepth, age, info);
   const sample = parseSample(usable(input.trades) ? input.trades.data : null, mint);
   const gaps: Gap[] = [];
   const lines: Line[] = [];
@@ -411,6 +415,7 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
     gaps,
     established,
     depth,
+    marketDepth,
     age,
     uniqueTraders24h,
     sample: { ...sampleSummary, size: sample.trades.length },

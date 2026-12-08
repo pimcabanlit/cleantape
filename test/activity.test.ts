@@ -15,7 +15,7 @@ import {
 } from '../server/checks/activity';
 import { confidenceFrom, num, type Gap } from '../server/checks/common';
 import { sampleWindow, gatherActivity } from '../server/checks/gather';
-import { ageOf, depthOf, isEstablished, pickMainPool } from '../server/checks/market';
+import { ageOf, depthOf, isEstablished, marketDepthOf, pickMainPool } from '../server/checks/market';
 import { EVIDENCE_MAX } from '../server/limits';
 import { emptyTables, testDb } from './db';
 import { readRecording, recordedModule, recordingFolders } from './recorded';
@@ -153,15 +153,20 @@ describe('age and the established market', () => {
     expect(ageOf(null, [], NOW)).toEqual({ days: null, from: null });
   });
 
-  it('needs depth, and age or a CoinGecko listing', () => {
-    const deep = { usd: 300_000, from: 'composition' as const };
+  it("measures the market's depth over all its pools", () => {
+    expect(marketDepthOf(tokenPools(poolItem('a', 400_000, 1), poolItem('b', 200_000, 1), poolItem('c', null, 1)).data)).toBe(300_000);
+    expect(marketDepthOf(tokenPools(poolItem('c', null, 1)).data)).toBeNull();
+  });
+
+  it('needs market depth, and age or a CoinGecko listing', () => {
+    const deep = 300_000;
     const young = { days: 5, from: 'earliest_pool' as const };
     const old = { days: 40, from: 'earliest_pool' as const };
     expect(isEstablished(deep, old, info())).toBe(true);
     expect(isEstablished(deep, young, info())).toBe(false);
     expect(isEstablished(deep, young, info({ coingecko_coin_id: 'x' }))).toBe(true);
-    expect(isEstablished({ usd: 100_000, from: 'composition' }, old, info({ coingecko_coin_id: 'x' }))).toBe(false);
-    expect(isEstablished({ usd: null, from: null }, { days: null, from: null }, null)).toBe(false);
+    expect(isEstablished(100_000, old, info({ coingecko_coin_id: 'x' }))).toBe(false);
+    expect(isEstablished(null, { days: null, from: null }, null)).toBe(false);
   });
 });
 
@@ -299,9 +304,14 @@ describe('the activity answer', () => {
 
   it('adds the turnover line off an established market', () => {
     const pool = ok(poolData({ quoteLiquidity: 10_000, h24: { buys: 2_000, sells: 2_000, unique: 800, volume: 400_000 } }));
-    const a = activityAnswer(input({ pool }));
+    const a = activityAnswer(input({ pool, tokenPools: ok(tokenPools(poolItem('P1', 20_000, 400_000))) }));
+    expect(a.established).toBe(false);
+    expect(a.marketDepth).toBe(10_000);
     expect(a.signals.A3.value).toBe(40);
     expect(a.lines).toContainEqual({ code: 'turnover', value: 40 });
+
+    // An established market's turnover is shown as a fact (A3) but never adds the line.
+    expect(activityAnswer(input({ pool })).lines.map((l) => l.code)).not.toContain('turnover');
   });
 
   it('gives no label without trades, at low confidence', () => {
@@ -389,9 +399,13 @@ describe('the validation recordings', () => {
     for (const folder of ['ZEREBRO-8x5V', 'ACT-GJAF', 'JUP-JUPy', 'BONK-DezX', 'SOL-So11']) expect((await answer(folder)).label, folder).not.toBe('few_wallets');
   });
 
-  it('calls SOL/USDC spread, and sets its market makers aside on ACT', async () => {
+  it('sees every deep control as an established market and sets its market makers aside', async () => {
+    for (const folder of ['ZEREBRO-8x5V', 'ACT-GJAF', 'JUP-JUPy', 'BONK-DezX', 'SOL-So11']) {
+      const a = await answer(folder);
+      expect(a.established, folder).toBe(true);
+      expect(a.lines.map((l) => l.code), folder).toContain('market_makers');
+    }
     expect((await answer('SOL-So11')).label).toBe('spread');
-    expect((await answer('ACT-GJAF')).lines.map((l) => l.code)).toContain('market_makers');
   });
 
   it('says QI is mostly micro-trades', async () => {
