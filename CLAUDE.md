@@ -6,7 +6,7 @@ The listing's facts (prizes, rules, judging, submission) are in the claude.ai do
 
 ## Status (Dec 6)
 
-The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look (`docs/look-and-feel.md`, Solana night, with a clickable mockup) are written too. What is left of the planning phase (build plan, Phase 1) is the open spikes and recording the validation set, and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look (`docs/look-and-feel.md`, Night chart since Dec 8, with a clickable mockup) are written too. What is left of the planning phase (build plan, Phase 1) is the open spikes and recording the validation set, and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 
@@ -35,7 +35,7 @@ The docs in `docs/` are the source of truth, and code follows them. If code and 
 - `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment. **Exists (Dec 6, before code).**
 - `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time. **Exists (Dec 6, before code).**
 - `docs/requirements-map.md`: every listing rule and judging criterion against what is built. **Exists (Dec 6).**
-- `docs/look-and-feel.md`: the visual direction, chosen with `ui-ux-pro-max`, distinct from the Builder Kit recipes. **Exists (Dec 6: Solana night, with `docs/mockup/index.html`).**
+- `docs/look-and-feel.md`: the visual direction, chosen with `ui-ux-pro-max`, distinct from the Builder Kit recipes. **Exists (Dec 8: Night chart, replacing Dec 6's Solana night, with `docs/mockup/index.html`).**
 
 ## Guardrails
 
