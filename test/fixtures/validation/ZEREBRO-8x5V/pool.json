@@ -1,0 +1,164 @@
+{
+  "data": {
+    "id": "solana_3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp",
+    "type": "pool",
+    "attributes": {
+      "base_token_price_usd": "0.0232184728625020233004421621534773333163465296",
+      "base_token_price_native_currency": "0.000391289672277452",
+      "base_token_balance": "44304697.351504",
+      "base_token_liquidity_usd": "1023274.7889794834382799769206840354814485067721156071496",
+      "quote_token_price_usd": "59.042602919149332069498769081",
+      "quote_token_price_native_currency": "1.0",
+      "quote_token_balance": "17379.238781407",
+      "quote_token_liquidity_usd": "1025828.746620516311228438435257183648911475666",
+      "base_token_price_quote_token": "0.0003912896723",
+      "quote_token_price_base_token": "2555.651403165",
+      "address": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp",
+      "name": "ZEREBRO / SOL",
+      "pool_name": "ZEREBRO / SOL",
+      "pool_fee_percentage": null,
+      "pool_created_at": "2024-10-28T19:08:28Z",
+      "fdv_usd": "23217204.2626925",
+      "market_cap_usd": "23217204.2626925",
+      "price_change_percentage": {
+        "m5": "0.329",
+        "m15": "0.237",
+        "m30": "0.885",
+        "h1": "-0.575",
+        "h6": "0.86",
+        "h24": "-4.718"
+      },
+      "transactions": {
+        "m5": {
+          "buys": 1,
+          "sells": 71,
+          "buyers": 1,
+          "sellers": 1,
+          "unique_traders": 2
+        },
+        "m15": {
+          "buys": 2,
+          "sells": 110,
+          "buyers": 2,
+          "sellers": 3,
+          "unique_traders": 5
+        },
+        "m30": {
+          "buys": 94,
+          "sells": 132,
+          "buyers": 4,
+          "sellers": 5,
+          "unique_traders": 7
+        },
+        "h1": {
+          "buys": 103,
+          "sells": 199,
+          "buyers": 6,
+          "sellers": 11,
+          "unique_traders": 14
+        },
+        "h6": {
+          "buys": 672,
+          "sells": 725,
+          "buyers": 33,
+          "sellers": 64,
+          "unique_traders": 80
+        },
+        "h24": {
+          "buys": 4804,
+          "sells": 4769,
+          "buyers": 339,
+          "sellers": 304,
+          "unique_traders": 460
+        }
+      },
+      "volume_usd": {
+        "m5": "1577.25689155",
+        "m15": "3667.8453819462",
+        "m30": "9682.649088502",
+        "h1": "13133.3342805807",
+        "h6": "82553.4601591145",
+        "h24": "596081.549920135"
+      },
+      "net_buy_volume_usd": {
+        "m5": "-1577.13880634418",
+        "m15": "-3657.746900538",
+        "m30": "307.9656750965",
+        "h1": "-1606.2303117287",
+        "h6": "10448.1568746047",
+        "h24": "19829.63626305"
+      },
+      "buy_volume_usd": {
+        "m5": "0.05904260292",
+        "m15": "5.0492407041",
+        "m30": "4995.3073817993",
+        "h1": "5763.551984426",
+        "h6": "46500.8085168596",
+        "h24": "307955.593091593"
+      },
+      "sell_volume_usd": {
+        "m5": "1577.1978489471",
+        "m15": "3662.7961412421",
+        "m30": "4687.3417067028",
+        "h1": "7369.7822961547",
+        "h6": "36052.6516422549",
+        "h24": "288125.956828543"
+      },
+      "reserve_in_usd": "2049103.5356",
+      "locked_liquidity_percentage": "99.3999999999789"
+    },
+    "relationships": {
+      "base_token": {
+        "data": {
+          "id": "solana_8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+          "type": "token"
+        }
+      },
+      "quote_token": {
+        "data": {
+          "id": "solana_So11111111111111111111111111111111111111112",
+          "type": "token"
+        }
+      },
+      "dex": {
+        "data": {
+          "id": "raydium",
+          "type": "dex"
+        }
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "solana_8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "type": "token",
+      "attributes": {
+        "address": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+        "name": "zerebro",
+        "symbol": "ZEREBRO",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/51289/large/zerebro_2.png?1730588883",
+        "coingecko_coin_id": "zerebro"
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "raydium",
+      "type": "dex",
+      "attributes": {
+        "name": "Raydium"
+      }
+    }
+  ]
+}

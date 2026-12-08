@@ -15,7 +15,8 @@
     "check": "npm run typecheck && npm run test && npm run build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-migrate.ts",
-    "vercel-build": "npm run db:migrate && npm run build"
+    "vercel-build": "npm run db:migrate && npm run build",
+    "record:validation": "tsx scripts/record-validation.ts"
   },
   "dependencies": {
     "@coingecko/coingecko-typescript": "^9.1.0",
@@ -40,6 +41,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "drizzle-kit": "^0.31.11",
     "jsdom": "^31.0.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
