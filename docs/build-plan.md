@@ -205,6 +205,12 @@ The rules for every phase:
    Done when: a PR's preview deploy shows each page with placeholder content at 375px and 1280px, the
    migration applies to a Neon branch, `npm run check` passes in CI, and no `VITE_` variable holds a
    secret.
+   Status (Dec 8): the code is in (PR 10): the pages with placeholders in Night chart, one Vercel
+   Function (`api/index.ts`, routing in `server/`, `/api/health` pinging the database), the Drizzle
+   schema and its first migration, `vercel.json` (rewrites, headers, the function's 300 s) and 42 tests.
+   Locally every page passed at 375px and 1280px, with motion on and reduced, under the site's CSP: one
+   h1, no console error, no sideways scroll. Still to do: Pim creates the Vercel and Neon projects, so
+   the preview deploy and the migration on a Neon branch can be checked (spike 7 runs there).
 2. **The Coingecko module.** One server-side module (for example `server/coingecko.ts`) holds the key,
    the one client and every call the app makes: token info, token pools, pool data (with the volume
    breakdown), trades by time range (bounded pages, a minimum trade size option), top holders (`holders:

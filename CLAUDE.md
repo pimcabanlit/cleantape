@@ -4,9 +4,9 @@ Long Tail hackathon by Coingecko API and Superteam Earn, **Analytics, Data & Med
 
 The listing's facts (prizes, rules, judging, submission) are in the claude.ai doc **hackathon_facts**; the setup choices are in **CleanTape configuration checklist**. `docs/kit-notes.md` holds the Builder Kit facts that matter for code.
 
-## Status (Dec 6)
+## Status (Dec 8)
 
-The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look (`docs/look-and-feel.md`, Night chart since Dec 8, with a clickable mockup) are written too. What is left of the planning phase (build plan, Phase 1) is the open spikes and recording the validation set, and it comes before any app code. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
+The repo has its configuration and the build plan (`docs/build-plan.md`, Dec 6), written from the first live spikes. The concept (`docs/concept.md`), the requirements map, the methodology (thresholds provisional) and the validation set (expectations only) are written too. The architecture, the data dictionary and the look (`docs/look-and-feel.md`, Night chart since Dec 8, with a clickable mockup) are written too. What is left of the planning phase (build plan, Phase 1) is spikes 7, 8 and 10 and recording the seven activity-scored validation tokens through the module. The app skeleton (Phase 2, task 1) is in code since Dec 8: Vite, React, MUI 9 in Night chart, one Vercel Function under `/api`, Drizzle with the first migration; the Vercel and Neon projects are still to create. Pim accepted all ten of the build plan's recommendations on Dec 6 (its "Decisions already made"): two plain answers instead of one score, the measured signals as the headline, Today's tape as the front page, onchain data plus a read-only wallet check (a Blink as stretch, no memo proof), thresholds set on the validation set, and no Solana RPC for now.
 
 Decided in the configuration thread (Dec 6), to carry into planning:
 
@@ -111,10 +111,16 @@ Pim's standing instructions (carried over from Overnight, Dec 5):
 
 ## Commands
 
-Run from the repo's root with Node 24 or later (`.nvmrc`). Keep this list current. There is no app yet, so the only check is the hook's self-test:
+Run from the repo's root with Node 24 or later (`.nvmrc`). Keep this list current.
 
 ```
-node .claude/hooks/block-secrets.mjs --self-test   # the secret-blocking hook refuses a fake key and allows normal text
+npm ci                                            # install exact versions from package-lock.json
+npm run dev                                       # the pages at http://localhost:5173/ (Vite); the /api function runs only on Vercel or under `vercel dev`
+npm run check                                     # types (tsc), every test (Vitest), then the production build, as CI runs it
+npm test                                          # Vitest: the colour tokens against docs/look-and-feel.md, the migrations on PGlite (a real Postgres in memory) against docs/data-dictionary.md's tables, the API router and /api/health, the input rules, every page rendering with one h1, the attribution and the disclaimer, and no secret reaching the browser. No network, no key
+npm run db:generate -- --name <slug>              # after changing server/db/schema.ts: writes the next migration into db/migrations/ (never drizzle-kit push or migrate)
+npm run db:migrate                                # applies db/migrations/ to DATABASE_URL; does nothing when it is unset. Runs in the Vercel build (vercel-build)
+node .claude/hooks/block-secrets.mjs --self-test  # the secret-blocking hook refuses a fake key and allows normal text
 ```
 
 Keep `.env*`, `.vercel/`, `node_modules/` and `dist/` out of git, and keep LF line endings (`.gitattributes`).

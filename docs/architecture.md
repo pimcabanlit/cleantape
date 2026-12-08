@@ -114,12 +114,12 @@ route has `ROUTE_BUDGET_MS` to finish; past it, it stores and returns what it ha
 | Component | Where | What it does |
 | --- | --- | --- |
 | The pages | `src/` (Vite, React, React Router, MUI 9) | Today's tape, a token check, the wallet check, the method and scorecard, not found. Static; data only from `/api` |
-| The routes | `api/` (Vercel Functions, Node) | Validate input, apply caps, call the checks and the store, set cache headers |
+| The routes | One Vercel Function, `api/index.ts` (Node), routing by path to `server/router.ts` and `server/routes/` | Validate input, apply caps, call the checks and the store, set cache headers. One function, because Vercel makes a function of every file in `api/` and recommends one shared entry with rewrites (Vercel docs, read Dec 8); the warm instance serves every route |
 | The CoinGecko module | `server/coingecko.ts` | The only code that imports the SDK or names `pro-api.coingecko.com` (a test walks the repo to prove it) |
 | The checks | `server/checks/` (`activity.ts`, `exit.ts`, `confidence.ts`, `context.ts`) | Pure functions over the module's typed results; tested on recorded fixtures; formulas word for word from `methodology.md` |
 | The store | `server/db/` (Drizzle schema, queries); migrations in `db/migrations/` | Postgres on Neon through its serverless driver |
-| The tape job | `api/cron/tape.ts` | Today's tape, once a day |
-| Share cards | `api/card/` | PNG images of a check or a tape, made from stored rows only, cached at the CDN |
+| The tape job | `/api/cron/tape`, a route of the same function (`server/routes/`) | Today's tape, once a day |
+| Share cards | `/api/card/...`, routes of the same function | PNG images of a check or a tape, made from stored rows only, cached at the CDN |
 | Thresholds | `server/thresholds.ts` | The `T_*` values from `methodology.md`, with `METHODOLOGY_VERSION` |
 
 ### Pages and their paths

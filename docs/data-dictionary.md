@@ -11,6 +11,12 @@ PR.** The formulas and thresholds are in [methodology.md](methodology.md); how t
 migration (Phase 2, task 1) turns the tables below into Drizzle's schema; where it has to differ, this
 page changes in the same PR. Values marked "spike" are set by the spike named.
 
+**Dec 8:** the first migration (`db/migrations/0000_first_tables.sql`, PR 10) makes these tables as
+written. Two things the page didn't say: each column with a fixed set of values (`status`, `answer`,
+`source`, `label`, `confidence`, the states) has a check constraint with exactly the values below, so
+a stored `checks.state` is only `complete` or `partial`; and `jsonb` columns default to an empty list or
+object, never `null`. A test compares every table and column with this page.
+
 ## Conventions
 
 - **Database.** Postgres on Neon Free through Drizzle and Neon's serverless driver. Schema in
