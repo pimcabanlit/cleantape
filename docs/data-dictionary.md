@@ -91,10 +91,10 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `answer` | `text` | `activity` or `exit` |
 | `made_at` | `timestamptz` | |
 | `source` | `text` | `visitor`, `tape` or `wallet` |
-| `main_pool` | `text`, nullable | The pool the activity answer read; `null` when the token has no pool |
+| `main_pool` | `text`, nullable | The pool the activity answer read; `null` when no pool of the token holds anything and traded in 24 hours |
 | `token_name`, `token_symbol` | `text`, nullable | Cut to `NAME_MAX_CHARS` and `SYMBOL_MAX_CHARS`; untrusted |
 | `label` | `text`, nullable | Activity: `few_wallets`, `mixed`, `spread`. Exit: `thin`, `tight`, `deep`. `null` when there was too little data to answer |
-| `lines` | `jsonb` | The extra lines, as codes with their numbers: `micro_trades`, `market_makers`, `turnover`, `liquidity_removed`, `outside_market`, `value_dropped`, `pool_empty` |
+| `lines` | `jsonb` | The extra lines, as codes with their numbers: `micro_trades`, `market_makers`, `turnover`, `liquidity_removed`, `outside_market`, `value_dropped`, `pool_empty`, `no_trades` |
 | `confidence` | `text` | `high`, `medium`, `low` |
 | `signals` | `jsonb` | Each signal by its methodology number (`A1` … `E9`): value, window, and `null` with a reason when missing |
 | `evidence` | `jsonb` | Up to `EVIDENCE_MAX` links: `{ kind: 'trade' \| 'wallet' \| 'pool' \| 'event' \| 'holder', address or tx_hash, value_usd, note }` |

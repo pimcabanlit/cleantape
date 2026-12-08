@@ -1,12 +1,12 @@
 {
-  "note": "The validation tokens recorded through the CoinGecko module (docs/validation.md, build plan Phase 2, task 3). Tokens 3 to 6 were recorded on Dec 8 through the connector and are not here.",
+  "note": "The validation tokens recorded through the CoinGecko module (docs/validation.md, build plan Phase 2, task 3). Tokens 3 to 6 were recorded on Dec 8 through the connector and are not here. Each token's main pool is picked by the script as a check picks it (server/checks/market.ts).",
   "tokens": [
-    { "n": 1, "token": "QAURA", "folder": "QAURA-DCgF", "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump", "mainPool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m" },
-    { "n": 2, "token": "QI", "folder": "QI-9xtn", "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump", "mainPool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp" },
-    { "n": 7, "token": "ZEREBRO", "folder": "ZEREBRO-8x5V", "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn", "mainPool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp" },
-    { "n": 8, "token": "ACT", "folder": "ACT-GJAF", "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump", "mainPool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX" },
-    { "n": 9, "token": "JUP", "folder": "JUP-JUPy", "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "mainPool": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg" },
-    { "n": 10, "token": "BONK", "folder": "BONK-DezX", "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "mainPool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9" },
-    { "n": 11, "token": "SOL/USDC", "folder": "SOL-So11", "mint": "So11111111111111111111111111111111111111112", "mainPool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE" }
+    { "n": 1, "token": "QAURA", "folder": "QAURA-DCgF", "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump" },
+    { "n": 2, "token": "QI", "folder": "QI-9xtn", "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump" },
+    { "n": 7, "token": "ZEREBRO", "folder": "ZEREBRO-8x5V", "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn" },
+    { "n": 8, "token": "ACT", "folder": "ACT-GJAF", "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump" },
+    { "n": 9, "token": "JUP", "folder": "JUP-JUPy", "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" },
+    { "n": 10, "token": "BONK", "folder": "BONK-DezX", "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
+    { "n": 11, "token": "SOL/USDC", "folder": "SOL-So11", "mint": "So11111111111111111111111111111111111111112" }
   ]
 }

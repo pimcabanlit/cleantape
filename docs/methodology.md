@@ -5,10 +5,12 @@ reads, its window, its known false positives, how confidence drops when data is 
 that pick each answer. The code follows this page word for word (build plan, Phase 3), and a change here
 needs the validation set's results before and after (REVIEW.md, `CLAUDE.md`).
 
-**Status (Dec 6):** v1 draft, written from the Dec 6 spikes and the validation evidence gathered the
-same day ([validation.md](validation.md)). **Every threshold below is provisional** and marked `T`; they
-are set once on the validation set in Phase 3, task 4, then published here with how often they were
-right. Pim settled its one open question on Dec 6 (Decided questions, below).
+**Status (Dec 8):** v1, written from the Dec 6 spikes and the validation evidence gathered the same day
+([validation.md](validation.md)), and corrected on Dec 8 while the activity answer was built on the
+recordings (Changes, below). The activity answer is in code (`server/checks/activity.ts`, Phase 3,
+task 1); the exit answer follows. **Every threshold below is provisional** and marked `T`; they are set
+once on the validation set in Phase 3, task 4, then published here with how often they were right.
+Pim settled its one open question on Dec 6 (Decided questions, below).
 
 ## Conventions
 
@@ -16,10 +18,13 @@ right. Pim settled its one open question on Dec 6 (Decided questions, below).
   copied freely: on Dec 6 a search for "QAURA" returned three pools for three different mints, one with a
   $27M pool the real token never had, and a second "QI" was trading with its liquidity pulled. Search
   results show the mint, and two tokens sharing a symbol are shown apart.
-- **The main pool** is the token's pool with the highest 24-hour volume among those with a quote side of
-  at least `T_mainpool_depth` ($10k). The activity answer reads the main pool; the exit answer reads every
-  pool the token has. When the main pool holds under half the token's 24-hour volume, the answer says so
-  and confidence drops one step.
+- **The main pool** is the token's pool with the highest 24-hour volume among those with a depth of at
+  least `T_mainpool_depth` ($10k), read from the token's pools list, where depth is half of
+  `reserve_in_usd` (the list has no composition). When no pool has that depth, the busiest pool that
+  holds anything and traded in 24 hours is read instead, and confidence drops one step: small tokens are
+  the ones most worth checking, and on Dec 8 QAURA's and QI's pools held under $2k. The activity answer
+  reads the main pool; the exit answer reads every pool the token has. When the main pool holds under
+  half the token's 24-hour volume, the answer says so and confidence drops one step.
 - **Windows.** Counts and volumes compared with each other always come from the same window of the same
   response (the pool data's `transactions` and `volume_usd` for 5 m, 15 m, 30 m, 1 h, 6 h and 24 h). The
   trade sample's real span is measured from its first and last trade and always shown ("600 trades over
@@ -50,10 +55,10 @@ All through the one CoinGecko module, on Solana (`network: 'solana'`). Cache tim
 | Token info | `tokens.info.get` | `coingecko_coin_id`, `gt_score`, `mint_authority`, `freeze_authority`, `holders` (count, distribution), `launchpad_details` | Context only |
 | Token pools | `tokens.pools.get` | Each pool's address, DEX, `reserve_in_usd`, `volume_usd.h24`, `pool_created_at` | Up to 20 pools per page; pool addresses are removed from holders |
 | Pool data | `pools.getAddress` with `include_volume_breakdown` and `include_composition` | `transactions` (buys, sells, buyers, sellers, unique traders) and `volume_usd`, `buy_volume_usd`, `sell_volume_usd` for each window; `reserve_in_usd`; composition; `locked_liquidity_percentage`; `pool_created_at` | One response gives every window |
-| Trade sample | `pools.trades.getRange` with `include_anomalous: true`, 300 a page, at most `T_pages` (4) pages, newest first | `tx_from_address`, `kind`, `volume_in_usd`, `block_timestamp`, `tx_hash`, `is_anomalous` | Analyst+; 4 pages was 6 to 11 minutes on busy pools on Dec 6 |
+| Trade sample | `pools.trades.getRange` over the last 24 hours with `include_anomalous: true`, 300 a page, at most `T_pages` (4) pages, newest first | `tx_from_address`, `kind`, `volume_in_usd`, `block_timestamp`, `tx_hash`, `is_anomalous`, the token's price (`price_from_in_usd` or `price_to_in_usd`, whichever side is the token) | Analyst+; 4 pages was 6 to 11 minutes on busy pools on Dec 6, so a busy pool's sample is its latest minutes and a quiet pool's reaches back up to a day |
 | Top traders (Beta) | `tokens.topTraders.get` with `include_address_label` | Buy and sell counts, average buy and sell price, realized PnL, address | Only tokens created after Sep 1, 2023; no stablecoins or wrapped native tokens |
 | Top holders (Beta) | `tokens.topHolders.get` with `holders: '40'`, `include_pnl_details: true` | Address, label, amount, percentage, value, buy count, average buy price, unrealized PnL | `'max'` returned 10 on Dec 6; the only label seen was `LP` |
-| Holders chart (Beta) | `tokens.holdersChart.get`, 7 days | Holder count over time | Context only |
+| Holders chart (Beta) | `tokens.holdersChart.get`, 7 days | Holder count over time | Exit context only (E9) |
 | Liquidity events | `pools.liquidityEvents.get` with `kind: 'remove'`, 50 a page, at most `T_event_pages` (2) pages | Kind, `volume_in_usd`, `block_timestamp`, `tx_hash`, `tx_from_address` | Tracked on PumpSwap; Raydium and Meteora answered `400` on Dec 6 |
 
 ## Context: is this an established market?
@@ -62,11 +67,13 @@ Busy trading by a few wallets means different things on a day-old pool and on a 
 counts as an **established market** when both hold:
 
 - its depth is at least `T_established_depth` ($250k), and
-- the token is at least `T_established_age` (30) days old by its holders chart or launchpad details, or
-  it has a `coingecko_coin_id` (listed on CoinGecko's main site).
+- the token is at least `T_established_age` (30) days old, or it has a `coingecko_coin_id` (listed on
+  CoinGecko's main site).
 
-Pool age alone is not trusted: on Dec 6, older pools (SOL/USDC, BONK) showed `pool_created_at` of
-2026-05-01 00:00, a date that looks like a re-index rather than a launch.
+The token's age is a lower bound: the earlier of its launchpad graduation date (`launchpad_details`) and
+its earliest pool's `pool_created_at`. Pool dates can't be trusted as launch dates (on Dec 6, SOL/USDC and
+BONK showed 2026-05-01 00:00, a re-index date), but a re-index only makes a pool look younger, so the
+bound never overstates the age. The holders chart covers only 7 days, so it can't date a token.
 
 ## The activity answer: is this activity real?
 
@@ -80,15 +87,17 @@ Pool age alone is not trusted: on Dec 6, older pools (SOL/USDC, BONK) showed `po
 | A4 | Buy and sell balance | `buy_volume_usd` ÷ (`buy_volume_usd` + `sell_volume_usd`), and buyers ÷ sellers | 1 h and 24 h | A launch or a sell-off is lopsided for real reasons. Shown, not scored |
 | A5 | Top-5 share | Trades by the 5 busiest wallets ÷ trades in the sample, after setting aside round-trip wallets on an established market (A7) | The sample's real span | A short sample on a busy pool can catch one bot's burst; the span is shown and lowers confidence under `T_span` (15 minutes) |
 | A6 | Micro-trade share | Trades under `T_micro` ($5) ÷ trades in the sample | The sample's real span | Tokens priced so that normal trades are small; shown with A2 |
-| A7 | Round-trip wallets | A wallet with at least `T_rt_min` (20) trades whose buys and sells differ by at most `T_rt_count` (20%) in count and whose average buy and sell prices differ by at most `T_rt_price` (2%). From top traders when covered, otherwise within the sample | Top traders: all time; sample: its span | This is what market makers and arbitrage bots do, and what volume bots do. On an established market they are set aside and described as "market makers or arbitrage bots"; elsewhere they count, described as "wallets that buy and sell in near-equal amounts" |
+| A7 | Round-trip wallets | A wallet with at least `T_rt_min` (20) trades, of which buys and sells are each at least `T_rt_count` (20%), and whose average buy and sell prices differ by at most `T_rt_price` (2%) of the larger price. Found in top traders when covered and in the sample | Top traders: all time; sample: its span | This is what market makers and arbitrage bots do, and what volume bots do. On an established market they are set aside and described as "market makers or arbitrage bots"; elsewhere they count, described as "wallets that buy and sell in near-equal amounts" |
 | A8 | Anomalous trades | Trades with `is_anomalous` ÷ trades in the sample | The sample's real span | Rare: 1 of 1,871 on Dec 6 (a dust trade). One line of evidence, never the headline |
 
 ### Rules
 
 Checked in order; the first that matches is the answer. All three labels are Pim's (Dec 6).
 
-1. **Mostly a few wallets:** A5 ≥ `T_few` (50%), with the sample covering at least `T_sample_min`
-   (100) trades.
+0. **No label** when the main pool's data is missing or the sample holds no trades: the answer says
+   "no trades in the last 24 hours" (or what was missing), at low confidence.
+1. **Mostly a few wallets:** A5 ≥ `T_few` (50%), with the trades A5 counts (after any set-aside) at least
+   `T_sample_min` (100).
 2. **Spread across many traders:** A5 ≤ `T_spread` (25%), A6 ≤ `T_micro_share` (70%), and 24-hour
    unique traders ≥ `T_traders` (200).
 3. **Mixed:** anything else.
@@ -144,6 +153,7 @@ A gap is never filled with a guess, and each one is named on the page.
 | Gap | Activity | Exit |
 | --- | --- | --- |
 | Trade sample under `T_sample_min` trades, or spanning under `T_span` | drops | — |
+| No pool has `T_mainpool_depth` of depth, so the busiest pool was read | drops | — |
 | Top traders not covered (token before Sep 1, 2023, stablecoin or wrapped token) or empty | drops | — |
 | The main pool holds under half the token's 24-hour volume | drops | — |
 | Top holders empty or fewer than 20 returned | — | low, and no label: "not enough holder data" |
@@ -158,6 +168,25 @@ Said in the "how this is computed" drawer: who owns a wallet; whether a wallet w
 locked, an exchange or a team; trades on other networks or on centralized exchanges; anything before the
 trade sample's window except through the pool's counts; the price impact of a real sell on a
 concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
+
+## Changes
+
+**Dec 8, building the activity answer on the recordings** (Phase 3, task 1; the results are in the PR):
+
+1. **A7 counts both directions, not equal counts.** The two wallets making most trades on ZEREBRO, ACT,
+   SOL/USDC and BONK were the same two addresses on all four pools, trading both ways at prices within
+   0.5% of each other, but with buys and sells as uneven as 67 and 170 in an hour. "Counts within 20% of
+   each other" missed them, and ZEREBRO and ACT came out "mostly a few wallets". A7 now asks for buys
+   and sells each at least 20% of the wallet's trades.
+2. **A7 reads both sources.** Top traders rank wallets by all-time profit, so the bots active in the
+   sample were often absent from them (ZEREBRO: 1 round-trip wallet in top traders, none of it in the
+   sample). Round-trip wallets are now found in top traders and in the sample.
+3. **The main pool falls back to the busiest pool** when none has `T_mainpool_depth`, with confidence
+   lowered (Conventions).
+4. **The trade sample covers the last 24 hours**, newest first, so a quiet pool still has a sample (QAURA
+   had no trade in the last hour on Dec 8).
+5. **Age is a lower bound** from the launchpad date or the earliest pool (Context).
+6. **No label without trades** (Rules, 0).
 
 ## Decided questions
 
