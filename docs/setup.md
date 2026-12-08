@@ -1,7 +1,7 @@
 # Setup
 
 How CleanTape's accounts, keys, hosting and AI tools are set up, and how to set them up again. Key
-names only, never values. Status as of Dec 6, 2026.
+names only, never values. Status as of Dec 8, 2026.
 
 ## Status
 
@@ -14,10 +14,10 @@ names only, never values. Status as of Dec 6, 2026.
 | Builders Telegram group | Joined Dec 6 |
 | Demo Solana wallet with real SPL holdings | To do |
 | Solana RPC provider (free tier) | To decide in planning |
-| Vercel Hobby project | Created Dec 8: `cleantape` in "pim's projects" (Hobby), linked to this repo, Vite preset, no environment variables yet. Its first deploy, from `main` before the app existed, failed on purpose, so the private docs were never served. `vercel.json` sets the build from PR 10 on |
-| Neon Free project | To do (Phase 2, task 1): two branches, `production` and `preview` (architecture.md, Deployment) |
+| Vercel Hobby project | Created Dec 8: `cleantape` in "pim's projects" (Hobby), linked to this repo, Vite preset. Its first deploy, from `main` before the app existed, failed on purpose, so the private docs were never served. `vercel.json` sets the build from PR 10 on. Environment variables (Dec 8, both marked Sensitive): `DATABASE_URL` for Preview (Neon's `preview` branch) and for Production (Neon's `production` branch). `COINGECKO_API_KEY` and `CRON_SECRET` are still to set, by Pim. Production is https://cleantape.vercel.app, public, serving the skeleton since PR 12's merge (only the app is served, never the docs); previews need a Vercel sign-in |
+| Neon Free project | Created Dec 8: `cleantape` (Free, AWS us-east-1, next to Vercel's default `iad1` function region), database `neondb`, two branches: `production` (the default) and `preview`, which never expires. Vercel connects with each branch's pooled connection string. The first migration was applied to `preview` by PR 12's preview build ("migrations applied in 2306 ms") and to `production` by its build from `main` (98 ms); `/api/health` answers `database ok` on both. Waking a suspended compute adds about 0.8 s to the first request (build plan, spike 7) |
 | Local Claude Code MCP servers | Done Dec 6: all five connected, `coingecko` and `vercel` signed in |
-| Vercel account (Hobby) | Signed in Dec 6 through the `vercel` MCP server; no project yet |
+| Vercel account (Hobby) | Signed in Dec 6 through the `vercel` MCP server |
 | Claude.ai custom connectors for cloud threads | CoinGecko connector added Dec 6 (OAuth sign-in, key entered on CoinGecko's page); the others are optional, below |
 
 ## One-time steps, in order
@@ -35,6 +35,14 @@ Pim does these, one at a time (`CLAUDE.md`, Working with Pim).
 6. Optional, locally: the Coingecko CLI, `npm install -g @coingecko/cg`, then `cg auth` (interactive)
    and `cg status`.
 7. Optional, locally: Vercel's agent plugin, `npx plugins add vercel/vercel-plugin`.
+8. Vercel: import `pimcabanlit/cleantape` as a new project (Vite preset; `vercel.json` sets the rest),
+   giving Vercel's GitHub app access to this repo only.
+9. Neon: create a Free project in AWS us-east-1, then a second branch, `preview`, from `production`,
+   with no expiry. From each branch's Connect dialog, copy the pooled connection string.
+10. In Vercel, Settings > Environment Variables, add `DATABASE_URL` twice, both Sensitive: the
+   `preview` branch's string for Preview (all branches) and the `production` branch's for Production.
+   The next build applies the migrations (`vercel-build` runs `db:migrate`), and `/api/health` then
+   answers `database ok`.
 
 ## What's in the repo
 
