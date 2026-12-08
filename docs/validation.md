@@ -13,6 +13,39 @@ calls today in all). No results yet. The recordings in `test/fixtures/validation
 CoinGecko module (build plan, Phase 2, task 3); **the drained pools may drop out of CoinGecko's data
 within days, so they are recorded first.**
 
+**Status (Dec 8):** the four drained pools (tokens 3 to 6) are recorded (Recordings, below). The other
+seven are recorded through the module in one pass, with their trade samples.
+
+## Recordings
+
+Each token's responses are in `test/fixtures/validation/<symbol>-<mint prefix>/`, one file per call, with
+`recording.json` naming each call's parameters, status, time taken and when it was made (the layout is in
+that folder's `README.md`). The tests score these files, never the live API.
+
+| # | Token | Recorded | How | What changed since Dec 6 |
+| --- | --- | --- | --- | --- |
+| 3 | QI look-alike | Dec 8, 00:35 UTC | claude.ai CoinGecko connector, 9 calls | Reserve still about $0, no trades in 24 hours; the same three removals, $272,071 in all |
+| 4 | QRL | Dec 8, 00:36 UTC | The same, 9 calls | Reserve $0.24, no trades in 24 hours; the same removal of $183,509 |
+| 5 | FEPE | Dec 8, 00:36 UTC | The same, 9 calls | Reserve about $0, no trades in 24 hours; the same six removals, $331,276 in all |
+| 6 | QUANTONK | Dec 8, 00:36 UTC | The same, 9 calls | Reserve $0.06, no trades in 24 hours; the same removal valued at $11,555,204,093 |
+| 1, 2, 7 to 11 | The rest | — | Through the module, with a 4-page trade sample each (build plan, Phase 2, task 3) | — |
+
+The drained pools were recorded through the connector rather than waiting for the module because they
+may leave CoinGecko's data, and none of them is scored on activity, so no trade sample was needed (each
+pool's sample came back empty). The calls are the module's: token info, token pools, the main pool with
+the volume breakdown and composition, every pool in one call, the trade sample, top traders, top
+holders, the 7-day holders chart and the main pool's removals.
+
+Two things the recordings show, for Phase 3 (neither changes an expectation above):
+
+- **Locked liquidity reads 100% on all four drained pools.** PumpSwap pools report
+  `locked_liquidity_percentage` of 100 even after their reserve was removed, so E7 can't be read as
+  "the liquidity is safe"; exit rule 1 (liquidity pulled) has to come first, as it does.
+- **Holder values on an empty pool are meaningless.** QRL's largest holder (87.47% of supply, no buy
+  history, the address that removed the liquidity) is valued at $53.2M, from a price set by a pool
+  holding $0.24. Exit rule 1 already answers before E4 is computed; the page must not show that value as
+  a position anyone could sell.
+
 ## How it is scored
 
 - Each token tests named answers. An answer marked **not scored** is recorded and shown but doesn't

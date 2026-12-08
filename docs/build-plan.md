@@ -87,8 +87,18 @@ right (the validation set), and never gives a trade call. It shares no code or l
 
 ## Open decisions (Pim)
 
-None open. Pim answered every question on Dec 6, and each answer is in the table above, marked "(Pim,
-Dec 6)". New questions go here, each with the options, a recommendation and the task it blocks.
+Pim answered every question on Dec 6, and each answer is in the table above, marked "(Pim, Dec 6)". New
+questions go here, each with the options, a recommendation and the task it blocks.
+
+1. **The sample wallet (Dec 8, blocks Phase 4, task 3's "Done when").** Judges have no wallet to paste, so
+   the wallet check needs a public one whose holdings say something and whose owner's data isn't
+   exposed. Options: (a) **a fresh wallet Pim owns**, funded with about $10 to $20 spread over four or five
+   tokens, at least one from Today's tape: nobody else's data and a result worth showing, but it costs a
+   little and makes that address Pim's in public; (b) **an organization's published wallet** (a DAO or
+   project treasury): free and public by design, but often all stablecoins and majors, so the result is
+   "nothing to flag"; (c) **an exchange hot wallet** (spike 11): public and labelled, but thousands of
+   holdings make it unlike any visitor's wallet. Recommended: (a), labelled on the page as "a sample
+   wallet set up by CleanTape's maker".
 
 ## Phases
 
@@ -153,6 +163,11 @@ The rules for every phase:
    Status (Dec 6): eleven tokens with expected answers, evidence and Solscan links are in
    [validation.md](validation.md) (PR 4). The recordings wait for the CoinGecko module (Phase 2, task 3),
    drained pools first, since they may leave CoinGecko's data within days.
+   Status (Dec 8): the four drained pools (tokens 3 to 6) are recorded in `test/fixtures/validation/`,
+   through the claude.ai CoinGecko connector, before they could leave CoinGecko's data (validation.md,
+   Recordings). The seven tokens scored on activity are recorded through the module in one pass, so each
+   token's pool counts and trade sample come from the same minutes: a 4-page trade sample is too large to
+   pass through the connector (Phase 2, task 3).
 3. **Spikes.** Answer each question in the Spike log with what was run and a date. They decide the
    architecture before code depends on it. Spikes 1 to 6 were answered on Dec 6 with the claude.ai
    CoinGecko connector (about 30 calls). Still open:
@@ -421,7 +436,8 @@ Live data: the numbers are a snapshot of that hour.
 | 8. A read-only wallet in Vite | | Pending | |
 | 9. A Blink for a token check | | Pending, only if Phase 6 starts | |
 | 10. The day's job inside 300 seconds | | Pending: needs spike 7 | |
-| 11. Wallet balances on a sample wallet | | Pending: needs the demo wallet | |
+| 11. Wallet balances on a sample wallet | Dec 8 | `wallets.balances.get` with `networks: 'solana'`, `per_page: 100`, on a public exchange hot wallet (Solscan labels it as one; an organization's wallet, so no one's private data), through the connector, 8:37 AM Manila | **One call gives everything the wallet check needs to pick its tokens.** Up to 100 holdings a page (default 50), sorted by value, each with its mint, balance, `value_usd`, `coingecko_coin_id` and the token's `total_reserve_in_usd`, so holdings without a pool are filtered with no extra call. This wallet: 4,244 holdings, the first 100 returned in 4.4 s, 47 of them with $10k or more of reserve. Its top holding, an unlisted "ETH" token, was valued at $185M: a holding's value is only as good as its price source, so the wallet check counts only holdings whose token has at least `T_mainpool_depth` of reserve, and says how many it left out. **Cost:** 1 call plus a token check per holding checked, so up to about 100 calls cold with `WALLET_TOKENS_MAX` at 10 (architecture.md said about 30, which assumed most tokens cached); stored checks and the response cache bring a repeat to 1 call. The demo wallet is still to choose (Open decisions) |
+| 13. Every pool's depth in one call | Dec 8 | `pools.multi.getAddresses` with up to 20 of a token's pool addresses and `include_composition`, while recording the drained pools | **Works:** one call returns every pool's reserve and composition, so the exit answer's depth over all pools costs 1 call, not one per pool. The module uses it (Phase 2, task 2) |
 
 ## Sources
 

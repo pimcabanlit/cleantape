@@ -114,7 +114,7 @@ counts and prices, the sample's span, and the pool data's counts for each window
 | E4 | Exit ratio | E2's total value ÷ the depth of all the token's pools | Concentrated-liquidity pools (CLMM, DLMM) hold depth in a price range, so a large sell can cost more than the ratio suggests; said in the detail |
 | E5 | The same for the top 10 | The 10 largest market buyers' value ÷ depth | Shows whether a few holders alone could empty the pools |
 | E6 | The largest market buyer | Its value ÷ depth, and its share of supply | |
-| E7 | Locked liquidity | The main pool's `locked_liquidity_percentage` | Missing on many DEXes; shown only when present |
+| E7 | Locked liquidity | The main pool's `locked_liquidity_percentage` | Missing on many DEXes; shown only when present. Not evidence of safety on its own: the four drained PumpSwap pools in the validation set still read 100% on Dec 8, after their reserve was removed |
 | E8 | Liquidity removed | Sum of removals in the last 7 days ÷ (that sum + current reserve), main pool | PumpSwap only, as of Dec 6. Elsewhere shown as "not tracked for this DEX", which is not a gap in the answer |
 | E9 | Holder growth | Holders now ÷ holders 7 days ago | Airdrops and dust sends inflate holder counts; context only |
 

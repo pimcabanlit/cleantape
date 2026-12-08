@@ -1,0 +1,136 @@
+{
+  "data": [
+    {
+      "id": "solana_DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0003277612281",
+        "base_token_price_native_currency": "0.00000556258052566297",
+        "quote_token_price_usd": "59.094825480618588593599954059669890608597342353",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.000005562580526",
+        "quote_token_price_base_token": "179772.67841544",
+        "address": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu",
+        "name": "FEPE / SOL",
+        "pool_created_at": "2026-12-05T20:23:39Z",
+        "token_price_usd": "0.0003277612281",
+        "fdv_usd": "327761.2281",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "0.0"
+        },
+        "reserve_in_usd": "0.00000162500529660399"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "solana_ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+      "type": "token",
+      "attributes": {
+        "address": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+        "name": "Pump Quantum FEPE",
+        "symbol": "FEPE",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/3eiljfa1tzzw58fg25exdmcuo717",
+        "coingecko_coin_id": null
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    }
+  ]
+}
