@@ -3,109 +3,154 @@
 How CleanTape looks and moves, and the rules that keep every screen in that style. The pages follow this
 page. **A screen that departs from it changes this page in the same PR, or doesn't merge.**
 
-**Status (Dec 6):** v1. Pim chose the direction on Dec 6: the layout shared by the four boards on the
-design canvas [CleanTape design directions](https://claude.ai/artifact/JWopoXypkDQVyfyFNumctr), in a
-palette drawn from Solana's own learning pages ([solana.com/learn/getting-started](https://solana.com/learn/getting-started),
-read top to bottom in Pim's Chrome on Dec 6: its CSS variables, its text and surface colours, and its logo
-gradient). That is board D, **Solana night**, chosen over A Paper tape, B Lab report and C Night terminal
-from the UI UX Pro Max exploration. Nothing is built yet; Phase 2, task 1 turns the tokens below into
-the MUI theme.
+**Status (Dec 8):** v2, **Night chart**. Pim chose it on Dec 8, replacing v1 (Solana night, Dec 6). It
+comes from 12 Beautiful News cards by Information is Beautiful that Pim collected: their visual language
+was extracted, three directions were drawn from it (A Night chart, B Spectrum, C Daylight), and A was
+developed into this system. The whole study, the directions, the system and a mockup of every screen are
+on the design canvas [CleanTape design: Night chart](https://claude.ai/artifact/3pur1TzeGPup1zD9zh7nNy).
+The cards were studied for style only: no artwork, chart or wording is reused. Nothing is built yet;
+Phase 2, task 1 turns the tokens below into the MUI theme.
 
 **The reference** is the clickable mockup in [mockup/index.html](mockup/index.html): open it in a
-browser. Where this page and the mockup differ, this page wins. Its shortcuts are listed under "Mockup
-only" below.
+browser (`#tape`, `#token`, `#wallet`, `#method`, `#share`). Where this page and the mockup differ, this
+page wins. Its shortcuts are listed under "Mockup only" below.
 
 ## The idea
 
-**Read the tape at night.** Solana's own pages are black with a purple dusk and a purple-to-green line of
-light; CleanTape borrows that night so it feels at home on Solana, then uses colour for one job only: to
-say what the trading and the exit look like. Everything else is quiet grey, so the two answers are read
-in a second.
+**Read the tape the way Beautiful News reads the world.** Every card in the references makes one finding
+obvious in a second: a title that states it, one chart that proves it, the source at the foot, all on one
+gradient field with white type and one sharp accent. CleanTape has the same job for a token's trading.
+It keeps the cards' indigo night on every page, so its three answer colours can mean one thing each, and
+it draws each answer as a true chart instead of a row of numbers.
+
+What the references share, and what CleanTape takes from each:
+
+| Aspect | In the references | In CleanTape |
+| --- | --- | --- |
+| Colour | One diagonal gradient per card, white for everything else, one accent in a far hue | One night gradient everywhere; the accents are the three answers |
+| Type | A round geometric sans; big figures in a light condensed face; units small and raised | Outfit and Barlow Condensed (below) |
+| Contrast | White at 100, 80, 60 and 50%, never greys; dotted guides at 30 to 50% | Ink, soft and faint text tinted to the field; dotted rules |
+| Composition | Title on top, one chart filling most of the card, a thin foot with brand and source | A check leads with its finding, then one chart per answer, then the facts; the source on every screen |
+| Charts | Area-true circles, pictograms, hanging bars, lines with bands, labels on the marks, no legends | Units, nested circles, rings, bubbles, hanging bars (Charts, below) |
+| Hierarchy | Finding, figure, label, source | The same |
 
 | Screen | What it is | What makes it CleanTape |
 | --- | --- | --- |
-| Today's tape | The day's trending Solana tokens, ranked by how concentrated their trading is | Two chips per token, the day's date, a search on top |
-| A token check | The two answers, their numbers, confidence and evidence | One card per question, each answer a coloured chip with its sentence and its numbers |
-| The wallet check | How much of a wallet sits in tokens with concentrated trading or a thin exit | Read-only said before anything else; a sample wallet for judges |
+| Today's tape | The day's trending Solana tokens, ranked by how concentrated their trading is | The finding as the title, a bubble chart of the day's volume coloured by answer, then one row per token with two answer pills |
+| A token check | The two answers, their numbers, confidence and evidence | The finding as the title; one card per question, each with its pill, one chart and its big figure |
+| The wallet check | How much of a wallet sits in tokens with concentrated trading or a thin exit | Read-only said before anything else; two area-true circles; a sample wallet for judges |
 | Method | Every formula and the validation results | The scorecard: what was expected, what CleanTape said, whether it was right |
 
 ## Rules
 
 1. **Every number is real.** Counts, labels, confidence and dates come from stored checks, never a timer,
    a random number or a script. A sample or mockup state says so on the screen (REVIEW.md).
-2. **Two answers first, in three colours.** Coral for "mostly a few wallets" and "thin", amber for
-   "mixed" and "tight", green for "spread across many traders" and "deep". Each colour means its answer
-   and nothing else. Colour is never the only sign: every chip carries its words, and a warning chip an
-   icon.
-3. **Signals, not accusations.** No red alarm styling beyond the chip, no skulls, no "scam" or "rug"
-   anywhere in the interface, and every answer sits next to its window and its confidence.
-4. **Every number links to its evidence.** A trade, a wallet, a holder, a pool or a removal opens on
+2. **One field.** Every page and share card sits on the same night gradient. No gradient per token or per
+   answer: colour belongs to the answers.
+3. **Three answer colours, one meaning each.** Coral for "mostly a few wallets" and "thin", amber for
+   "mixed", "tight" and medium or low confidence, mint for "spread across many traders" and "deep". Never
+   decoration, never on links or buttons. Colour is never the only sign: every pill carries its words,
+   and a coral pill a warning icon.
+4. **The finding is the title.** A check's or a tape's heading says what the data shows, in plain words,
+   with the key phrase in its answer's colour ("QAURA: 5 wallets made about half the trades").
+5. **One true chart per answer**, labelled on its marks, with its window and source under it and a text
+   alternative. No props, no 3D, no pies.
+6. **Signals, not accusations.** No red floods, no skulls, no "scam" or "rug" anywhere in the interface;
+   a pill is as loud as an answer gets, and every answer sits next to its window and its confidence.
+7. **Every number links to its evidence.** A trade, a wallet, a holder, a pool or a removal opens on
    Solscan in one click; "how this is computed" is on every check.
-5. **Untrusted text looks like data.** Token names and symbols are escaped, cut to their limits and never
+8. **Untrusted text looks like data.** Token names and symbols are escaped, cut to their limits and never
    styled by their own content; addresses are in the mono font.
-6. **Our own look.** The palette is drawn from Solana's public pages; no Solana logo, mark, wordmark or
-   proprietary font (Diatype) is used, nothing suggests CleanTape is made by Solana or CoinGecko, and it
-   must look nothing like the Builder Kit recipes. Fonts are under the Open Font License.
-7. **Phone first.** Designed at 375px, checked at 1280px. No sideways scroll at any width; at 375px the
-   tape's table becomes one card per token.
-8. **Attribution and the disclaimer on every screen:** "Data by CoinGecko API" and "Labels are
-   CleanTape's own, computed from public data. Not financial advice."
+9. **Our own look.** Inspired by Beautiful News, copying none of it; nothing suggests CleanTape is made by
+   Information is Beautiful, Solana or CoinGecko, and it must look nothing like the Builder Kit recipes.
+   Fonts are under the Open Font License.
+10. **Phone first.** Designed at 375px, checked at 1280px. No sideways scroll at any width; at 375px every
+    row becomes a card.
+11. **Attribution and the disclaimer on every screen and card:** "Data by CoinGecko API" and "Labels are
+    CleanTape's own, computed from public data. Not financial advice."
 
 ## Colour
 
 Tokens are CSS custom properties on `:root` and the same values in the MUI theme (`createTheme`);
-components use the theme's semantic names, never raw hex. The source column says where each came from on
-solana.com.
+components use the theme's semantic names, never raw hex.
 
-| Token | Hex | Meaning | From solana.com |
+| Token | Value | Meaning | From the references |
 | --- | --- | --- | --- |
-| `--night` | `#000000` | The top of the page | The page's black sections |
-| `--dusk` | `#14001D` | The purple dusk the top fades through | Its `linear-gradient(#000, #14001D)` |
-| `--ground` | `#121212` | The page | `--body-bg` |
-| `--surface` | `#18181B` | Cards, panels, the search box | Its card colour |
-| `--raised` | `#1D1F21` | Hover, the current nav item | `--mdx-details-bg` |
-| `--line` | `#27272A` | Borders | Its border colour |
-| `--line-strong` | `#414141` | Input and button borders, the meta rules | `--mdx-details-border` |
-| `--ink` | `#FAFAFA` | Headings, key numbers | `--body-text` |
-| `--body` | `#D4D4D8` | Body text | Its most-used text colour |
-| `--muted` | `#A1A1AA` | Secondary text, meta, labels | Its secondary text |
-| `--purple` | `#9945FF` | Primary buttons (white text) | Solana purple, light-mode links and the gradient's first stop |
-| `--link` | `#B37BFF` | Links, focus rings | A lighter step of the purple, for text on dark |
-| `--tint` | `#2A1150` | The highlight behind the key sentence | A dark step of the purple |
-| `--gradient` | `#9945FF` → `#8752F3` → `#5497D5` → `#43B4CA` → `#28E0B9` → `#19FB9B` → `#14F195` | Only the 2px rule under the top bar, and the edge of a share card | The logo's gradient stops |
-| `--few` | `#FF7A7A` | "Mostly a few wallets", "thin": the card's top edge, bars | A lighter step of its red callout |
-| `--few-text`, `--few-fill`, `--few-edge` | `#FFB4AB` on `#5C0909`, border `#810E0E` | The chip | `--callout-red-bg`, `--callout-red-border` |
-| `--mixed`, `--mixed-fill` | `#F5B83D` on `#3A2A00` | "Mixed", "tight", medium confidence | Its yellow callout `#E6AB09`, lightened |
-| `--spread`, `--spread-fill` | `#14F195` on `#06301F` | "Spread across many traders", "deep" | Solana green, the gradient's last stop |
+| `--field` | `linear-gradient(135deg, #0F0C29 0%, #1E1A45 55%, #302B63 100%)`, fixed to the viewport | Every page and share card | The night field of "Light from darkness" and "HPV vaccine" |
+| `--night` | `#0F0C29` | The field's start; text on answer pills | Its first stop |
+| `--dusk` | `#1E1A45` | The field's middle | Its middle stop |
+| `--dawn` | `#302B63` | The field's end | Its last stop |
+| `--panel` | `rgba(255,255,255,.06)` (about `#221E4F`) | Cards, rows, tiles; no borders, no shadows | The cards' faint chart panels |
+| `--panel-strong` | `rgba(255,255,255,.12)` | The current nav item, hover | |
+| `--guide` | `rgba(255,255,255,.3)` | Dotted rules and chart guides; never text | The cards' dotted guides |
+| `--ink` | `#FFFFFF` | Titles, figures | |
+| `--soft` | `#CBC8EC` | Body text | White at about 80%, tinted to the field |
+| `--faint` | `#A29DD6` | Labels, meta | White at about 60%, tinted |
+| `--few` | `#FF6B81` | "Mostly a few wallets", "thin": pills, unit dots, circles | The coral line of "HPV vaccine" (`#FC6379`), lifted |
+| `--mixed` | `#FFBF73` | "Mixed", "tight", medium and low confidence | The amber of "Light from darkness" |
+| `--spread` | `#61FEC3` | "Spread across many traders", "deep" | The mint of "HPV vaccine" |
+| `--link` | `#A9A5FF` | Links, focus rings | The lavender of "Light from darkness" (`#908CFF`), lifted |
+| `--button` | `#5C4FD6` | Primary buttons (white text) | Its purple panel colour |
+| `--key` | `#FFF100` | Sample and mockup notices only | The yellow accent of "India solar" and "US child poverty" |
 
-**Contrast (checked Dec 6, WCAG 2.2):** on `--ground`: `--ink` 18.0:1, `--body` 12.7:1, `--muted`
-7.3:1, `--link` 6.4:1, `--few` 7.4:1, `--mixed` 10.5:1, `--spread` 12.5:1. Each is a little lower on
-`--surface` (`--muted` 6.9:1, `--link` 6.1:1, the rest higher). The chips: `#FFB4AB` on `#5C0909` 8.3:1, `#F5B83D` on `#3A2A00` 7.8:1, `#14F195` on
-`#06301F` 9.7:1. White on `--purple` is 4.5:1, so `--purple` is a fill only; as text on the ground it is
-4.2:1 and is never used that way (links use `--link`). Solana's own `#848895` secondary text (5.3:1) and
-`#71717A` (3.9:1) are not used for text.
+**Contrast (computed Dec 7, WCAG 2.2), on `--dusk`:** `--ink` 16.3:1, `--soft` 10.1:1, `--faint` 6.5:1,
+`--link` 7.4:1, `--few` 6.0:1, `--mixed` 10.0:1, `--spread` 12.8:1. On `--dawn`, the field's lightest
+corner, the lowest are `--few` 4.6:1 and `--faint` 5.0:1, still AA. On `--night` everything is higher.
+The pills: `--night` text on `--few` 6.9:1, on `--mixed` 11.7:1, on `--spread` 14.9:1. White on
+`--button` 5.9:1. The answer colours also differ in lightness (relative luminance about 0.30, 0.62 and
+0.79), so they stay apart without hue.
 
 ## Type
 
 | Role | Font | Use |
 | --- | --- | --- |
-| Headings and body | **IBM Plex Sans** 400, 500, 600, 700 | Page titles 30 to 44px (`clamp`), section titles 20px, the answer chips 24px on a check, body 15 to 17px, never below 12px |
-| Numbers and addresses | **IBM Plex Mono** 400, 500 | Every figure, mint and pool addresses, transaction hashes, times; tabular numbers |
+| Titles, labels, body | **Outfit** 300, 400, 500, 600 | Titles 32 to 52px (`clamp`), weight 500, line height 1.04, tracking −0.025em, `text-wrap: balance`; section titles 24px; body 17px (15 to 16 in dense rows) at 1.5; labels 13 to 14px; never below 13px. The mark uses 300 and 600 |
+| Figures | **Barlow Condensed** 300 and 400, tabular | Every figure a person compares: XL 96 to 112px for a check's headline figure, L 56, M 30 to 34 in rows and fact tiles, S 22 to 24. Never bold. Units (%, ×) at about 35% of the size, raised |
+| Addresses, hashes | **IBM Plex Mono** 400, 500 | Mint, pool and wallet addresses, transaction hashes; 13 to 14px |
 
-Plex Sans is the closest free grotesk to Solana's Diatype. Both fonts are under the Open Font License,
-self-hosted from the `@fontsource` packages (WOFF2, `font-display: swap`) so the content security policy
-allows fonts from `'self'` only; the mockup loads them from Google Fonts. Line height 1.5 for body text,
-1.1 for headings; headings use `text-wrap: balance`.
+All three are under the Open Font License, self-hosted from the `@fontsource` packages (WOFF2,
+`font-display: swap`) so the content security policy allows fonts from `'self'` only; the mockup loads
+them from Google Fonts. Sentence case everywhere; no tracked capitals.
 
 ## Shapes
 
-- Radius 10px for cards, panels, buttons and inputs; 8px for nav items; 999px for chips; 4px for bars
-  and highlights.
-- Borders 1px `--line`; an answer card has a 4px top edge in its answer's colour.
-- Touch targets at least 44px tall (buttons and inputs 48px); buttons have 18px side padding.
-- Icons are simple inline stroke SVGs (2px stroke): a warning circle on coral chips. No emoji.
-- The mark is the word "CleanTape" in Plex Sans 700, with the line "Is the trading real? Could the big
-  holders get out?" beside it. No logo yet.
+- Radius 999px for pills and nav items, 16px for cards and panels, 12px for buttons and inputs, 7px for
+  bar ends.
+- Panels are `--panel` with no border and no shadow; separators are 2px dotted `--guide` rules.
+- Touch targets at least 44px tall (buttons 48px, inputs 52px); buttons have 20 to 24px side padding.
+- Spacing steps 4, 8, 12, 16, 24, 32, 48, 72. The page gutter is `max(3vw, 16px)`; content is at most
+  1180px wide.
+- Icons are simple inline stroke SVGs (2 to 2.4px stroke): a warning circle on coral pills, a lock on
+  the read-only note. No emoji.
+- The mark is the word "clean**tape**" in Outfit 300 and 600, after the cards' two-weight brand line. No
+  logo yet.
+
+## Components
+
+- **Answer pill:** a solid fill in the answer's colour with `--night` text, weight 600; coral adds the
+  warning circle. 15px in rows, 17px on a check. An amber outline pill qualifies an answer (confidence);
+  a dashed white outline pill means no data (or "not in this mockup").
+- **Answer card:** `--panel`, the question as its heading with the pill on the right, then its chart and
+  big figure side by side, one sentence with the key fact on an 18% tint of the answer's colour, a row of
+  figures under a dotted rule, and a link to the evidence.
+- **Fact tile:** a label, the value (or an outline pill), and one line of context.
+- **Tape row:** the symbol and the short mint with its DEX, two answer columns (label, pill, one line)
+  and the figure with its label. A flex row that wraps, so at 375px it is a card with no table.
+- **Search:** one mono input and a Check button.
+- **Mockup banner:** `--key` with `--night` text, on every mockup and sample screen.
+
+## Charts
+
+| Chart | Shows | Where | From the references |
+| --- | --- | --- | --- |
+| Units | 100 dots for a trade sample; the share made by the busiest 5 wallets in the answer's colour, the rest white at 28% | Token check, activity; share card | The fish pictograms |
+| Nested circles | Area-true: the top holders' value outside, what the pools could absorb inside, resting on the base, with both values on the circles | Token check, exit; share card; wallet shares | "Children and pneumonia", "Breast cancer deaths" |
+| Rings | Turnover: one filled ring is the pool's value, each open ring one more pool's worth traded in 24 h | Token check, activity | The solar circles |
+| Bubbles | Today's tape: circle area is 24 h volume, colour is the activity answer, a dashed ring has no answer | Today's tape | The solar circles |
+| Hanging bars | Values hanging from a baseline, fading into the field | Spare form for comparisons | "US crime down" |
+
+Every chart: the finding in its title or the sentence beside it, labels on the marks, no legend, its
+window and source under it, a `role="img"` text alternative, and readable without colour.
 
 ## Motion
 
@@ -117,55 +162,60 @@ allows fonts from `'self'` only; the mockup loads them from Google Fonts. Line h
 
 ## The top bar
 
-On every page: the mark (to Today's tape), the nav (Today's tape, Check a token, Check a wallet, Method),
-with the current page on `--raised` and `aria-current="page"`, and the gradient rule underneath. At 375px
-the nav wraps under the mark.
+On every page: the mark (to Today's tape), the nav (Today's tape, Check a token, Check a wallet, Method)
+as pills with the current page on `--panel-strong` and `aria-current="page"`, and a dotted rule
+underneath. At 375px the nav wraps under the mark.
 
 ## Screen by screen
 
 ### Today's tape (`/`, `/tape/:date`)
 
-- The title, then one line: what the tape is, when it was made (Manila time) and how many tokens it has.
-- The search: one input for a mint address or a name, and a purple Check button. A name search lists the
+- One line: "Today's tape", the date and when it was checked (Manila time).
+- The finding as the `h1`, with its key phrase in the answer's colour, then one paragraph: what the tape
+  is and how much was traded between the tokens.
+- The search: one input for a mint address or a name, and a Check button. A name search lists the
   matches with their mints, so look-alikes are told apart.
-- The table, one row per token: the token (symbol, short mint, DEX), the activity chip with its one line,
-  the exit chip with its one line, and the 24-hour trades and volume. Ranked by the activity answer, few
-  wallets first. At 375px each row is a card with its labels.
-- Under the table: the disclaimer and a link to Method. Past tapes by date at the bottom.
+- The bubble chart beside the title (under it at 375px), with its caption.
+- "Ranked by how concentrated the trading is", then one tape row per token, few wallets first.
+- Under the list: the disclaimer, a link to Method, past tapes by date.
 
 ### A token check (`/token/:mint`)
 
-- A small "Token check" label, the token's symbol and "on Solana" as the `h1`, the full mint in mono, the
-  main pool, its DEX and age, and when the check was made.
+- One line: "Token check" and when it was checked; the finding as the `h1` ("QAURA: 5 wallets made about
+  half the trades, and its holders own 5× what the pool could absorb"); the full mint in mono; the main
+  pool, its DEX and age.
 - Share and "Check another token" buttons.
-- Two answer cards side by side (stacked at 375px): the question in small capitals, the answer chip, one
-  sentence with the key fact highlighted on `--tint`, three numbers in mono (activity), or two bars,
-  holders against what the pools could absorb (exit), then the extra lines ("mostly micro-trades",
-  "liquidity was removed", wallets that didn't buy on the market) and a link to the evidence.
-- A row of facts: confidence with what lowered it (amber rule), the token's facts from CoinGecko, and the
-  anomalous count.
+- Two answer cards side by side (stacked at 375px). Activity: the units chart and the sample's share,
+  the last hour's sentence, trades, traders and volume in 24 h, the turnover rings, the link to the
+  wallets. Exit: the nested circles and the multiple, the sentence, the extra lines (wallets that didn't
+  buy on the market, locked liquidity, removals), the link to the holders and pools.
+- Three fact tiles: confidence with what lowered it, the token's facts from CoinGecko, the anomalous
+  count.
 - "Evidence and how this is computed", a disclosure: the wallets, trades, holders and pools behind each
   answer, each linked, then the endpoints and a link to the formulas.
 
 ### The wallet check (`/wallet`)
 
-- "Read-only: nothing to sign, no private key, no seed phrase" before any button.
+- The question as the `h1`, then "Read-only: nothing to sign, no private key, no seed phrase" in a mint
+  tinted note before any button.
 - The address input, "Connect a wallet (read-only)" and "Use the sample wallet".
-- The result: the share of the wallet's value in tokens with concentrated trading, the share in tokens
-  with a thin exit, and the list of tokens checked with their two chips.
-- The privacy note, under the result, saying what is kept and for how long.
+- The result: two area-true circles filled to the share of the wallet's value in tokens with
+  concentrated trading and in tokens with a thin exit, then the tokens checked, each with its two pills.
+- The privacy note under the result, saying what is kept and for how long.
 
 ### Method (`/method`)
 
-- The two questions, each in a card with what is measured.
-- The validation set's table: token, expected, what CleanTape said, right or not, why.
+- The title, then the two questions, each in a card with what is measured.
+- The scorecard: one row per validation token with what it tests, the expected answers as pills, and what
+  CleanTape said.
 - Links to the full methodology and the thresholds with the date they were set.
 
 ### Share card (an image)
 
-1200 × 630, `--ground` with the dusk at the top and the gradient along the bottom edge: the symbol, the
-two chips, the date and time, "Data by CoinGecko API" and "Not financial advice". No price, no call to
-action.
+1200 × 630 on `--field`: the date and time, the finding as the title with its key phrase in the answer's
+colour, one supporting line, the two pills, the units chart and the nested circles, then a dotted rule,
+the mark, "Data by CoinGecko API" and "Labels are CleanTape's own. Not financial advice." No price, no
+call to action.
 
 ## Every page's own states
 
@@ -178,8 +228,8 @@ task 2).
 ## Accessibility
 
 - One `h1` per page, sections with headings, a skip link first.
-- Real `<button>`, `<a href>`, `<label>`, `<input>`, `<details>`; the bars have a text alternative; chips
-  carry words.
+- Real `<button>`, `<a href>`, `<label>`, `<input>`, `<details>`; every chart has a text alternative;
+  pills carry words.
 - Focus rings: 2px `--link`, offset 2px, on every interactive element, MUI's included
   (`.Mui-focusVisible`).
 - Contrast as in Colour above; meaning never by colour alone; reduced motion respected; no sound.
@@ -189,9 +239,10 @@ task 2).
 The mockup is one static file for checking the look by eye, not the app:
 
 - Its labels are the expected answers from [validation.md](validation.md), and its numbers are the Dec 6
-  spikes', as the banner on every screen says. Rows marked "not in this mockup" have no expectation. The
+  spikes', as the banner on every screen says. Pills marked "not in this mockup" have no expectation. The
   wallet result shows no numbers, because the sample wallet isn't chosen yet (spike 11).
-- Its buttons only switch screens; nothing is fetched or stored.
+- It was rendered from the design canvas on Dec 8: inline styles, a hash per screen, links that only
+  switch screens; nothing is fetched or stored.
 - It loads the fonts from Google Fonts; the app self-hosts them.
-- Checked on Dec 6 in Chromium at 375px and 1280px: no console error, one visible `h1` per screen, no
+- Checked on Dec 8 in Chromium at 375px and 1280px, every screen: no console error, one visible `h1`, no
   sideways scroll.

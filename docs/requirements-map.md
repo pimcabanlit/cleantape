@@ -83,7 +83,7 @@ can win one prize.
 | CoinGecko data at work | The data drives the product, and it's used well | Not started | Ten onchain endpoints, each answering part of a question; matching windows from one response; trades by time range with their evidence; a cache per endpoint so the free key lasts |
 | Execution | It works end to end, and a judge can run it from the README | Not started | Fixtures-first tests, a preview deploy per PR, a fresh-visitor test, a README a fresh clone runs from (Phase 7) |
 | Solana integration | Meaningful use of Solana: onchain data, wallets, payments, programs, Actions or Blinks | Not started | Solana pools, trades and holders throughout, with Solscan links as evidence; a wallet check by address or read-only connect; a Blink as a stretch goal |
-| Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 6 (`look-and-feel.md`); the walkthrough scripted before the video |
+| Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video |
 | Track lens: original and accurate, and would people share it? | — | In progress | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged. Shareable: a daily tape and a card per check |
 
 ## Prizes
