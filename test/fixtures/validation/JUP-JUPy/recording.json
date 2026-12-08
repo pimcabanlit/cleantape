@@ -1,0 +1,111 @@
+{
+  "token": "JUP",
+  "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "mainPool": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+  "recordedAt": "2026-12-08T01:23:49.914Z",
+  "tradeWindow": {
+    "from": "2026-12-08T00:23",
+    "to": "2026-12-08T01:23"
+  },
+  "via": "CleanTape CoinGecko module (scripts/record-validation.ts)",
+  "calls": [
+    {
+      "file": "tokenPools.json",
+      "endpoint": "tokenPools",
+      "path": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+      "params": {
+        "page": "1",
+        "include": "base_token,quote_token,dex"
+      },
+      "status": 200,
+      "ms": 471
+    },
+    {
+      "file": "tokenInfo.json",
+      "endpoint": "tokenInfo",
+      "path": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info",
+      "params": {},
+      "status": 200,
+      "ms": 549
+    },
+    {
+      "file": "pool.json",
+      "endpoint": "pool",
+      "path": "/onchain/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "params": {
+        "include": "base_token,quote_token,dex",
+        "include_volume_breakdown": "true",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 597
+    },
+    {
+      "file": "pools.json",
+      "endpoint": "pools",
+      "path": "/onchain/networks/solana/pools/multi/2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL,3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3,3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe,4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP,6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U,6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73,9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN,AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL,BEsACCmWexHxALNXE66XWWm2U1BmK41p541uAPz8dKcA,BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61,C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz,C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg,EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw,Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf,EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b,Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW,HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1,HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU,HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL,Hk25q7zys179Awoyaa15DVT8DmLECwyha1F8Drp3r9Bj",
+      "params": {
+        "include": "dex",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 601
+    },
+    {
+      "file": "trades.json",
+      "endpoint": "trades",
+      "path": "/onchain/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/trades/range",
+      "params": {
+        "from": "2026-12-08T00:23",
+        "to": "2026-12-08T01:23",
+        "per_page": "300",
+        "include_anomalous": "true"
+      },
+      "status": 200,
+      "ms": 365
+    },
+    {
+      "file": "topTraders.json",
+      "endpoint": "topTraders",
+      "path": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_traders",
+      "params": {
+        "traders": "max",
+        "include_address_label": "true"
+      },
+      "status": 200,
+      "ms": 2634
+    },
+    {
+      "file": "topHolders.json",
+      "endpoint": "topHolders",
+      "path": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders",
+      "params": {
+        "holders": "40",
+        "include_pnl_details": "true"
+      },
+      "status": 200,
+      "ms": 617
+    },
+    {
+      "file": "holdersChart.json",
+      "endpoint": "holdersChart",
+      "path": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/holders_chart",
+      "params": {
+        "days": "7"
+      },
+      "status": 200,
+      "ms": 591
+    },
+    {
+      "file": "liquidityRemovals.json",
+      "endpoint": "liquidityRemovals",
+      "path": "/onchain/networks/solana/pools/C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg/liquidity_events",
+      "params": {
+        "kind": "remove",
+        "per_page": "50"
+      },
+      "status": 400,
+      "ms": 615
+    }
+  ]
+}

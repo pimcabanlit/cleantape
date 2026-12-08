@@ -1,0 +1,164 @@
+{
+  "data": {
+    "id": "solana_B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+    "type": "pool",
+    "attributes": {
+      "base_token_price_usd": "0.01001258507237247411662015204676",
+      "base_token_price_native_currency": "0.000169214489391134",
+      "base_token_balance": "55504037.313512",
+      "base_token_liquidity_usd": "554224.0091440332011781390825428196788030056824989255366",
+      "quote_token_price_usd": "59.1733928237334",
+      "quote_token_price_native_currency": "1.0",
+      "quote_token_balance": "9415.20420579",
+      "quote_token_liquidity_usd": "555588.1282559657369989123571298693071309505042",
+      "base_token_price_quote_token": "0.0001692144894",
+      "quote_token_price_base_token": "5909.659412726",
+      "address": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "name": "ACT / SOL",
+      "pool_name": "ACT / SOL",
+      "pool_fee_percentage": null,
+      "pool_created_at": "2024-10-19T11:36:39Z",
+      "fdv_usd": "9494163.08776479",
+      "market_cap_usd": "9494163.08776479",
+      "price_change_percentage": {
+        "m5": "-0.004",
+        "m15": "0.124",
+        "m30": "-0.264",
+        "h1": "0.103",
+        "h6": "0.296",
+        "h24": "-2.042"
+      },
+      "transactions": {
+        "m5": {
+          "buys": 0,
+          "sells": 2,
+          "buyers": 0,
+          "sellers": 1,
+          "unique_traders": 1
+        },
+        "m15": {
+          "buys": 0,
+          "sells": 59,
+          "buyers": 0,
+          "sellers": 3,
+          "unique_traders": 3
+        },
+        "m30": {
+          "buys": 23,
+          "sells": 64,
+          "buyers": 5,
+          "sellers": 4,
+          "unique_traders": 7
+        },
+        "h1": {
+          "buys": 59,
+          "sells": 84,
+          "buyers": 8,
+          "sellers": 7,
+          "unique_traders": 13
+        },
+        "h6": {
+          "buys": 541,
+          "sells": 669,
+          "buyers": 25,
+          "sellers": 46,
+          "unique_traders": 58
+        },
+        "h24": {
+          "buys": 4038,
+          "sells": 4490,
+          "buyers": 110,
+          "sellers": 166,
+          "unique_traders": 204
+        }
+      },
+      "volume_usd": {
+        "m5": "22.776479154",
+        "m15": "861.5108310895",
+        "m30": "2379.732861589",
+        "h1": "4359.9636671043",
+        "h6": "45829.8039508952",
+        "h24": "490457.038138462"
+      },
+      "net_buy_volume_usd": {
+        "m5": "-22.776479154",
+        "m15": "-861.5108310895",
+        "m30": "276.0972721816",
+        "h1": "419.1613960273",
+        "h6": "2697.5988460605",
+        "h24": "13362.381328765"
+      },
+      "buy_volume_usd": {
+        "m5": "0.0",
+        "m15": "0.0",
+        "m30": "1327.9150668853",
+        "h1": "2389.5625315658",
+        "h6": "24263.7013984778",
+        "h24": "251909.709733614"
+      },
+      "sell_volume_usd": {
+        "m5": "22.776479154",
+        "m15": "861.5108310895",
+        "m30": "1051.8177947037",
+        "h1": "1970.4011355385",
+        "h6": "21566.1025524173",
+        "h24": "238547.328404849"
+      },
+      "reserve_in_usd": "1109812.1374",
+      "locked_liquidity_percentage": "99.9699999999953"
+    },
+    "relationships": {
+      "base_token": {
+        "data": {
+          "id": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+          "type": "token"
+        }
+      },
+      "quote_token": {
+        "data": {
+          "id": "solana_So11111111111111111111111111111111111111112",
+          "type": "token"
+        }
+      },
+      "dex": {
+        "data": {
+          "id": "raydium",
+          "type": "dex"
+        }
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "type": "token",
+      "attributes": {
+        "address": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+        "name": "Act I : The AI Prophecy",
+        "symbol": "ACT",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/50984/large/ai_prophecy.jpg?1729653897",
+        "coingecko_coin_id": "act-i-the-ai-prophecy"
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "raydium",
+      "type": "dex",
+      "attributes": {
+        "name": "Raydium"
+      }
+    }
+  ]
+}

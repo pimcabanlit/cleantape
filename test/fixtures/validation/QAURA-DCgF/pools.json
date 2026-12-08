@@ -1,0 +1,348 @@
+{
+  "data": [
+    {
+      "id": "solana_4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000164257783413695213323801750047250112801598139899071992925808961",
+        "base_token_price_native_currency": "0.0000000272313532459257",
+        "base_token_balance": "926661494.261252",
+        "base_token_liquidity_usd": "1485.674370845143482717881520248355058932317608206290356846431",
+        "quote_token_price_usd": "59.168356553905404436775203429805469403840067117",
+        "quote_token_price_native_currency": "1.0",
+        "quote_token_balance": "7.969979925",
+        "quote_token_liquidity_usd": "469.235129156358077787265420654580430972117",
+        "base_token_price_quote_token": "0.00000002723135325",
+        "quote_token_price_base_token": "36722376.2612539",
+        "address": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+        "name": "QAURA / SOL",
+        "pool_name": "QAURA / SOL",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-12-05T02:40:38Z",
+        "fdv_usd": "1636.4260991541",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0.882"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 1,
+            "sells": 0,
+            "buyers": 1,
+            "sellers": 0,
+            "unique_traders": 1
+          },
+          "h24": {
+            "buys": 7,
+            "sells": 9,
+            "buyers": 5,
+            "sellers": 9,
+            "unique_traders": 14
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "9.7943373986",
+          "h24": "96.0988371067"
+        },
+        "reserve_in_usd": "1954.9095",
+        "locked_liquidity_percentage": "100.0"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_5UcZsDQ4yyn64KwWuhjNYX6mkXVuUAt3LwHE8S6ivqSt",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.0006507998932468116512677644718419368273538031559871910509994938",
+        "base_token_price_native_currency": "0.0000113974081416759",
+        "base_token_balance": "1658.776226",
+        "base_token_liquidity_usd": "1.1155297025176138120909150065042",
+        "quote_token_price_usd": "57.99272541082658376261652762186845136664658762",
+        "quote_token_price_native_currency": "1.0",
+        "quote_token_balance": "0.019536895",
+        "quote_token_liquidity_usd": "1.152770297684821145136",
+        "base_token_price_quote_token": "0.00001139740814",
+        "quote_token_price_base_token": "87739.2462891092",
+        "address": "5UcZsDQ4yyn64KwWuhjNYX6mkXVuUAt3LwHE8S6ivqSt",
+        "name": "QAURA / SOL",
+        "pool_name": "QAURA / SOL",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-12-05T16:55:40Z",
+        "fdv_usd": "648362.536322383",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "0.0"
+        },
+        "reserve_in_usd": "2.2683",
+        "locked_liquidity_percentage": null
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "meteora",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_9J6ArrXMKgFxs53jBSVJDHdYhyxjHcY54AED21wMdBGG",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000595206743",
+        "base_token_price_native_currency": null,
+        "base_token_balance": "0.0",
+        "base_token_liquidity_usd": null,
+        "quote_token_price_usd": "55.5327891186",
+        "quote_token_price_native_currency": null,
+        "quote_token_balance": "0.0",
+        "quote_token_liquidity_usd": null,
+        "base_token_price_quote_token": null,
+        "quote_token_price_base_token": null,
+        "address": "9J6ArrXMKgFxs53jBSVJDHdYhyxjHcY54AED21wMdBGG",
+        "name": "QAURA / SOL",
+        "pool_name": "QAURA / SOL",
+        "pool_fee_percentage": null,
+        "pool_created_at": "2026-12-05T02:40:38Z",
+        "fdv_usd": "5929.7759197553",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "0.0"
+        },
+        "reserve_in_usd": "0.0",
+        "locked_liquidity_percentage": null,
+        "launchpad_details": {
+          "graduation_percentage": 100,
+          "completed": true,
+          "completed_at": "2026-12-05T02:40:39.000Z",
+          "migrated_destination_pool_address": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
+        }
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    },
+    {
+      "id": "meteora",
+      "type": "dex",
+      "attributes": {
+        "name": "Meteora"
+      }
+    },
+    {
+      "id": "pump-fun",
+      "type": "dex",
+      "attributes": {
+        "name": "Pump.fun"
+      }
+    }
+  ]
+}

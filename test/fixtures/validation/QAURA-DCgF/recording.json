@@ -1,0 +1,111 @@
+{
+  "token": "QAURA",
+  "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+  "mainPool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+  "recordedAt": "2026-12-08T01:23:24.520Z",
+  "tradeWindow": {
+    "from": "2026-12-08T00:23",
+    "to": "2026-12-08T01:23"
+  },
+  "via": "CleanTape CoinGecko module (scripts/record-validation.ts)",
+  "calls": [
+    {
+      "file": "tokenPools.json",
+      "endpoint": "tokenPools",
+      "path": "/onchain/networks/solana/tokens/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump/pools",
+      "params": {
+        "page": "1",
+        "include": "base_token,quote_token,dex"
+      },
+      "status": 200,
+      "ms": 348
+    },
+    {
+      "file": "tokenInfo.json",
+      "endpoint": "tokenInfo",
+      "path": "/onchain/networks/solana/tokens/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump/info",
+      "params": {},
+      "status": 200,
+      "ms": 537
+    },
+    {
+      "file": "pool.json",
+      "endpoint": "pool",
+      "path": "/onchain/networks/solana/pools/4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+      "params": {
+        "include": "base_token,quote_token,dex",
+        "include_volume_breakdown": "true",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 376
+    },
+    {
+      "file": "pools.json",
+      "endpoint": "pools",
+      "path": "/onchain/networks/solana/pools/multi/4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m,5UcZsDQ4yyn64KwWuhjNYX6mkXVuUAt3LwHE8S6ivqSt,9J6ArrXMKgFxs53jBSVJDHdYhyxjHcY54AED21wMdBGG",
+      "params": {
+        "include": "dex",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 366
+    },
+    {
+      "file": "trades.json",
+      "endpoint": "trades",
+      "path": "/onchain/networks/solana/pools/4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m/trades/range",
+      "params": {
+        "from": "2026-12-08T00:23",
+        "to": "2026-12-08T01:23",
+        "per_page": "300",
+        "include_anomalous": "true"
+      },
+      "status": 200,
+      "ms": 369
+    },
+    {
+      "file": "topTraders.json",
+      "endpoint": "topTraders",
+      "path": "/onchain/networks/solana/tokens/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump/top_traders",
+      "params": {
+        "traders": "max",
+        "include_address_label": "true"
+      },
+      "status": 200,
+      "ms": 835
+    },
+    {
+      "file": "topHolders.json",
+      "endpoint": "topHolders",
+      "path": "/onchain/networks/solana/tokens/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump/top_holders",
+      "params": {
+        "holders": "40",
+        "include_pnl_details": "true"
+      },
+      "status": 200,
+      "ms": 428
+    },
+    {
+      "file": "holdersChart.json",
+      "endpoint": "holdersChart",
+      "path": "/onchain/networks/solana/tokens/DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump/holders_chart",
+      "params": {
+        "days": "7"
+      },
+      "status": 200,
+      "ms": 603
+    },
+    {
+      "file": "liquidityRemovals.json",
+      "endpoint": "liquidityRemovals",
+      "path": "/onchain/networks/solana/pools/4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m/liquidity_events",
+      "params": {
+        "kind": "remove",
+        "per_page": "50"
+      },
+      "status": 200,
+      "ms": 592
+    }
+  ]
+}

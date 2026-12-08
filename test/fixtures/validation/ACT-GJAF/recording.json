@@ -1,0 +1,111 @@
+{
+  "token": "ACT",
+  "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+  "mainPool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+  "recordedAt": "2026-12-08T01:23:43.827Z",
+  "tradeWindow": {
+    "from": "2026-12-08T00:23",
+    "to": "2026-12-08T01:23"
+  },
+  "via": "CleanTape CoinGecko module (scripts/record-validation.ts)",
+  "calls": [
+    {
+      "file": "tokenPools.json",
+      "endpoint": "tokenPools",
+      "path": "/onchain/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/pools",
+      "params": {
+        "page": "1",
+        "include": "base_token,quote_token,dex"
+      },
+      "status": 200,
+      "ms": 589
+    },
+    {
+      "file": "tokenInfo.json",
+      "endpoint": "tokenInfo",
+      "path": "/onchain/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/info",
+      "params": {},
+      "status": 200,
+      "ms": 384
+    },
+    {
+      "file": "pool.json",
+      "endpoint": "pool",
+      "path": "/onchain/networks/solana/pools/B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "params": {
+        "include": "base_token,quote_token,dex",
+        "include_volume_breakdown": "true",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 595
+    },
+    {
+      "file": "pools.json",
+      "endpoint": "pools",
+      "path": "/onchain/networks/solana/pools/multi/14R4G5Uy3oxxcCDG7JRkoFu6kH8HaQQD87e6WCux1ezw,3S2o362YPJRWzBZ695k8rnYYr5L2CVQMcGnQKo5DapH5,3Seuo7EKd1dA8jXBP7gTt8VijyyAsNTAsaMxcpNEpon3,3wf6jYiayve1hCpKpEqsNaErGZjXZwMkCzxqgAd12DKf,5NZ6Y4FwV611rJXe17ECeFs7sR8wRYQ4UFpYh3rVSwXc,7XVia33VyKi79qeQS5ekwbrptTqxLBB2qYNawo9CP2Fx,7kCNj7BhjPhQW7Rmowxo7xTVe3eG9uHdZGLPQ6bh23LA,AipL8atTP3cdyq2xq5WcgbAn5DyqVXnwR7FVUwwkEii4,AuEk31zWbLkDT7yoGnw3voyxpwcAF15ssn2PG4YTKJgZ,B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX,C6Kf2GSUqDuCdMxkQD6Psa9WVq8uZezadJm3dahvCJHm,D8uLApfqw97GNnLWAJ8tJWpKPcTDjMVNfvrccc9XtjbQ,ENCi2wLygMRCTzj4bAipN483ToveqB6hmweTuBPRGXtR,Eo1FCnq5aEg2VrBVNW7NtePRkKhttXb6a6CeS2fMMcfB,EzwCwYbvu8wCrpHwXSEH5KtH8bV6o65Kxd7gQEnA1cac,FKuTJC6HjKQoB2JCSaEwWT7XhfpHmxTcd96n7p3xPbpj,HTG8GrwR5aExMKsHmp1KZpjyN6Vj6ijaKAv1QiAgiwAW,TrRsc12AcZRCZns4JREZ4nu5gajD1tn1uyBGXPrABzH,dq1zzZ27txUeRQi9Xmy7GoNvyxiQkqJwwXVK4U2yM4c,k2YGrAzvV1DE5tbc32Z12VQFKTWsb7SSELhZTUKKpzW",
+      "params": {
+        "include": "dex",
+        "include_composition": "true"
+      },
+      "status": 200,
+      "ms": 616
+    },
+    {
+      "file": "trades.json",
+      "endpoint": "trades",
+      "path": "/onchain/networks/solana/pools/B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX/trades/range",
+      "params": {
+        "from": "2026-12-08T00:23",
+        "to": "2026-12-08T01:23",
+        "per_page": "300",
+        "include_anomalous": "true"
+      },
+      "status": 200,
+      "ms": 448
+    },
+    {
+      "file": "topTraders.json",
+      "endpoint": "topTraders",
+      "path": "/onchain/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/top_traders",
+      "params": {
+        "traders": "max",
+        "include_address_label": "true"
+      },
+      "status": 200,
+      "ms": 1268
+    },
+    {
+      "file": "topHolders.json",
+      "endpoint": "topHolders",
+      "path": "/onchain/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/top_holders",
+      "params": {
+        "holders": "40",
+        "include_pnl_details": "true"
+      },
+      "status": 200,
+      "ms": 1251
+    },
+    {
+      "file": "holdersChart.json",
+      "endpoint": "holdersChart",
+      "path": "/onchain/networks/solana/tokens/GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump/holders_chart",
+      "params": {
+        "days": "7"
+      },
+      "status": 200,
+      "ms": 414
+    },
+    {
+      "file": "liquidityRemovals.json",
+      "endpoint": "liquidityRemovals",
+      "path": "/onchain/networks/solana/pools/B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX/liquidity_events",
+      "params": {
+        "kind": "remove",
+        "per_page": "50"
+      },
+      "status": 400,
+      "ms": 303
+    }
+  ]
+}
