@@ -237,7 +237,7 @@ Production.
 - Migrations are SQL files written by `drizzle-kit generate` into `db/migrations/` and applied by a
   script in the build (`npm run db:migrate`), against the branch the deploy uses; never `drizzle-kit
   push`. An applied migration is never edited. Spike 7 confirms this works on Vercel's build.
-- `vercel.json` holds the cron schedule, the function durations (at most 300 seconds) and the headers.
+- `vercel.json` holds the cron schedule, the function durations (at most 300 seconds) and the headers. Its `ignoreCommand` skips the build when a commit changes only `docs/`, `test/` or Markdown files, so docs PRs cost no build and no Neon wake.
 - The `/api` functions run on Node with fluid compute, in the region nearest the Neon database.
 
 ## Cost plan
