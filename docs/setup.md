@@ -14,7 +14,7 @@ names only, never values. Status as of Dec 6, 2026.
 | Builders Telegram group | Joined Dec 6 |
 | Demo Solana wallet with real SPL holdings | To do |
 | Solana RPC provider (free tier) | To decide in planning |
-| Vercel Hobby project | To do (Phase 2, task 1): the repo has `vercel.json` and the one function since PR 10 |
+| Vercel Hobby project | Created Dec 8: `cleantape` in "pim's projects" (Hobby), linked to this repo, Vite preset, no environment variables yet. Its first deploy, from `main` before the app existed, failed on purpose, so the private docs were never served. `vercel.json` sets the build from PR 10 on |
 | Neon Free project | To do (Phase 2, task 1): two branches, `production` and `preview` (architecture.md, Deployment) |
 | Local Claude Code MCP servers | Done Dec 6: all five connected, `coingecko` and `vercel` signed in |
 | Vercel account (Hobby) | Signed in Dec 6 through the `vercel` MCP server; no project yet |
