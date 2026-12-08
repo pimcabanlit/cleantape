@@ -1,0 +1,112 @@
+{
+  "token": "QI-lookalike",
+  "mint": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+  "mainPool": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+  "recordedAt": "2026-12-08T00:35:38.871Z",
+  "via": "claude.ai CoinGecko connector (SDK client)",
+  "calls": [
+    {
+      "file": "tokenInfo.json",
+      "endpoint": "tokenInfo",
+      "params": {
+        "address": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X"
+      },
+      "status": 200,
+      "ms": 226
+    },
+    {
+      "file": "tokenPools.json",
+      "endpoint": "tokenPools",
+      "params": {
+        "address": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+        "page": 1,
+        "include": "base_token,quote_token,dex"
+      },
+      "status": 200,
+      "ms": 151
+    },
+    {
+      "file": "pool.json",
+      "endpoint": "pool",
+      "params": {
+        "address": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+        "include_volume_breakdown": true,
+        "include_composition": true,
+        "include": "base_token,quote_token,dex"
+      },
+      "status": 200,
+      "ms": 142
+    },
+    {
+      "file": "pools.json",
+      "endpoint": "pools",
+      "params": {
+        "addresses": [
+          "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf"
+        ],
+        "include_composition": true,
+        "include": "dex"
+      },
+      "status": 200,
+      "ms": 113
+    },
+    {
+      "file": "trades.json",
+      "endpoint": "trades",
+      "params": {
+        "pool": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+        "from": "2026-12-07T23:35",
+        "to": "2026-12-08T00:35",
+        "page": 1,
+        "include_anomalous": true,
+        "per_page": 300
+      },
+      "status": 200,
+      "ms": 134
+    },
+    {
+      "file": "topTraders.json",
+      "endpoint": "topTraders",
+      "params": {
+        "address": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+        "traders": "max",
+        "include_address_label": true
+      },
+      "status": 200,
+      "ms": 2262
+    },
+    {
+      "file": "topHolders.json",
+      "endpoint": "topHolders",
+      "params": {
+        "address": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+        "holders": "40",
+        "include_pnl_details": true
+      },
+      "status": 200,
+      "ms": 174
+    },
+    {
+      "file": "holdersChart.json",
+      "endpoint": "holdersChart",
+      "params": {
+        "address": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+        "days": "7"
+      },
+      "status": 200,
+      "ms": 121
+    },
+    {
+      "file": "liquidityRemovals.json",
+      "endpoint": "liquidityRemovals",
+      "params": {
+        "pool": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+        "kind": "remove",
+        "per_page": 50,
+        "page": 1
+      },
+      "status": 200,
+      "ms": 119
+    }
+  ]
+}

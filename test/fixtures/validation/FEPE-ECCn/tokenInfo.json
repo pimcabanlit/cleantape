@@ -1,0 +1,58 @@
+{
+  "data": {
+    "id": "solana_ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+    "type": "token",
+    "attributes": {
+      "address": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+      "name": "Pump Quantum FEPE",
+      "symbol": "FEPE",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/3eiljfa1tzzw58fg25exdmcuo717",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/qwmmanz5rt87s4a4iiyw2pc8llv7",
+        "small": "https://assets.geckoterminal.com/3yx3pgg77bbab9taq9lnblmgdgav",
+        "large": "https://assets.geckoterminal.com/3eiljfa1tzzw58fg25exdmcuo717"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "pumpfepe",
+      "description": "1000x Memecoin $FEPE",
+      "gt_score": 38.961038961038966,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 0,
+        "creation": 0,
+        "info": 40,
+        "holders": 50
+      },
+      "gt_verified": false,
+      "categories": [
+        "Urban Dictionary"
+      ],
+      "gt_category_ids": [
+        "urban-dictionary"
+      ],
+      "holders": {
+        "count": 25,
+        "distribution_percentage": {
+          "top_10": "95.1848",
+          "11_20": "4.8153",
+          "21_40": "0.0",
+          "rest": "-0.0001"
+        },
+        "last_updated": "2026-12-08T00:31:56Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "2z8dxDz5JyqidFLjBQ9MjaBQ3yMxidgw2KFByAwW1aYY",
+      "developer_holding_percentage": "88.84"
+    }
+  }
+}
