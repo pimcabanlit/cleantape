@@ -13,8 +13,13 @@ calls today in all). No results yet. The recordings in `test/fixtures/validation
 CoinGecko module (build plan, Phase 2, task 3); **the drained pools may drop out of CoinGecko's data
 within days, so they are recorded first.**
 
-**Status (Dec 8):** the four drained pools (tokens 3 to 6) are recorded (Recordings, below). The other
-seven are recorded through the module in one pass, with their trade samples.
+**Status (Dec 8):** all eleven are recorded (Recordings, below): the four drained pools through the
+connector, the other seven through the module in one pass at 01:23 UTC, with their trade samples. Liquidity
+events came back "not tracked" (400) for every pool off PumpSwap (ZEREBRO, ACT, JUP, BONK, SOL/USDC),
+and no trade was marked anomalous. **Two expectations need a second look before scoring** (Phase 3,
+task 4), because the tokens changed since Dec 6: QAURA has no trades in the last hour, so its activity
+answer can only say so; QI's hour is a sell-off spread across thousands of new wallets, not the
+micro-trades seen on Dec 6.
 
 ## Recordings
 
@@ -28,7 +33,13 @@ that folder's `README.md`). The tests score these files, never the live API.
 | 4 | QRL | Dec 8, 00:36 UTC | The same, 9 calls | Reserve $0.24, no trades in 24 hours; the same removal of $183,509 |
 | 5 | FEPE | Dec 8, 00:36 UTC | The same, 9 calls | Reserve about $0, no trades in 24 hours; the same six removals, $331,276 in all |
 | 6 | QUANTONK | Dec 8, 00:36 UTC | The same, 9 calls | Reserve $0.06, no trades in 24 hours; the same removal valued at $11,555,204,093 |
-| 1, 2, 7 to 11 | The rest | — | Through the module, with a 4-page trade sample each (build plan, Phase 2, task 3) | — |
+| 1 | QAURA | Dec 8, 01:23 UTC | `npm run record:validation` on Pim's machine, through the module; trade window 00:23 to 01:23 UTC, 9 calls | **No trades in the hour**, 24-hour volume $96, main pool reserve $1,955; 178 holders, the top 10 holding 99.7% (the holders chart showed 12,251 on Dec 6) |
+| 2 | QI | Dec 8, 01:23 UTC | The same, 12 calls (4 full trade pages) | **9,833 sells from 9,833 different wallets in the hour**, against 19 buys; the 1,200-trade sample (00:47 to 01:16 UTC) has a different wallet on every trade. Main pool reserve $1,807, 24-hour volume $9,912 |
+| 7 | ZEREBRO | Dec 8, 01:23 UTC | The same, 10 calls | 300 trades in the hour (the whole hour, page 2 empty); 20 pools, main pool reserve $2.05M; 52,323 holders |
+| 8 | ACT | Dec 8, 01:23 UTC | The same, 9 calls | 143 trades from 13 wallets, matching the pool's own hourly count (59 buys, 84 sells); main pool reserve $1.11M |
+| 9 | JUP | Dec 8, 01:23 UTC | The same, 9 calls | 60 trades from 16 wallets, matching the pool's hourly count; main pool reserve $1.37M, 24-hour volume $995k |
+| 10 | BONK | Dec 8, 01:23 UTC | The same, 10 calls | 352 trades from 154 wallets; top traders 404 (BONK predates Sep 2023, as documented) |
+| 11 | SOL/USDC | Dec 8, 01:24 UTC | The same, 12 calls (4 full trade pages) | 1,200 trades from 268 wallets covering 01:03 to 01:24 UTC (the sample cap, not the whole hour); top traders 404 (SOL is excluded, as documented); reserve $14.1M |
 
 The drained pools were recorded through the connector rather than waiting for the module because they
 may leave CoinGecko's data, and none of them is scored on activity, so no trade sample was needed (each
