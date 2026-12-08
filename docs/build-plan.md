@@ -223,6 +223,14 @@ The rules for every phase:
    Done when: tests on the recorded fixtures cover each call, a cache hit, each cap refusing, each error
    state and the "not tracked" and empty-Beta cases, and a test walks the repo and finds no other import
    of the SDK and no other reference to `pro-api.coingecko.com`.
+   Status (Dec 8): built in PR 11 (`server/coingecko.ts`, `server/caps.ts`, `server/limits.ts`,
+   `server/settings.ts`), with 36 new tests. The real SDK runs against a fake fetch serving QRL's
+   recordings, so the paths and parameters are the SDK's own. Covered: every call, cache hits, expiry,
+   stale answers, each budget refusing (key unset, key ended, per minute, racing calls, per month by our
+   count and by `/key`'s, the tape's allowance), 404, 429 after retries, "not tracked", other 400s, an
+   empty Beta answer, paging, wallet privacy and the logs. The repo walk finds the SDK, the host and the
+   key in `server/coingecko.ts` only. A live check of the module waits for the key on the preview
+   (spike 7).
 3. **Recorded fixtures.** A script records responses through the module (never with the key in a file),
    strips headers and anything key-like, and writes `test/fixtures/`. Used for the validation set and
    every test.

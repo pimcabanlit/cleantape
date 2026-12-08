@@ -153,7 +153,13 @@ route has `ROUTE_BUDGET_MS` to finish; past it, it stores and returns what it ha
 - **The budgets,** checked before each call, in one conditional update so two requests can't both pass:
   a site-wide per-minute ceiling (`CG_CALLS_PER_MINUTE_MAX`, well under the key's 500), a monthly stop
   (`CG_CALLS_PER_MONTH_STOP`) compared with our own count and, once an hour, with `/key`'s usage, and the
-  callers' daily caps.
+  callers' daily caps. A caller can bring its own daily allowance of calls (the tape job's
+  `CAP_TAPE_CALLS_PER_DAY`, `usage_counters` key `tape`). The SDK's retries and the `/key` read are real
+  requests too: the client's `fetch` counts every request, and those no budget claimed are added to the
+  minute and the month after each call (PR 11).
+- **Freshness:** every result says `live`, `cached` or `stale`, with `fetchedAt`, so a check can store
+  its inputs' cache keys and times. A refused or failed call carries `refusal` or `liveStatus` beside a
+  stale answer. A wallet's answer is stored without its address, deleted once expired and never stale.
 - **The key** is read only here, from a server-side environment variable. It is never logged, put in an
   error message or a response, or sent anywhere but CoinGecko. Logs carry the endpoint, status, time
   and cache hit, never the key or a full URL with parameters that include a wallet address.

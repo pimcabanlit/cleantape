@@ -18,6 +18,7 @@
     "vercel-build": "npm run db:migrate && npm run build"
   },
   "dependencies": {
+    "@coingecko/coingecko-typescript": "^9.1.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@fontsource/barlow-condensed": "^5.3.1",

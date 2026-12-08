@@ -172,6 +172,7 @@ about 60 seconds; ours are longer because a check is a snapshot with its time, n
 | `tokenInfo` | 6 hours | Authorities, launchpad and holder distribution change slowly |
 | `tokenPools` | 30 minutes | Picks the main pool and sums depth |
 | `pool` (with volume breakdown and composition) | 10 minutes | The counts behind A1 to A4 and the depth |
+| `pools` (up to 20 at once, with composition) | 10 minutes | Every pool's depth in one call (spike 13) |
 | `trades` (each page) | 10 minutes | The sample; its real span is stored with the check |
 | `topTraders` | 60 minutes | Counts over the token's life |
 | `topHolders` | 60 minutes | Positions move slowly next to trades |
@@ -218,6 +219,7 @@ token, if there is one.
 | Per month, `CG_CALLS_PER_MONTH_STOP` | `cg_usage` month row and `/key` | "Live checks are paused for the rest of the month to keep the site up. Stored checks and tapes still open." |
 | `CHECKS_ON=false` | Setting | "Live checks are paused. Stored checks and tapes still open." |
 | `KEY_ENDED=true` | Setting | "Live checks ended with the hackathon on Dec 31. This is the last check, made on <date>." |
+| The tape job's calls, `CAP_TAPE_CALLS_PER_DAY` | `usage_counters` `tape`, one per live CoinGecko call the job makes | Not shown to visitors: the entries not reached stay `pending` for the next run |
 | Rate limit (spike 7) | Vercel firewall, per IP, on `/api/check`, `/api/wallet`, `/api/card` | `429`: "Too many requests in a minute. Wait a moment and try again." |
 
 ## Validation rules
