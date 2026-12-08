@@ -38,7 +38,12 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
             {address}
           </Box>
         </Typography>
-        <Button variant="outlined" onClick={() => disconnect.dispatch()} disabled={disconnect.isRunning}>
+        <Button
+          variant="outlined"
+          onClick={() => disconnect.dispatch()}
+          disabled={disconnect.isRunning}
+          sx={{ color: colour.ink, borderColor: colour.guide, '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel } }}
+        >
           Disconnect
         </Button>
       </Box>
