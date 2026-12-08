@@ -36,14 +36,14 @@
       "categories": [],
       "gt_category_ids": [],
       "holders": {
-        "count": 4365460,
+        "count": 4365625,
         "distribution_percentage": {
-          "top_10": "59.3035",
-          "11_20": "4.3106",
-          "21_40": "3.9344",
-          "rest": "32.4515"
+          "top_10": "59.2357",
+          "11_20": "4.3297",
+          "21_40": "3.925",
+          "rest": "32.5096"
         },
-        "last_updated": "2026-12-08T01:15:22Z"
+        "last_updated": "2026-12-08T02:05:17Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",

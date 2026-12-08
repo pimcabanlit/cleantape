@@ -42,14 +42,14 @@
         "ai-agents"
       ],
       "holders": {
-        "count": 40047,
+        "count": 40043,
         "distribution_percentage": {
-          "top_10": "80.821",
-          "11_20": "7.588",
-          "21_40": "5.4204",
-          "rest": "6.1706"
+          "top_10": "80.7608",
+          "11_20": "7.6532",
+          "21_40": "5.4298",
+          "rest": "6.1562"
         },
-        "last_updated": "2026-12-08T01:20:30Z"
+        "last_updated": "2026-12-08T02:08:07Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",

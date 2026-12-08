@@ -42,14 +42,14 @@
         "charms-character"
       ],
       "holders": {
-        "count": 1015285,
+        "count": 1015280,
         "distribution_percentage": {
           "top_10": "41.0527",
           "11_20": "9.9642",
-          "21_40": "11.3057",
-          "rest": "37.6774"
+          "21_40": "11.3011",
+          "rest": "37.682"
         },
-        "last_updated": "2026-12-08T01:23:47Z"
+        "last_updated": "2026-12-08T02:09:41Z"
       },
       "mint_authority": "no",
       "freeze_authority": "no",
