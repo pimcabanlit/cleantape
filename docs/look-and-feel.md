@@ -230,6 +230,12 @@ underneath. At 375px the nav wraps under the mark.
 - The scorecard: one row per validation token with what it tests, the expected answers as pills, and what
   CleanTape said.
 - Links to the full methodology and the thresholds with the date they were set.
+- Built Dec 9: the scorecard's title is the total ("The scorecard: 14 of 17 answers right"), then a line
+  saying how the set was made and how many were missed. Each token is a card: its name, what it tests, the
+  recording's date and "Check it today"; then each question with "Expected:", what CleanTape said as its
+  pill and confidence, and the verdict in words with a mark (✓ Right, ✗ Missed, ? Unclear, in amber when
+  not right; nothing when the question isn't scored); then the reason. Verdicts never use the answer
+  colours, which keep their one meaning.
 
 ### Share card (an image)
 
