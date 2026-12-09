@@ -39,25 +39,50 @@ function byLabel(tape: TapeView, label: string) {
 }
 
 /**
- * The finding as the title (look-and-feel.md, Rules 4): how many of the day's tokens are traded mostly
- * by a few wallets, else how many are spread across many traders.
+ * The finding as the title (look-and-feel.md, Rules 4), both halves: how many of the day's tokens are
+ * traded mostly by a few wallets (else how many are spread across many traders), then how many have a
+ * thin exit. Each key phrase is in its answer's colour.
  */
-export function tapeFinding(tape: TapeView): Phrase & { lead: string } {
+export function tapeFinding(tape: TapeView): Phrase & { lead: string; exit: Phrase | null } {
   const answered = tape.rows.filter((r) => r.activity?.label);
   const lead = `Of ${tape.entries} trending token${tape.entries === 1 ? '' : 's'}, `;
+  const exit = exitHalf(tape);
   if (answered.length === 0) {
     return tape.state === 'running'
-      ? { lead: '', key: "Today's trending tokens are being checked", answer: null }
-      : { lead, key: 'none had enough trading data to say who is trading it', answer: null };
+      ? { lead: '', key: "Today's trending tokens are being checked", answer: null, exit: null }
+      : { lead, key: 'none had enough trading data to say who is trading it', answer: null, exit };
   }
   const few = byLabel(tape, 'few_wallets');
   if (few.length > 0) {
-    return { lead, key: few.length === 1 ? `${rowTitle(few[0]!)} is traded mostly by a few wallets` : `${few.length} are traded mostly by a few wallets`, answer: 'few' };
+    return {
+      lead,
+      key: few.length === 1 ? `${rowTitle(few[0]!)} is traded mostly by a few wallets` : `${few.length} are traded mostly by a few wallets`,
+      answer: 'few',
+      exit,
+    };
   }
   const spread = byLabel(tape, 'spread');
-  if (spread.length === 1) return { lead, key: `only ${rowTitle(spread[0]!)} is traded by many people`, answer: 'spread' };
-  if (spread.length > 1) return { lead, key: `${spread.length} are traded by many people`, answer: 'spread' };
-  return { lead, key: 'none is traded by many people', answer: 'mixed' };
+  if (spread.length === 1) return { lead, key: `only ${rowTitle(spread[0]!)} is traded by many people`, answer: 'spread', exit };
+  if (spread.length > 1) return { lead, key: `${spread.length} are traded by many people`, answer: 'spread', exit };
+  return { lead, key: 'none is traded by many people', answer: 'mixed', exit };
+}
+
+/**
+ * The exit half: ", and 11 have a thin exit" (their market buyers hold more than `T_thin` times what the
+ * pools could absorb, or the liquidity was pulled), or ", and none has a thin exit". Null while no exit
+ * answer is in.
+ */
+function exitHalf(tape: TapeView): Phrase | null {
+  if (tape.state === 'running' || !tape.rows.some((r) => r.exit?.label)) return null;
+  const thin = tape.rows.filter((r) => r.exit?.label === 'thin');
+  if (thin.length === 0) return { before: ', and ', key: 'none has a thin exit', answer: 'spread' };
+  if (thin.length === 1) return { before: ', and ', key: `${rowTitle(thin[0]!)} has a thin exit`, answer: 'few' };
+  return { before: ', and ', key: `${thin.length} have a thin exit`, answer: 'few' };
+}
+
+/** The title as one string, for the share card and the X post. */
+export function findingText(f: Phrase & { lead: string; exit: Phrase | null }): string {
+  return `${f.lead}${f.before ?? ''}${f.key}${f.after ?? ''}${f.exit ? `${f.exit.before ?? ''}${f.exit.key}${f.exit.after ?? ''}` : ''}`;
 }
 
 /** The 24-hour volume of the day's trending pools, summed; null when none was listed. */
