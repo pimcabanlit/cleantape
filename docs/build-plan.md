@@ -307,6 +307,9 @@ The rules for every phase:
    Dec 9, evening: the live site called JUP "mixed" on its busiest pool, where order-splitting bots made
    a third of the sample. Token 12 records that pool; A9 sets one-way wallets aside on an established
    market (methodology, Changes, 15). 14 of the 17 scored answers are now right, and no other answer moved.
+   Dec 9, later: the Method page shows the scorecard (`shared/scorecard.ts`, `src/components/Scorecard.tsx`):
+   every token with what it tests, both expected answers, what CleanTape said, the verdict and the reason,
+   misses included. `test/scorecard.test.ts` fails when it and the Results table disagree.
 
 ### Phase 4: The pages (Fri Dec 11 to Sat Dec 12)
 
