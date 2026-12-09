@@ -332,6 +332,14 @@ The rules for every phase:
    hackathon.
    Done when: the job runs on a preview (triggered by hand) within the time and call budget of spike
    10, the page shows that day's tape with its date and time, and a visit to it makes no Coingecko call.
+   Status (Dec 9): **the job and its routes are in code**, the page is next. `server/tape.ts` takes the
+   day's tokens from trending pools, checks each through the same code as a visitor's check
+   (`server/store.ts`, moved out of the route) inside its own call allowance and `TAPE_BUDGET_MS`, and
+   resumes in the retry an hour later; `GET /api/cron/tape` runs it for the bearer of `CRON_SECRET` only,
+   once per UTC hour; `GET /api/tape/latest` and `/api/tape/:date` read it, cached at Vercel's CDN.
+   `vercel.json` schedules it at 00:00 and 01:00 UTC. `test/tape.test.ts` runs it on seven validation
+   recordings served as one trending list: 6 tokens checked in about 62 calls (the recordings' tokens,
+   less SOL/USDC, which has no token for the tape), the same answers a token check gives.
 3. **The wallet check.** Paste a Solana address, or connect a wallet read-only (spike 8), and CleanTape
    reads its holdings from Coingecko's wallet balances and runs the token check on each one it can (up
    to a cap, cached), then says how much of the wallet's value sits in tokens whose activity is

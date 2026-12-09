@@ -35,31 +35,75 @@ function body(folder: string, file: string): { status: number; body: unknown } |
   return failed ? { status: parsed.status, body: parsed.error } : { status: 200, body: parsed };
 }
 
-/** A module whose fetch serves `folder`'s recording, on a fresh test database. */
-export function recordedModule(folder: string, db: Db, now: () => Date, settings: Settings = DEFAULTS): CoingeckoModule {
-  const rec = readRecording(folder);
+type Reply = { status: number; body: unknown } | null;
+
+/** The pool addresses in a recording's tokenPools.json, for routing `/pools/multi/...` to its folder. */
+function poolsOf(folder: string): string[] {
+  const listed = body(folder, 'tokenPools.json');
+  const data = (listed?.body as { data?: { attributes?: { address?: string } }[] } | undefined)?.data ?? [];
+  return data.map((p) => p.attributes?.address ?? '').filter(Boolean);
+}
+
+/**
+ * A fetch serving several recordings at once, each call routed to the recording of its mint or pool, and
+ * `/trending_pools` answered by `trending` (404 when not given). A call no recording made gets a 404.
+ */
+export function recordedFetch(folders: string[], trending?: () => Reply) {
+  const recs = folders.map((folder) => ({ folder, rec: readRecording(folder), pools: poolsOf(folder) }));
+  const byMint = new Map(recs.map((r) => [r.rec.mint, r]));
+  const byMainPool = new Map(recs.map((r) => [r.rec.mainPool, r]));
   const pages = new Map<string, number>();
-  const page = (base: string, cursor: string | null) => {
+  const page = (folder: string, base: string, cursor: string | null) => {
     if (!cursor) return body(folder, `${base}.json`);
-    const n = (pages.get(base) ?? 1) + 1;
-    pages.set(base, n);
+    const n = (pages.get(`${folder}/${base}`) ?? 1) + 1;
+    pages.set(`${folder}/${base}`, n);
     return body(folder, `${base}-${n}.json`);
   };
-  const routes: [RegExp, (url: URL, m: RegExpMatchArray) => { status: number; body: unknown } | null][] = [
-    [/\/tokens\/([^/]+)\/info$/, (_u, m) => (m[1] === rec.mint ? body(folder, 'tokenInfo.json') : null)],
-    [/\/tokens\/([^/]+)\/pools$/, (_u, m) => (m[1] === rec.mint ? body(folder, 'tokenPools.json') : null)],
-    [/\/tokens\/([^/]+)\/top_traders$/, (_u, m) => (m[1] === rec.mint ? body(folder, 'topTraders.json') : null)],
-    [/\/tokens\/([^/]+)\/top_holders$/, (_u, m) => (m[1] === rec.mint ? body(folder, 'topHolders.json') : null)],
-    [/\/tokens\/([^/]+)\/holders_chart$/, (_u, m) => (m[1] === rec.mint ? body(folder, 'holdersChart.json') : null)],
-    [/\/pools\/multi\/[^/]+$/, () => body(folder, 'pools.json')],
-    [/\/pools\/([^/]+)\/trades\/range$/, (u, m) => (m[1] === rec.mainPool ? page('trades', u.searchParams.get('cursor')) : null)],
-    [/\/pools\/([^/]+)\/liquidity_events$/, (u, m) => (m[1] === rec.mainPool ? page('liquidityRemovals', u.searchParams.get('cursor')) : null)],
-    [/\/pools\/([^/]+)$/, (_u, m) => (m[1] === rec.mainPool ? body(folder, 'pool.json') : null)],
+  const forMint = (file: string) => (_u: URL, m: RegExpMatchArray) => {
+    const r = byMint.get(m[1]!);
+    return r ? body(r.folder, file) : null;
+  };
+  const routes: [RegExp, (url: URL, m: RegExpMatchArray) => Reply][] = [
+    [/\/trending_pools$/, () => (trending ? trending() : null)],
+    [/\/tokens\/([^/]+)\/info$/, forMint('tokenInfo.json')],
+    [/\/tokens\/([^/]+)\/pools$/, forMint('tokenPools.json')],
+    [/\/tokens\/([^/]+)\/top_traders$/, forMint('topTraders.json')],
+    [/\/tokens\/([^/]+)\/top_holders$/, forMint('topHolders.json')],
+    [/\/tokens\/([^/]+)\/holders_chart$/, forMint('holdersChart.json')],
+    [
+      /\/pools\/multi\/([^/]+)$/,
+      (_u, m) => {
+        const first = decodeURIComponent(m[1]!).split(',')[0]!;
+        const r = recs.find((x) => x.pools.includes(first));
+        return r ? body(r.folder, 'pools.json') : null;
+      },
+    ],
+    [
+      /\/pools\/([^/]+)\/trades\/range$/,
+      (u, m) => {
+        const r = byMainPool.get(m[1]!);
+        return r ? page(r.folder, 'trades', u.searchParams.get('cursor')) : null;
+      },
+    ],
+    [
+      /\/pools\/([^/]+)\/liquidity_events$/,
+      (u, m) => {
+        const r = byMainPool.get(m[1]!);
+        return r ? page(r.folder, 'liquidityRemovals', u.searchParams.get('cursor')) : null;
+      },
+    ],
+    [
+      /\/pools\/([^/]+)$/,
+      (_u, m) => {
+        const r = byMainPool.get(m[1]!);
+        return r ? body(r.folder, 'pool.json') : null;
+      },
+    ],
     [/\/key$/, () => ({ status: 200, body: { plan: 'Analyst', current_total_monthly_calls: 0, api_key_current_total_monthly_calls: 0 } })],
   ];
-  const fetch = async (input: string | URL | Request) => {
+  return async (input: string | URL | Request) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url);
-    let reply: { status: number; body: unknown } | null = null;
+    let reply: Reply = null;
     for (const [re, handler] of routes) {
       const m = url.pathname.match(re);
       if (m) {
@@ -73,5 +117,22 @@ export function recordedModule(folder: string, db: Db, now: () => Date, settings
       headers: { 'content-type': 'application/json', 'retry-after-ms': '0' },
     });
   };
-  return createCoingecko({ db, settings, apiKey: 'test-key-not-real', now, fetch });
+}
+
+/** A module whose fetch serves `folder`'s recording, on a fresh test database. */
+export function recordedModule(folder: string, db: Db, now: () => Date, settings: Settings = DEFAULTS): CoingeckoModule {
+  return createCoingecko({ db, settings, apiKey: 'test-key-not-real', now, fetch: recordedFetch([folder]) });
+}
+
+/**
+ * A trending-pools response made from recordings: each one's main pool as CoinGecko listed it in the
+ * token's pools, in the order given.
+ */
+export function trendingFrom(folders: string[]): { data: unknown[]; included: unknown[] } {
+  const data = folders.map((folder) => {
+    const rec = readRecording(folder);
+    const listed = (body(folder, 'tokenPools.json')?.body as { data: { attributes: { address: string } }[] }).data;
+    return listed.find((p) => p.attributes.address === rec.mainPool) ?? listed[0]!;
+  });
+  return { data, included: [] };
 }
