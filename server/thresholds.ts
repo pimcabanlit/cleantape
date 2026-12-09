@@ -1,9 +1,9 @@
-// The methodology's thresholds (docs/methodology.md, Thresholds). Provisional until Phase 3, task 4 sets
-// each once on the validation set. A change here changes that table in the same PR and bumps
+// The methodology's thresholds (docs/methodology.md, Thresholds), set once on the validation set on Dec 9
+// (Phase 3, task 4). A change here changes that table in the same PR and bumps
 // METHODOLOGY_VERSION, so a stored check made under other thresholds is never served as fresh;
 // test/thresholds.test.ts reads the table and compares.
 
-export const METHODOLOGY_VERSION = '2026-12-08.1';
+export const METHODOLOGY_VERSION = '2026-12-09.1';
 
 /** Main pool: the least depth (USD) a pool needs to be the main pool. */
 export const T_mainpool_depth = 10_000;
@@ -27,7 +27,7 @@ export const T_rt_count = 0.2;
 export const T_rt_price = 0.02;
 /** Activity rules. */
 export const T_few = 0.5;
-export const T_spread = 0.25;
+export const T_spread = 0.3;
 export const T_traders = 200;
 /** The turnover line. */
 export const T_turnover = 20;

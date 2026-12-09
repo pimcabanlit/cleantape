@@ -89,8 +89,11 @@ export interface ExitAnswer {
   lines: Line[];
   confidence: Confidence;
   gaps: Gap[];
-  /** The depth of all the token's pools (USD), and how much of it was estimated from half the reserve. */
-  depth: { usd: number | null; estimatedShare: number | null; pools: number };
+  /**
+   * The depth of all the token's pools (USD), how much of it was estimated from half the reserve, and how
+   * many pools had their depth cut to their smaller side by the sanity limit.
+   */
+  depth: { usd: number | null; estimatedShare: number | null; pools: number; capped: number };
   signals: ExitSignals;
   evidence: Evidence[];
   /** What each input was: status, freshness, fetch time, cache key, and the removals' pages. */
@@ -122,6 +125,7 @@ export function pickExitPool(pools: TokenPools['data']): string | null {
 export function allPoolsDepth(pools: Pools | null, mint: string): ExitAnswer['depth'] {
   let total = 0;
   let estimated = 0;
+  let capped = 0;
   let counted = 0;
   for (const p of pools?.data ?? []) {
     const d = depthOf(p as unknown as Pool['data'], mint);
@@ -129,9 +133,10 @@ export function allPoolsDepth(pools: Pools | null, mint: string): ExitAnswer['de
     counted += 1;
     total += d.usd;
     if (d.from === 'half_reserve') estimated += d.usd;
+    if (d.from === 'smaller_side') capped += 1;
   }
-  if (counted === 0) return { usd: null, estimatedShare: null, pools: 0 };
-  return { usd: total, estimatedShare: total > 0 ? estimated / total : null, pools: counted };
+  if (counted === 0) return { usd: null, estimatedShare: null, pools: 0, capped: 0 };
+  return { usd: total, estimatedShare: total > 0 ? estimated / total : null, pools: counted, capped };
 }
 
 /** E1: the top holders minus pool accounts (by label or address) and the burn address. */
@@ -274,8 +279,11 @@ export function exitAnswer(input: ExitInput): ExitAnswer {
     });
   if (!meaningless && depth.estimatedShare !== null && depth.estimatedShare > 0.5)
     gaps.push({ code: 'depth_estimated', note: "Most of the pools' depth is estimated from half their reserve" });
-  if (dropped + suspect > 0)
-    gaps.push({ code: 'value_dropped', note: `${dropped + suspect} removal values looked wrong and were left out (the other side's value was used where it was sane)` });
+  // One gap for every value a sanity limit changed: removal values, and pools whose sides differ over 10×.
+  const sanity: string[] = [];
+  if (dropped + suspect > 0) sanity.push(`${dropped + suspect} removal values looked wrong and were left out (the other side's value was used where it was sane)`);
+  if (!meaningless && depth.capped > 0) sanity.push(`${depth.capped} pools' two sides differed over ${T_event_sanity} times, so their smaller side was counted as depth`);
+  if (sanity.length) gaps.push({ code: 'value_dropped', note: sanity.join('; ') });
   const inputs = { tokenPools: input.tokenPools, pools: input.pools, pool: input.pool, topHolders: input.topHolders, holdersChart: input.holdersChart, removals: input.removals };
   // Top holders have their own gap; liquidity events not tracked for the DEX are not a gap (methodology, E8).
   gaps.push(...missingInputs(inputs, new Set(['topHolders', ...(input.removals?.status === 'not_tracked' ? ['removals'] : [])])));

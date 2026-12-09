@@ -297,6 +297,13 @@ The rules for every phase:
    Done when: every validation token has a result and a reason, no deep control (JUP, BONK, SOL/USDC)
    gets "mostly a few wallets" or "thin", every miss is explained, and a test pins the results so a later
    change that alters one fails until `validation.md` is updated (REVIEW.md rule 3).
+   Status (Dec 9): **done.** 12 of the 15 scored answers are right, 1 is unclear and 2 are wrong, each
+   explained in `validation.md`, Results: QAURA changed after its expectation was written, and SOL/USDC's
+   confidence is one step lower than expected because of a second, real gap. No deep control gets "mostly
+   a few wallets" or "thin". Thresholds are published with a reason each (`methodology.md`,
+   Thresholds): `T_spread` went from 25% to 30% for JUP, and the rest were kept. A sanity limit on
+   lopsided pools brought SOL's depth from $9.4 billion to $15.0M (Changes, 13).
+   `test/validation.test.ts` pins every answer.
 
 ### Phase 4: The pages (Fri Dec 11 to Sat Dec 12)
 

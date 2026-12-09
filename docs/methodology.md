@@ -5,11 +5,11 @@ reads, its window, its known false positives, how confidence drops when data is 
 that pick each answer. The code follows this page word for word (build plan, Phase 3), and a change here
 needs the validation set's results before and after (REVIEW.md, `CLAUDE.md`).
 
-**Status (Dec 8):** v1, written from the Dec 6 spikes and the validation evidence gathered the same day
-([validation.md](validation.md)), and corrected on Dec 8 while the activity answer was built on the
-recordings (Changes, below). The activity answer is in code (`server/checks/activity.ts`, Phase 3,
-task 1); the exit answer follows. **Every threshold below is provisional** and marked `T`; they are set
-once on the validation set in Phase 3, task 4, then published here with how often they were right.
+**Status (Dec 9):** v1, written from the Dec 6 spikes and the validation evidence gathered the same day
+([validation.md](validation.md)), and corrected on Dec 8 and 9 while both answers were built and scored
+on the recordings (Changes, below). Both answers are in code (`server/checks/`, Phase 3, tasks 1 to 3).
+The thresholds, marked `T`, were set once on the validation set on Dec 9 (Thresholds, below): 12 of the
+15 scored answers are right, one is unclear and two are wrong, each explained in validation.md.
 Pim settled its one open question on Dec 6 (Decided questions, below).
 
 ## Conventions
@@ -39,7 +39,9 @@ Pim settled its one open question on Dec 6 (Decided questions, below).
 - **Missing is not zero.** An empty Beta answer, a `400` "not tracked", or a field absent from a response
   is recorded as missing, shown as missing, and lowers confidence (Confidence, below). It never enters a
   formula as 0.
-- **Sanity limits.** A value that can't be true is dropped and noted, not used: a liquidity event whose
+- **Sanity limits.** A value that can't be true is dropped and noted, not used: a pool whose two sides
+  differ by more than `T_event_sanity` (10) times, whose smaller side is counted as its depth instead
+  (on Dec 8 SOL had pools reading $1.9 billion of "MONERO" against $179k of SOL); a liquidity event whose
   stated `volume_in_usd` is more than `T_event_sanity` (10) times twice its other side's value (on Dec 6
   one PumpSwap removal read $11.56 billion; its SOL side was worth $78k), a negative reserve, a trade
   with a zero or missing price.
@@ -102,7 +104,7 @@ Checked in order; the first that matches is the answer. All three labels are Pim
    "no trades in the last 24 hours" (or what was missing), at low confidence.
 1. **Mostly a few wallets:** A5 ≥ `T_few` (50%), with the trades A5 counts (after any set-aside) at least
    `T_sample_min` (100).
-2. **Spread across many traders:** A5 ≤ `T_spread` (25%), A6 ≤ `T_micro_share` (70%), and 24-hour
+2. **Spread across many traders:** A5 ≤ `T_spread` (30%), A6 ≤ `T_micro_share` (70%), and 24-hour
    unique traders ≥ `T_traders` (200).
 3. **Mixed:** anything else.
 
@@ -227,6 +229,14 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
     and cache key, and names each one that failed. A failed read is never reported as "no trades" or
     "no pool".
 
+**Dec 9, scoring the validation set** (Phase 3, task 4):
+
+13. **A pool whose two sides differ over `T_event_sanity` times counts its smaller side as depth**
+    (Sanity limits). On Dec 8 five "MONERO / SOL" pools read about $1.7 to $1.9 billion on the MONERO side
+    against at most $185k of SOL, which put SOL's depth at $9.4 billion. One side is mispriced, and the
+    smaller one never overstates what a sell could get. SOL's depth is now $15.0M, and the gap is named.
+14. **`T_spread` is 30%** (Thresholds): JUP's top-5 share after setting bots aside is 28%.
+
 ## Decided questions
 
 1. **Many wallets making tiny trades (Pim, Dec 6).** QI on Dec 6: 600 trades in about 6 minutes from 116
@@ -237,19 +247,21 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
 
 ## Thresholds
 
-Provisional until Phase 3, task 4; then each is set once on the validation set and this table gets the
-final value and the date.
+Set once on the validation set on Dec 9 (Phase 3, task 4), from the Dec 8 recordings; the results are
+in [validation.md](validation.md), Results. A change to one is a scoring change: it needs the validation
+set's results before and after, bumps `METHODOLOGY_VERSION` in `server/thresholds.ts`, and fails the test
+that pins the results until validation.md is updated.
 
-| Name | Provisional | Used by |
-| --- | --- | --- |
-| `T_mainpool_depth` | $10k | Main pool |
-| `T_event_sanity` | 10× | Sanity limits |
-| `T_pages`, `T_event_pages` | 4, 2 | Inputs |
-| `T_established_depth`, `T_established_age` | $250k, 30 days | Context |
-| `T_span`, `T_sample_min` | 15 minutes, 100 trades | A5, rules, confidence |
-| `T_micro`, `T_micro_share` | $5, 70% | A6 |
-| `T_rt_min`, `T_rt_count`, `T_rt_price` | 20 trades, 20%, 2% | A7 |
-| `T_few`, `T_spread`, `T_traders` | 50%, 25%, 200 | Activity rules |
-| `T_turnover` | 20× | Activity line |
-| `T_pulled`, `T_empty` | 80%, $1k | Exit rule 1 |
-| `T_thin`, `T_deep`, `T_deep_one` | 2, 0.5, 0.1 | Exit rules |
+| Name | Value | Used by | Why this value (Dec 9) |
+| --- | --- | --- | --- |
+| `T_mainpool_depth` | $10k | Main pool, deep | Kept. QAURA's and QI's pools held under $2k on Dec 8 and fall back to the busiest pool with a gap; every deep control's main pool holds over $200k |
+| `T_event_sanity` | 10× | Sanity limits | Kept. QUANTONK's removal was stated at 147,000 times its SOL side; SOL's "MONERO / SOL" pools had one side about 10,000 times the other. Real pools on the recordings stay under 10× (SOL/USDC on Meteora, 8.7×) |
+| `T_pages`, `T_event_pages` | 4, 2 | Inputs | Kept. 4 pages gave 1,200 trades covering 18 minutes (SOL/USDC) to 6 hours (ACT); FEPE's six removals fit in one page |
+| `T_established_depth`, `T_established_age` | $250k, 30 days | Context | Kept. The smallest deep control, BONK, has $357k across its pools; the youngest launches (QAURA, QI) have under $1k |
+| `T_span`, `T_sample_min` | 15 minutes, 100 trades | A5, rules, confidence | Kept. After setting bots aside, ZEREBRO keeps 167 trades and ACT 112, so rule 1 can apply to them and still doesn't |
+| `T_micro`, `T_micro_share` | $5, 70% | A6 | Kept. QI's trades are 100% micro and QAURA's 75%; the deep controls' highest is BONK's 52% |
+| `T_rt_min`, `T_rt_count`, `T_rt_price` | 20 trades, 20%, 2% | A7 | Kept. They find the bots on every established market (50% to 91% of their samples) and none on QI or QAURA |
+| `T_few`, `T_spread`, `T_traders` | 50%, 30%, 200 | Activity rules | `T_spread` raised from 25% to 30%: JUP's top-5 share after setting bots aside is 28%, the highest of the deep controls (BONK 11%, SOL/USDC 17%), and at 25% JUP came out "mixed". The mixed tokens stay mixed (ZEREBRO 41%, ACT 42%). `T_few` and `T_traders` kept |
+| `T_turnover` | 20× | Activity line | Kept. QI turned over 25 times its depth; no young token in the set comes near it otherwise |
+| `T_pulled`, `T_empty` | 80%, $1k | Exit rule 1 | Kept. All four drained pools show 100% removed |
+| `T_thin`, `T_deep`, `T_deep_one` | 2, 0.5, 0.1 | Exit rules | Kept. No scored exit answer falls near them except through the low-confidence rule (JUP 1.71, ZEREBRO 1.39) |

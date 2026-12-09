@@ -7,6 +7,10 @@ so the results can be scored rather than admired. The thresholds in [methodology
 set on this set (build plan, Phase 3, task 4), and a test pins the results, so a change that moves one
 fails until this page is updated (REVIEW.md).
 
+**Status (Dec 9):** scored (Results, below): 12 of the 15 scored answers are right, 1 is unclear and 2
+are wrong, each explained, and no deep control gets "mostly a few wallets" or "thin". The expectations
+below are unchanged since Dec 6.
+
 **Status (Dec 6):** eleven tokens chosen, each with its expected answers and the evidence for them,
 gathered on Sun Dec 6 between 1:30 and 2:15 PM Manila through the claude.ai CoinGecko connector (about 60
 calls today in all). No results yet. The recordings in `test/fixtures/validation/` come with the
@@ -232,19 +236,29 @@ if Phase 3 finds time.
 
 ## Results
 
-Filled in by Phase 3, task 4: for each token and answer, CleanTape's label, confidence and key numbers
-from the recording, right, wrong or unclear, and why.
+Scored on Dec 9 (Phase 3, task 4) from the recordings in `test/fixtures/validation/`: tokens 3 to 6 from
+Dec 8, 00:35 UTC, the others from Pim's 24-hour recordings of Dec 8, 02:12 UTC. Each answer is shown as
+CleanTape gives it, `label, confidence`; `test/validation.test.ts` reads this table and fails when a
+change alters any of them, until the table is updated (REVIEW.md rule 3). Thresholds as set in
+[methodology.md](methodology.md), Thresholds.
 
 | # | Token | Activity: expected / got | Exit: expected / got | Score | Why |
 | --- | --- | --- | --- | --- | --- |
-| 1 | QAURA | Mostly a few wallets / — | Thin / — | — | — |
-| 2 | QI | Mixed, micro-trades / — | not scored | — | — |
-| 3 | QI look-alike | not scored | Thin, removed / — | — | — |
-| 4 | QRL | not scored | Thin, removed / — | — | — |
-| 5 | FEPE | not scored | Thin, removed / — | — | — |
-| 6 | QUANTONK | not scored | Thin, removed, bad value dropped / — | — | — |
-| 7 | ZEREBRO | Mixed or spread / — | Low confidence / — | — | — |
-| 8 | ACT | Mixed / — | not scored | — | — |
-| 9 | JUP | Spread / — | Deep or low confidence / — | — | — |
-| 10 | BONK | Spread / — | Deep or low confidence / — | — | — |
-| 11 | SOL/USDC | Spread / — | not scored | — | — |
+| 1 | QAURA | Mostly a few wallets / `mixed, low` | Thin / `tight, high` | Activity **unclear**, exit **wrong** | The token went quiet between Dec 6 and Dec 8: 16 trades in 21 hours, $473 left in its pools and $114 held by market buyers. The activity answer says so (short sample, shallow pool, the micro-trade line at 75%) instead of guessing. The exit answer reads today's market, where buyers hold a quarter of the depth. On Dec 6's numbers, $96k held against about $19k of depth, E4 is about 5 and the answer is thin. Not a methodology miss, but scored as wrong because the recording is what is scored |
+| 2 | QI | Mixed, micro-trades / `mixed, medium` | not scored / `tight, high` | Activity **right** | 1,200 trades over 42 minutes, all under $5 (the micro-trade line), and a pool turned over 25 times its depth. Medium because its pool holds under $10k |
+| 3 | QI look-alike | not scored / `no label, low` | Thin, removed / `thin, high` | Exit **right** | Three removals summed (100% of the pool, $272k at twice their SOL side) and linked |
+| 4 | QRL | not scored / `no label, low` | Thin, removed / `thin, high` | Exit **right** | One removal of $183k, 100% of the pool. The activity answer gives no label and no turnover ratio for the empty pool |
+| 5 | FEPE | not scored / `no label, low` | Thin, removed / `thin, high` | Exit **right** | All six removals summed: $330k, 100% of the pool |
+| 6 | QUANTONK | not scored / `no label, low` | Thin, removed, bad value dropped / `thin, medium` | Exit **right** | The $11.56B stated value is left out and said so; the removal counts at twice its SOL side ($157k). Medium because of that dropped value |
+| 7 | ZEREBRO | Mixed or spread / `mixed, high` | Low confidence / `tight, low` | Activity **right**, exit **right** | Round-trip bots made 86% of the sample and are set aside as market makers; the five busiest of the rest make 41% of 167 trades. Exit: 28 wallets that didn't buy on the market hold most of the value, on their own line, at low confidence with the "can't tell" sentence |
+| 8 | ACT | Mixed / `mixed, high` | not scored / `deep, low` | Activity **right** | Bots set aside (91% of the sample); the five busiest of the 112 trades left make 42% |
+| 9 | JUP | Spread / `spread, medium` | Deep or low confidence / `tight, low` | Activity **right**, exit **right** | Top-5 share 28% after setting bots aside (56% of the sample), 1,507 traders in 24 hours. Medium because its busiest pool holds under half its 24-hour volume. Exit: 39 wallets that didn't buy on the market hold most of the value, at low confidence. At `T_spread` 25% the activity answer was "mixed" (wrong); the threshold is 30% since Dec 9 |
+| 10 | BONK | Spread / `spread, low` | Deep or low confidence / `deep, low` | Activity **right**, exit **right** | Top-5 share 11%, 3,188 traders in 24 hours; established through its $357k across pools and its CoinGecko listing (`bonk`); its earliest pool, not the re-indexed ones, gives at least 1,432 days. Low because top traders don't cover it and its busiest pool holds under half its volume. Exit: all 40 counted holders have no buy history, so low confidence |
+| 11 | SOL/USDC | Spread / `spread, low` | not scored / `tight, low` | Activity **wrong** on one must line | The label is right, there is no turnover line (established), and the missing top traders are named. But confidence is low, not medium: a second, real gap applies, because SOL's busiest pool holds under half of the 24-hour volume across its pools |
+
+**In all: 12 of the 15 scored answers are right, 1 is unclear and 2 are wrong, each explained.** No deep
+control (JUP, BONK, SOL/USDC) gets "mostly a few wallets" or "thin". Both wrong answers come from what
+the expectations didn't foresee: a token that changed after its expectation was written (QAURA), and a
+confidence step the expectation didn't count (SOL/USDC). Neither expectation is edited after the fact.
+
+A live re-check before launch is planned for Phase 6, reported below this table without changing it.
