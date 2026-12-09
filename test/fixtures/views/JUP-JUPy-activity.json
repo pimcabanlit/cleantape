@@ -14,6 +14,11 @@
       "code": "market_makers",
       "count": 19,
       "value": 0.555
+    },
+    {
+      "code": "order_splitting",
+      "count": 1,
+      "value": 0.049166666666666664
     }
   ],
   "confidence": "medium",
@@ -52,7 +57,7 @@
       "window": "pool data, 1 h and 24 h"
     },
     "A5": {
-      "value": 0.28277153558052437,
+      "value": 0.21894736842105264,
       "window": "trade sample: 1200 trades over 152 minutes"
     },
     "A6": {
@@ -73,6 +78,13 @@
     "A8": {
       "value": 0,
       "window": "trade sample: 1200 trades over 152 minutes"
+    },
+    "A9": {
+      "value": {
+        "share": 0.049166666666666664,
+        "wallets": 1
+      },
+      "window": "trade sample: 1200 trades over 152 minutes"
     }
   },
   "evidence": [
@@ -81,29 +93,6 @@
       "note": "main pool",
       "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
       "value_usd": 243485.09327422484
-    },
-    {
-      "kind": "wallet",
-      "note": "59 trades in the sample (59 buys, 0 sells)",
-      "address": "gasBidSWW5zmwXs3gn8TG2ijzKkrwpyM7ucwjgDQst6"
-    },
-    {
-      "kind": "trade",
-      "note": "buy",
-      "tx_hash": "5arzuEEHXJnfyqeCk3K1nRy2ePR6DBwKy9hQka1eq3vQC7x8gHLi9yPHwBx5Txo4rqkYA5iC2w6BQ82Tfv48oywi",
-      "value_usd": 85.5436857123634
-    },
-    {
-      "kind": "trade",
-      "note": "buy",
-      "tx_hash": "6uxkK1LcqqMxx9wEB4xNoBJCiaPhrM8Z6Va8wiBeBT6w6pKFWt3WxJVy4fubAGnVDEFHw44Vh4akBZwjY2t8z2f",
-      "value_usd": 70.3989103871783
-    },
-    {
-      "kind": "trade",
-      "note": "buy",
-      "tx_hash": "48ma1Mw8QGReuFY3YtZe7nVR8sTQB1sXUx4Fa3UtHas13qBwaPx9wtCyMAdD8wpe4xLkZKAEAgevYVfdsRbYi1Bo",
-      "value_usd": 18.241721129052152
     },
     {
       "kind": "wallet",
@@ -196,6 +185,34 @@
       "note": "buy",
       "tx_hash": "GXeBEb86sD4VFkMdGEdiSCDX9oQRK4FyJCvoTdSk536EMA9oqynPRkxqGuJrAMqV8Ve6nP8ozUXVRN8XRA2tQvZ",
       "value_usd": 5.914477413405406
+    },
+    {
+      "kind": "wallet",
+      "note": "12 trades in the sample (12 buys, 0 sells)",
+      "address": "7JQeyNK55fkUPUmEotupBFpiBGpgEQYLe8Ht1VdSfxcP"
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "3EkqDkDbmzzidjuDW26vZaMmNAsFkgF233vYjJTm4es2G7dfVfBZcnvKaH4SjQxu4f7tgD62ZajsZFahw6m95G1B",
+      "value_usd": 40.759804833582756
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "wbWtgfnYpHCkiGASnnh4SiLvTg2xJFiNAUfJ3FNVgeV1uhMKpQ3fZd4j2nwFQVQoRB3DSSXkYJAW2T6E4wwkPbe",
+      "value_usd": 32.5032480664016
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "3G6zye8guQZSDRRsVydwf8fUgQsj6KLr6bnAjGwMa3ZrXxbhjHHcVZcuKv4myAoqhns5LutUqh9oPXbTRr4aDHbA",
+      "value_usd": 25.23771139630236
+    },
+    {
+      "kind": "wallet",
+      "note": "order splitting: 59 buys, 0 sells in the sample",
+      "address": "gasBidSWW5zmwXs3gn8TG2ijzKkrwpyM7ucwjgDQst6"
     },
     {
       "kind": "wallet",
@@ -360,7 +377,7 @@
     "marketDepth": 1566329.8857500001,
     "uniqueTraders24h": 1507
   },
-  "methodologyVersion": "2026-12-09.1",
+  "methodologyVersion": "2026-12-09.2",
   "current": true,
   "fresh": true
 }

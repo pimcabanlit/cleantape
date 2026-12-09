@@ -24,7 +24,7 @@ export interface Evidence {
 
 /** An extra line under the label (data dictionary, `checks.lines`), as a code with its numbers. */
 export interface Line {
-  code: 'micro_trades' | 'market_makers' | 'turnover' | 'liquidity_removed' | 'outside_market' | 'value_dropped' | 'pool_empty' | 'no_trades';
+  code: 'micro_trades' | 'market_makers' | 'order_splitting' | 'turnover' | 'liquidity_removed' | 'outside_market' | 'value_dropped' | 'pool_empty' | 'no_trades';
   value?: number;
   count?: number;
 }

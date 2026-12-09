@@ -91,10 +91,11 @@ bound never overstates the age. The holders chart covers only 7 days, so it can'
 | A2 | Average trade size | `volume_usd` ÷ (buys + sells) | 1 h and 24 h, pool data | Small tokens attract small retail trades; low-priced tokens (BONK, $20 average) look small. A2 matters with A5 |
 | A3 | Turnover | `volume_usd.h24` ÷ the pool's depth | 24 h, pool data | Major pairs turn over many times a day (SOL/USDC about 21 times its quote depth on Dec 6). Shown as a fact; it never sets the answer on an established market |
 | A4 | Buy and sell balance | `buy_volume_usd` ÷ (`buy_volume_usd` + `sell_volume_usd`), and buyers ÷ sellers | 1 h and 24 h | A launch or a sell-off is lopsided for real reasons. Shown, not scored |
-| A5 | Top-5 share | Trades by the 5 busiest wallets ÷ trades in the sample, after setting aside round-trip wallets on an established market (A7) | The sample's real span | A short sample on a busy pool can catch one bot's burst; the span is shown and lowers confidence under `T_span` (15 minutes) |
+| A5 | Top-5 share | Trades by the 5 busiest wallets ÷ trades in the sample, after setting aside round-trip wallets (A7) and order-splitting wallets (A9) on an established market | The sample's real span | A short sample on a busy pool can catch one bot's burst; the span is shown and lowers confidence under `T_span` (15 minutes) |
 | A6 | Micro-trade share | Trades under `T_micro` ($5) ÷ trades in the sample | The sample's real span | Tokens priced so that normal trades are small; shown with A2 |
 | A7 | Round-trip wallets | A wallet with at least `T_rt_min` (20) trades, of which buys and sells are each at least `T_rt_count` (20%), and whose average buy and sell prices differ by at most `T_rt_price` (2%) of the larger price. Found in top traders when covered and in the sample | Top traders: all time; sample: its span | This is what market makers and arbitrage bots do, and what volume bots do. On an established market they are set aside and described as "market makers or arbitrage bots"; elsewhere they count, described as "wallets that buy and sell in near-equal amounts" |
 | A8 | Anomalous trades | Trades with `is_anomalous` ÷ trades in the sample | The sample's real span | Rare: 1 of 1,871 on Dec 6 (a dust trade). One line of evidence, never the headline |
+| A9 | Order-splitting wallets | A wallet with at least `T_split_min` (20) trades in the sample, of which at least `T_split_oneway` (90%) go one way, all buys or all sells: one order cut into many small trades | The sample's span | Scheduled orders (DCA, TWAP) and accumulating or unwinding funds do this on large tokens. On an established market they are set aside and described as "wallets cutting one buy or sell into many small trades"; elsewhere they count, since a dev selling in slices or a bot buying in slices is what a young token's reader needs to see. A wallet that is also round-trip counts as A7 only |
 
 ### Rules
 
@@ -110,12 +111,13 @@ Checked in order; the first that matches is the answer. All three labels are Pim
 
 Alongside the label, one line names the strongest pattern, if any: "mostly micro-trades" when A6 ≥
 `T_micro_share` (Pim, Dec 6), "x% from market makers or arbitrage bots" when
-A7 set wallets aside, "turnover x times its depth" when A3 ≥ `T_turnover` (20) on a market that isn't
+A7 set wallets aside, "x% of the sample's trades came from n wallets cutting one buy or sell into many small trades" when
+A9 set wallets aside, "turnover x times its depth" when A3 ≥ `T_turnover` (20) on a market that isn't
 established.
 
 Evidence linked with the answer: the five busiest wallets (Solscan account links) with their trade
 counts, three sample trades from each (transaction links), the round-trip wallets with their buy and sell
-counts and prices, the sample's span, and the pool data's counts for each window.
+counts and prices, the order-splitting wallets with their buy and sell counts, the sample's span, and the pool data's counts for each window.
 
 ## The exit answer: could the pools absorb the big holders leaving?
 
@@ -237,6 +239,17 @@ concentrated-liquidity pool; and anything CoinGecko doesn't track for a DEX.
     smaller one never overstates what a sell could get. SOL's depth is now $15.0M, and the gap is named.
 14. **`T_spread` is 30%** (Thresholds): JUP's top-5 share after setting bots aside is 28%.
 
+**Dec 9, the live check on JUP** (accuracy, after Phase 4):
+
+15. **One-way bots are set aside on an established market** (A9). The live check of JUP on Dec 9 read
+    its busiest pool, Orca's JUP / SOL (`C1Mg…`, $195k of the market's $1.5M depth), and answered "mixed"
+    with a top-5 share of 43%. Three wallets made a third of the sample's trades, each almost all one way
+    (one 268 trades with 246 sells, one 77 buys, one 48 buys of about $167 each): scheduled orders cut
+    into slices, which A7's round-trip test can't see. Setting aside wallets with at least 20 sample
+    trades, 90% one way, brings JUP's top-5 share to 12% and its answer to "spread". No other token's
+    answer changes. Known false positive: on a token that isn't established, a team selling in slices
+    still counts, which is what A5 is for.
+
 ## Decided questions
 
 1. **Many wallets making tiny trades (Pim, Dec 6).** QI on Dec 6: 600 trades in about 6 minutes from 116
@@ -261,6 +274,7 @@ that pins the results until validation.md is updated.
 | `T_span`, `T_sample_min` | 15 minutes, 100 trades | A5, rules, confidence | Kept. After setting bots aside, ZEREBRO keeps 167 trades and ACT 112, so rule 1 can apply to them and still doesn't |
 | `T_micro`, `T_micro_share` | $5, 70% | A6 | Kept. QI's trades are 100% micro and QAURA's 75%; the deep controls' highest is BONK's 52% |
 | `T_rt_min`, `T_rt_count`, `T_rt_price` | 20 trades, 20%, 2% | A7 | Kept. They find the bots on every established market (50% to 91% of their samples) and none on QI or QAURA |
+| `T_split_min`, `T_split_oneway` | 20 trades, 90% | A9 | Set Dec 9 on JUP's live check: its three one-way wallets made 48 to 268 trades at 92% to 100% one way. 20 trades matches `T_rt_min`; 90% leaves room for a few trades the other way. Set aside only on an established market, so no young token's answer changes |
 | `T_few`, `T_spread`, `T_traders` | 50%, 30%, 200 | Activity rules | `T_spread` raised from 25% to 30%: JUP's top-5 share after setting bots aside is 28%, the highest of the deep controls (BONK 11%, SOL/USDC 17%), and at 25% JUP came out "mixed". The mixed tokens stay mixed (ZEREBRO 41%, ACT 42%). `T_few` and `T_traders` kept |
 | `T_turnover` | 20× | Activity line | Kept. QI turned over 25 times its depth; no young token in the set comes near it otherwise |
 | `T_pulled`, `T_empty` | 80%, $1k | Exit rule 1 | Kept. All four drained pools show 100% removed |

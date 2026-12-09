@@ -63,6 +63,13 @@
       "value": null,
       "window": "trade sample: no trades",
       "missing": "no trades in the sample"
+    },
+    "A9": {
+      "value": {
+        "share": null,
+        "wallets": 0
+      },
+      "window": "trade sample: no trades"
     }
   },
   "evidence": [],
@@ -115,7 +122,7 @@
     "marketDepth": 9.0658709e-8,
     "uniqueTraders24h": null
   },
-  "methodologyVersion": "2026-12-09.1",
+  "methodologyVersion": "2026-12-09.2",
   "current": true,
   "fresh": true
 }

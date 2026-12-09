@@ -7,6 +7,11 @@ so the results can be scored rather than admired. The thresholds in [methodology
 set on this set (build plan, Phase 3, task 4), and a test pins the results, so a change that moves one
 fails until this page is updated (REVIEW.md).
 
+**Status (Dec 9, evening):** 14 of the 17 scored answers are right, 1 is unclear and 2 are wrong. Token
+12 is JUP again, recorded live on its busiest pool after the live site called it "mixed": order-splitting
+bots made a third of that sample, and setting them aside on an established market (methodology, A9) makes
+it "spread" without moving any other answer.
+
 **Status (Dec 9):** scored (Results, below): 12 of the 15 scored answers are right, 1 is unclear and 2
 are wrong, each explained, and no deep control gets "mostly a few wallets" or "thin". The expectations
 below are unchanged since Dec 6.
@@ -44,6 +49,7 @@ that folder's `README.md`). The tests score these files, never the live API.
 | 9 | JUP | Dec 8, 01:23 UTC | The same, 9 calls | 60 trades from 16 wallets, matching the pool's hourly count; main pool reserve $1.37M, 24-hour volume $995k |
 | 10 | BONK | Dec 8, 01:23 UTC | The same, 10 calls | 352 trades from 154 wallets; top traders 404 (BONK predates Sep 2023, as documented) |
 | 11 | SOL/USDC | Dec 8, 01:24 UTC | The same, 12 calls (4 full trade pages) | 1,200 trades from 268 wallets covering 01:03 to 01:24 UTC (the sample cap, not the whole hour); top traders 404 (SOL is excluded, as documented); reserve $14.1M |
+| 12 | JUP, busiest pool | Dec 9, 12:17 UTC | claude.ai CoinGecko connector, 12 calls (4 full trade pages), the module's calls and parameters with a 24-hour window | The main pool is now Orca's JUP / SOL `C1Mg…` (the busiest pool with $10k of depth), not Meteora's `C8Gr…`; 1,200 trades over 247 minutes; three wallets make a third of them, almost all one way |
 
 The drained pools were recorded through the connector rather than waiting for the module because they
 may leave CoinGecko's data, and none of them is scored on activity, so no trade sample was needed (each
@@ -216,6 +222,18 @@ Dec 6, not CleanTape's output.
   market), and the missing top traders named with confidence at medium.
 - **Exit: not scored** (wrapped SOL's holders are programs and exchanges, not a market's holders).
 
+### 12. JUP on its busiest pool: one-way bots on a deep market
+
+- The same mint as token 9, recorded again on Dec 9, 12:17 UTC, after the live site's check of JUP
+  answered "mixed". Its main pool is now Orca's JUP / SOL
+  [`C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz`](https://solscan.io/account/C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz),
+  about $195k of the market's $1.5M depth.
+- Evidence: in the 1,200-trade sample, one wallet made 268 trades (246 of them sells), one 77 buys and
+  one 48 buys of about $167 each: orders cut into slices on a schedule, the way DCA and TWAP orders and
+  funds trade. Round-trip bots made another 17.5%.
+- **Expected as for token 9**, written on Dec 6 for JUP and not changed: activity "spread across many
+  traders", never "mostly a few wallets"; exit "deep" or low confidence, never "thin".
+
 ## What the set covers
 
 | Case | Tokens |
@@ -225,9 +243,10 @@ Dec 6, not CleanTape's output.
 | Liquidity pulled after heavy volume | 3, 4, 5, 6 |
 | Look-alike symbols | 1, 3 |
 | Bad data from the source | 6 |
-| Market makers and arbitrage on deep, old pools (must not alarm) | 7, 8, 11 |
-| Holders outside the market | 7, 9, 10 |
-| Deep controls (must not alarm) | 9, 10, 11 |
+| Market makers and arbitrage on deep, old pools (must not alarm) | 7, 8, 11, 12 |
+| Orders cut into many one-way trades on a deep pool (must not alarm) | 12 |
+| Holders outside the market | 7, 9, 10, 12 |
+| Deep controls (must not alarm) | 9, 10, 11, 12 |
 | A pool date that isn't the launch date | 10, 11 |
 
 Not covered yet: a token on a DEX whose liquidity events aren't tracked and whose liquidity was pulled
@@ -252,11 +271,13 @@ change alters any of them, until the table is updated (REVIEW.md rule 3). Thresh
 | 6 | QUANTONK | not scored / `no label, low` | Thin, removed, bad value dropped / `thin, medium` | Exit **right** | The $11.56B stated value is left out and said so; the removal counts at twice its SOL side ($157k). Medium because of that dropped value |
 | 7 | ZEREBRO | Mixed or spread / `mixed, high` | Low confidence / `tight, low` | Activity **right**, exit **right** | Round-trip bots made 86% of the sample and are set aside as market makers; the five busiest of the rest make 41% of 167 trades. Exit: 28 wallets that didn't buy on the market hold most of the value, on their own line, at low confidence with the "can't tell" sentence |
 | 8 | ACT | Mixed / `mixed, high` | not scored / `deep, low` | Activity **right** | Bots set aside (91% of the sample); the five busiest of the 112 trades left make 42% |
-| 9 | JUP | Spread / `spread, medium` | Deep or low confidence / `tight, low` | Activity **right**, exit **right** | Top-5 share 28% after setting bots aside (56% of the sample), 1,507 traders in 24 hours. Medium because its busiest pool holds under half its 24-hour volume. Exit: 39 wallets that didn't buy on the market hold most of the value, at low confidence. At `T_spread` 25% the activity answer was "mixed" (wrong); the threshold is 30% since Dec 9 |
+| 9 | JUP | Spread / `spread, medium` | Deep or low confidence / `tight, low` | Activity **right**, exit **right** | Top-5 share 22% after setting aside market makers (56% of the sample) and one order-splitting wallet (5%) (28% before A9, Dec 9), 1,507 traders in 24 hours. Medium because its busiest pool holds under half its 24-hour volume. Exit: 39 wallets that didn't buy on the market hold most of the value, at low confidence. At `T_spread` 25% the activity answer was "mixed" (wrong); the threshold is 30% since Dec 9 |
 | 10 | BONK | Spread / `spread, low` | Deep or low confidence / `deep, low` | Activity **right**, exit **right** | Top-5 share 11%, 3,188 traders in 24 hours; established through its $357k across pools and its CoinGecko listing (`bonk`); its earliest pool, not the re-indexed ones, gives at least 1,432 days. Low because top traders don't cover it and its busiest pool holds under half its volume. Exit: all 40 counted holders have no buy history, so low confidence |
 | 11 | SOL/USDC | Spread / `spread, low` | not scored / `tight, low` | Activity **wrong** on one must line | The label is right, there is no turnover line (established), and the missing top traders are named. But confidence is low, not medium: a second, real gap applies, because SOL's busiest pool holds under half of the 24-hour volume across its pools |
+| 12 | JUP, busiest pool | Spread / `spread, high` | Deep or low confidence / `tight, low` | Activity **right**, exit **right** | Added Dec 9, evening. Market makers (17.5%) and three order-splitting wallets (33%) set aside; the five busiest of the rest make 11%. Before A9 the answer was `mixed, high` with a top-5 share of 43% (wrong): this token is why A9 exists, so its activity result is a fix, not an independent test. Exit: 39 of 40 holders have no buy history, at low confidence |
 
-**In all: 12 of the 15 scored answers are right, 1 is unclear and 2 are wrong, each explained.** No deep
+**In all: 14 of the 17 scored answers are right, 1 is unclear and 2 are wrong, each explained** (12 of 15
+before token 12 was added on Dec 9). No deep
 control (JUP, BONK, SOL/USDC) gets "mostly a few wallets" or "thin". Both wrong answers come from what
 the expectations didn't foresee: a token that changed after its expectation was written (QAURA), and a
 confidence step the expectation didn't count (SOL/USDC). Neither expectation is edited after the fact.

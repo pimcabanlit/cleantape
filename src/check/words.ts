@@ -75,13 +75,15 @@ const activity = (v: CheckView) => ({ s: v.signals as ActivitySignals, c: v.cont
 const exit = (v: CheckView) => ({ s: v.signals as ExitSignals, c: v.context as ExitContext });
 
 /**
- * The trades A5 counts: the sample, less the round-trip wallets' trades set aside on an established market
- * (methodology, A5 and A7).
+ * The trades A5 counts: the sample, less the round-trip and order-splitting wallets' trades set aside on an
+ * established market (methodology, A5, A7 and A9). A view stored before A9 has no A9 signal.
  */
 export function countedTrades(view: CheckView): number {
   const { s, c } = activity(view);
-  const setAside = view.lines.some((l) => l.code === 'market_makers') ? Math.round(c.sample.size * (s.A7.value?.share ?? 0)) : 0;
-  return c.sample.size - setAside;
+  const has = (code: Line['code']) => view.lines.some((l) => l.code === code);
+  const roundTrip = has('market_makers') ? (s.A7.value?.share ?? 0) : 0;
+  const splitting = has('order_splitting') ? (s.A9?.value?.share ?? 0) : 0;
+  return c.sample.size - Math.round(c.sample.size * (roundTrip + splitting));
 }
 
 /** The exit answer's holders and depth, or nulls when the pool was emptied or data is missing. */
@@ -147,6 +149,8 @@ export function lineSentence(line: Line, view: CheckView): string {
       return `Mostly micro-trades: ${pct(line.value ?? 0)} of the sample's trades were under $5.`;
     case 'market_makers':
       return `${pct(line.value ?? 0)} of the sample's trades came from ${count(line.count ?? 0)} wallets that buy and sell in near-equal amounts at near-equal prices, like market makers or arbitrage bots. On an established market they are set aside.`;
+    case 'order_splitting':
+      return `${pct(line.value ?? 0)} of the sample's trades came from ${count(line.count ?? 0)} wallet${line.count === 1 ? '' : 's'} cutting one buy or sell into many small trades, as scheduled orders do. On an established market they are set aside.`;
     case 'turnover':
       return `${times(line.value ?? 0)} the pool's depth traded in 24 hours.`;
     case 'no_trades':

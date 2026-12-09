@@ -76,6 +76,13 @@
     "A8": {
       "value": 0,
       "window": "trade sample: 16 trades over 1268 minutes"
+    },
+    "A9": {
+      "value": {
+        "share": 0,
+        "wallets": 0
+      },
+      "window": "trade sample: 16 trades over 1268 minutes"
     }
   },
   "evidence": [
@@ -208,7 +215,7 @@
     "marketDepth": 984.06565,
     "uniqueTraders24h": 14
   },
-  "methodologyVersion": "2026-12-09.1",
+  "methodologyVersion": "2026-12-09.2",
   "current": true,
   "fresh": true
 }

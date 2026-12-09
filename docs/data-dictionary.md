@@ -99,7 +99,7 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `main_pool` | `text`, nullable | The pool the answer read: the main pool for activity, the exit pool for exit (methodology, Conventions); `null` when there was none |
 | `token_name`, `token_symbol` | `text`, nullable | Cut to `NAME_MAX_CHARS` and `SYMBOL_MAX_CHARS`; untrusted |
 | `label` | `text`, nullable | Activity: `few_wallets`, `mixed`, `spread`. Exit: `thin`, `tight`, `deep`. `null` when there was too little data to answer |
-| `lines` | `jsonb` | The extra lines, as codes with their numbers: `micro_trades`, `market_makers`, `turnover`, `liquidity_removed`, `outside_market`, `value_dropped`, `pool_empty`, `no_trades` |
+| `lines` | `jsonb` | The extra lines, as codes with their numbers: `micro_trades`, `market_makers`, `order_splitting`, `turnover`, `liquidity_removed`, `outside_market`, `value_dropped`, `pool_empty`, `no_trades` |
 | `confidence` | `text` | `high`, `medium`, `low` |
 | `signals` | `jsonb` | Each signal by its methodology number (`A1` … `E9`): value, window, and `null` with a reason when missing |
 | `evidence` | `jsonb` | Up to `EVIDENCE_MAX` links: `{ kind: 'trade' \| 'wallet' \| 'pool' \| 'event' \| 'holder', address or tx_hash, value_usd, note }` |

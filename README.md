@@ -31,7 +31,7 @@ What CleanTape adds to all of them:
   calls a token or a wallet anything.
 - **A published method, scored.** Every formula is in `docs/methodology.md`, and `docs/validation.md`
   shows what CleanTape said about known tokens (rugged, wash-traded, healthy) and whether it was right:
-  12 of 15 answers on Dec 9.
+  14 of 17 answers on Dec 9.
 - **A page people read every day.** Today's tape is free and needs no sign-in or wallet.
 - **No buy or sell call**, ever. Labels are CleanTape's own reading of public data, not financial advice.
 
