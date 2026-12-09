@@ -14,6 +14,9 @@ export const TOKEN_POOLS_MAX = 20;
 /** Never 'max', which returned 10 holders on Dec 6. */
 export const TOP_HOLDERS = '40';
 export const WALLET_TOKENS_MAX = 10;
+/** The wallet check starts no new token after this; calls still in flight are cut WALLET_IN_FLIGHT_MS later. */
+export const WALLET_BUDGET_MS = 40_000;
+export const WALLET_IN_FLIGHT_MS = 15_000;
 export const WALLET_HOLDINGS_PER_PAGE = 100;
 export const EVIDENCE_MAX = 60;
 export const NAME_MAX_CHARS = 64;

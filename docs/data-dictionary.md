@@ -213,6 +213,8 @@ Constants in `server/limits.ts`, each with a test. The methodology's `T_*` thres
 | `TOKEN_POOLS_MAX` | 20 | One page of a token's pools |
 | `TOP_HOLDERS` | `'40'` | Never `'max'`, which returned 10 on Dec 6 |
 | `WALLET_TOKENS_MAX` | 10 | Holdings checked in one wallet check, the largest by value with a pool |
+| `WALLET_BUDGET_MS` | 40,000 | The wallet check starts no new token after this; a token not reached is named, and checking again within `CACHE_WALLET_MINUTES` finishes it without counting as another wallet check |
+| `WALLET_IN_FLIGHT_MS` | 15,000 | Calls still in flight are cut this long after `WALLET_BUDGET_MS`, so a visitor waits under a minute |
 | `EVIDENCE_MAX` | 60 | Evidence links stored per answer |
 | `NAME_MAX_CHARS`, `SYMBOL_MAX_CHARS` | 64, 16 | Untrusted text from CoinGecko |
 | `SEARCH_MAX_CHARS` | 64 | A search query |

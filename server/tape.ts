@@ -250,7 +250,7 @@ export function rankRows(rows: TapeRow[]): TapeRow[] {
 }
 
 /** A stored answer as the tape shows it: its view without evidence and coverage. */
-function tapeAnswer(row: Row | undefined): TapeAnswer | null {
+export function tapeAnswer(row: Row | undefined): TapeAnswer | null {
   if (!row) return null;
   const { answer, label, lines, confidence, gaps, signals, context, state, madeAt, methodologyVersion, pool } = view(row, false);
   return { answer, label, lines, confidence, gaps, signals, context, state, madeAt, methodologyVersion, pool };
