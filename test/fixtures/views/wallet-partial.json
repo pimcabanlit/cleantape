@@ -92,6 +92,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 16 trades over 1268 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 16 trades over 1268 minutes"
           }
         },
         "context": {
@@ -118,7 +125,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
       },
       "exit": null
@@ -202,6 +209,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 42 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 42 minutes"
           }
         },
         "context": {
@@ -228,7 +242,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp"
       },
       "exit": null
@@ -304,6 +318,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 327 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 327 minutes"
           }
         },
         "context": {
@@ -330,7 +351,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp"
       },
       "exit": null
@@ -406,6 +427,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 365 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 365 minutes"
           }
         },
         "context": {
@@ -432,7 +460,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX"
       },
       "exit": null

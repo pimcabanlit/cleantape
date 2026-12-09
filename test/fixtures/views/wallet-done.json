@@ -92,6 +92,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 16 trades over 1268 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 16 trades over 1268 minutes"
           }
         },
         "context": {
@@ -118,7 +125,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
       },
       "exit": {
@@ -203,7 +210,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
       }
     },
@@ -286,6 +293,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 42 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 42 minutes"
           }
         },
         "context": {
@@ -312,7 +326,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp"
       },
       "exit": {
@@ -397,7 +411,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp"
       }
     },
@@ -472,6 +486,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 327 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 327 minutes"
           }
         },
         "context": {
@@ -498,7 +519,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp"
       },
       "exit": {
@@ -589,7 +610,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp"
       }
     },
@@ -664,6 +685,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 365 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 365 minutes"
           }
         },
         "context": {
@@ -690,7 +718,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX"
       },
       "exit": {
@@ -781,7 +809,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX"
       }
     },
@@ -802,6 +830,11 @@
             "code": "market_makers",
             "count": 19,
             "value": 0.555
+          },
+          {
+            "code": "order_splitting",
+            "count": 1,
+            "value": 0.049166666666666664
           }
         ],
         "confidence": "medium",
@@ -840,7 +873,7 @@
             "window": "pool data, 1 h and 24 h"
           },
           "A5": {
-            "value": 0.28277153558052437,
+            "value": 0.21894736842105264,
             "window": "trade sample: 1200 trades over 152 minutes"
           },
           "A6": {
@@ -860,6 +893,13 @@
           },
           "A8": {
             "value": 0,
+            "window": "trade sample: 1200 trades over 152 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0.049166666666666664,
+              "wallets": 1
+            },
             "window": "trade sample: 1200 trades over 152 minutes"
           }
         },
@@ -887,7 +927,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz"
       },
       "exit": {
@@ -978,7 +1018,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz"
       }
     },
@@ -1061,6 +1101,13 @@
           "A8": {
             "value": 0,
             "window": "trade sample: 1200 trades over 238 minutes"
+          },
+          "A9": {
+            "value": {
+              "share": 0,
+              "wallets": 0
+            },
+            "window": "trade sample: 1200 trades over 238 minutes"
           }
         },
         "context": {
@@ -1087,7 +1134,7 @@
         },
         "state": "partial",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
       },
       "exit": {
@@ -1178,7 +1225,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
       }
     },
@@ -1248,6 +1295,13 @@
             "value": null,
             "window": "trade sample: no trades",
             "missing": "no trades in the sample"
+          },
+          "A9": {
+            "value": {
+              "share": null,
+              "wallets": 0
+            },
+            "window": "trade sample: no trades"
           }
         },
         "context": {
@@ -1274,7 +1328,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": null
       },
       "exit": {
@@ -1361,7 +1415,7 @@
         },
         "state": "complete",
         "madeAt": "2026-12-08T02:13:30.000Z",
-        "methodologyVersion": "2026-12-09.1",
+        "methodologyVersion": "2026-12-09.2",
         "pool": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu"
       }
     },
