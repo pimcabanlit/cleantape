@@ -12,6 +12,8 @@ import {
   T_rt_price,
   T_sample_min,
   T_span,
+  T_split_min,
+  T_split_oneway,
   T_spread,
   T_traders,
   T_turnover,
@@ -46,7 +48,7 @@ export const ACTIVITY_SIGNALS = {
   A5: {
     name: 'Top-5 share',
     formula:
-      'Trades by the 5 busiest wallets ÷ trades in the sample, after setting aside round-trip wallets on an established market (A7)',
+      'Trades by the 5 busiest wallets ÷ trades in the sample, after setting aside round-trip wallets (A7) and order-splitting wallets (A9) on an established market',
   },
   A6: { name: 'Micro-trade share', formula: 'Trades under `T_micro` ($5) ÷ trades in the sample' },
   A7: {
@@ -55,6 +57,11 @@ export const ACTIVITY_SIGNALS = {
       'A wallet with at least `T_rt_min` (20) trades, of which buys and sells are each at least `T_rt_count` (20%), and whose average buy and sell prices differ by at most `T_rt_price` (2%) of the larger price. Found in top traders when covered and in the sample',
   },
   A8: { name: 'Anomalous trades', formula: 'Trades with `is_anomalous` ÷ trades in the sample' },
+  A9: {
+    name: 'Order-splitting wallets',
+    formula:
+      'A wallet with at least `T_split_min` (20) trades in the sample, of which at least `T_split_oneway` (90%) go one way, all buys or all sells: one order cut into many small trades',
+  },
 } as const;
 
 export type ActivityLabel = 'few_wallets' | 'mixed' | 'spread';
@@ -104,6 +111,7 @@ export interface ActivitySignals {
   A6: Signal;
   A7: Signal<{ wallets: number; share: number | null; sources: ('top_traders' | 'sample')[] }>;
   A8: Signal;
+  A9: Signal<{ wallets: number; share: number | null }>;
 }
 
 export interface ActivityAnswer {
@@ -265,6 +273,16 @@ export function isRoundTrip(buys: number, sells: number, buyPrice: number | null
   return Math.abs(buyPrice - sellPrice) <= T_rt_price * Math.max(buyPrice, sellPrice);
 }
 
+/** A9: wallets in the sample that cut one buy or sell into many small trades (a DCA or TWAP order). */
+export function orderSplitters(trades: SampleTrade[]): Set<string> {
+  const out = new Set<string>();
+  for (const w of tally(trades)) {
+    const total = w.buys + w.sells;
+    if (total >= T_split_min && Math.max(w.buys, w.sells) >= T_split_oneway * total) out.add(w.wallet);
+  }
+  return out;
+}
+
 /** A7: the round-trip wallets found in top traders (when covered) and in the sample. */
 export function roundTripWallets(
   topTraders: CgResult<TopTrader[]> | null,
@@ -336,13 +354,16 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
   const A3 = turnover(pool, depth);
   const A4 = buySellBalance(pool);
   const rt = roundTripWallets(input.topTraders, sample);
-  const setAside = established ? sample.trades.filter((t) => rt.wallets.has(t.wallet)) : [];
-  const counted = established ? sample.trades.filter((t) => !rt.wallets.has(t.wallet)) : sample.trades;
+  // A wallet that is both counts as round trip (A7), so the two shares never overlap.
+  const splitters = new Set([...orderSplitters(sample.trades)].filter((w) => !rt.wallets.has(w)));
+  const aside = (w: string) => rt.wallets.has(w) || splitters.has(w);
+  const counted = established ? sample.trades.filter((t) => !aside(t.wallet)) : sample.trades;
   const top5 = topFiveShare(counted);
   const micro = microShare(sample.trades);
   const anomalous = anomalousShare(sample.trades);
   const window = sampleWindow(sample);
   const rtShare = sample.trades.length ? sample.trades.filter((t) => rt.wallets.has(t.wallet)).length / sample.trades.length : null;
+  const splitShare = sample.trades.length ? sample.trades.filter((t) => splitters.has(t.wallet)).length / sample.trades.length : null;
 
   const signals: ActivitySignals = {
     A1,
@@ -356,6 +377,7 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
       window: rt.sources.includes('top_traders') ? `top traders: all time; ${window}` : window,
     },
     A8: anomalous === null ? { value: null, window, missing: 'no trades in the sample' } : { value: anomalous, window },
+    A9: { value: { wallets: splitters.size, share: splitShare }, window },
   };
   const uniqueTraders24h = num(attrs(pool).transactions?.h24?.unique_traders);
 
@@ -399,16 +421,24 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
 
   if (pool && sampleRead && sample.trades.length === 0) lines.push({ code: 'no_trades' });
   if (micro !== null && micro >= T_micro_share) lines.push({ code: 'micro_trades', value: micro });
-  if (established && setAside.length > 0 && rtShare !== null) lines.push({ code: 'market_makers', value: rtShare, count: rt.wallets.size });
+  if (established && rtShare !== null && rtShare > 0) lines.push({ code: 'market_makers', value: rtShare, count: rt.wallets.size });
+  if (established && splitShare !== null && splitShare > 0) lines.push({ code: 'order_splitting', value: splitShare, count: splitters.size });
   if (!established && A3.value !== null && A3.value >= T_turnover) lines.push({ code: 'turnover', value: A3.value });
   if (sample.dropped > 0) lines.push({ code: 'value_dropped', count: sample.dropped });
 
-  // Evidence: the five busiest wallets, three trades from each, the round-trip wallets, the pool.
+  // Evidence: the five busiest wallets, three trades from each, the order splitters, the round-trip wallets, the pool.
   const evidence: Evidence[] = [];
   if (main) evidence.push({ kind: 'pool', address: main.address, value_usd: depth.usd, note: 'main pool' });
   for (const w of top5.busiest) {
     evidence.push({ kind: 'wallet', address: w.wallet, note: `${w.trades.length} trades in the sample (${w.buys} buys, ${w.sells} sells)` });
     for (const t of w.trades.slice(0, 3)) evidence.push({ kind: 'trade', tx_hash: t.tx, value_usd: t.usd, note: t.kind });
+  }
+  const listed = new Set(top5.busiest.map((w) => w.wallet));
+  for (const w of splitters) {
+    if (listed.has(w)) continue; // already shown, with its buys and sells, as one of the busiest
+    const ts = sample.trades.filter((t) => t.wallet === w);
+    const buys = ts.filter((t) => t.kind === 'buy').length;
+    evidence.push({ kind: 'wallet', address: w, note: `order splitting: ${buys} buys, ${ts.length - buys} sells in the sample` });
   }
   for (const d of rt.details)
     evidence.push({

@@ -8,6 +8,7 @@ import {
   anomalousShare,
   isRoundTrip,
   microShare,
+  orderSplitters,
   parseSample,
   roundTripWallets,
   topFiveShare,
@@ -269,7 +270,10 @@ describe('the activity answer', () => {
 
   it('is mostly a few wallets when the five busiest make half the trades of a big enough sample', () => {
     const few = [...Array.from({ length: 5 }, (_, w) => Array.from({ length: 20 }, (_, i) => trade(`few${w}`, 'buy', 50, i))).flat(), ...spreadTrades(60)];
-    const a = activityAnswer(input({ trades: ok(paged(few)) }));
+    // A young market: on an established one, wallets trading one way this often are set aside (A9).
+    const young = ok(tokenPools(poolItem('P1', 600_000, 400_000, '2026-12-01T00:00:00Z')));
+    const a = activityAnswer(input({ trades: ok(paged(few)), tokenPools: young }));
+    expect(a.established).toBe(false);
     expect(a.signals.A5.value).toBeCloseTo(100 / 160);
     expect(a.label).toBe('few_wallets');
     expect(a.evidence.filter((e) => e.kind === 'wallet')).toHaveLength(5);
@@ -308,6 +312,39 @@ describe('the activity answer', () => {
     expect(young.established).toBe(false);
     expect(young.label).toBe('few_wallets');
     expect(young.lines.map((l) => l.code)).not.toContain('market_makers');
+  });
+
+  it('sets order-splitting wallets aside on an established market and names them (A9)', () => {
+    // Three wallets cut one order each into many trades: two buy only, one sells 23 of 25 times.
+    const buyer = (w: string) => Array.from({ length: 60 }, (_, i) => trade(w, 'buy', 167, i));
+    const seller = Array.from({ length: 25 }, (_, i) => trade('seller', i < 2 ? 'buy' : 'sell', 80, i));
+    const trades = ok(paged([...buyer('dca1'), ...buyer('dca2'), ...seller, ...spreadTrades(300)]));
+    const established = activityAnswer(input({ trades, tokenInfo: ok(info({ coingecko_coin_id: 'x' })) }));
+    expect(established.established).toBe(true);
+    expect(established.signals.A9.value).toEqual({ wallets: 3, share: 145 / 445 });
+    expect(established.label).toBe('spread');
+    expect(established.lines).toContainEqual({ code: 'order_splitting', value: 145 / 445, count: 3 });
+    expect(established.evidence).toContainEqual({ kind: 'wallet', address: 'seller', note: 'order splitting: 2 buys, 23 sells in the sample' });
+
+    // The same trades on a young market count: a team selling in slices is what A5 should see.
+    const young = activityAnswer(input({ trades, tokenPools: ok(tokenPools(poolItem('P1', 600_000, 400_000, '2026-12-01T00:00:00Z'))) }));
+    expect(young.established).toBe(false);
+    expect(young.signals.A9.value?.wallets).toBe(3);
+    expect(young.lines.map((l) => l.code)).not.toContain('order_splitting');
+    expect(young.signals.A5.value).toBeGreaterThan(established.signals.A5.value as number);
+  });
+
+  it('finds order splitters only above both thresholds, and never counts a round-trip wallet twice', () => {
+    const few = Array.from({ length: 19 }, (_, i) => trade('few', 'buy', 50, i));
+    const mixed = Array.from({ length: 30 }, (_, i) => trade('mixed', i < 4 ? 'sell' : 'buy', 50, i)); // 87% one way
+    const enough = Array.from({ length: 20 }, (_, i) => trade('enough', i < 2 ? 'sell' : 'buy', 50, i)); // 90%
+    expect([...orderSplitters(parseSample(paged([...few, ...mixed, ...enough]), MINT).trades)]).toEqual(['enough']);
+
+    const bots = Array.from({ length: 150 }, (_, i) => trade('bot', i % 2 ? 'buy' : 'sell', 500, i));
+    const a = activityAnswer(input({ trades: ok(paged([...bots, ...spreadTrades(300)])), tokenInfo: ok(info({ coingecko_coin_id: 'x' })) }));
+    expect(a.signals.A7.value?.wallets).toBe(1);
+    expect(a.signals.A9.value?.wallets).toBe(0);
+    expect(a.lines.map((l) => l.code)).not.toContain('order_splitting');
   });
 
   it('adds the turnover line off an established market', () => {

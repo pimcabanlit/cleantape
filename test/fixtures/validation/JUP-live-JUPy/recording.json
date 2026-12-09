@@ -1,0 +1,161 @@
+{
+ "token": "JUP",
+ "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+ "mainPool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+ "recordedAt": "2026-12-09T12:17:10.934Z",
+ "via": "claude.ai CoinGecko connector (SDK client)",
+ "calls": [
+  {
+   "file": "tokenInfo.json",
+   "endpoint": "tokenInfo",
+   "params": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+   },
+   "status": 200
+  },
+  {
+   "file": "tokenPools.json",
+   "endpoint": "tokenPools",
+   "params": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "page": 1,
+    "include": "base_token,quote_token,dex"
+   },
+   "status": 200
+  },
+  {
+   "file": "pool.json",
+   "endpoint": "pool",
+   "params": {
+    "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "include_volume_breakdown": true,
+    "include_composition": true,
+    "include": "base_token,quote_token,dex"
+   },
+   "status": 200
+  },
+  {
+   "file": "pools.json",
+   "endpoint": "pools",
+   "params": {
+    "addresses": [
+     "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+     "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+     "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+     "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+     "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+     "EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+     "3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe",
+     "4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+     "6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U",
+     "Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf",
+     "EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b",
+     "9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+     "6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73",
+     "BdFK8v9bVSe9pSXSdGZfL4pzjRpeSyfrkePGiM1cZEdt",
+     "7qt1qBnQ5CNNpMH1no6jYAzuyazP5QWXsUZB7dot5kga",
+     "Hk25q7zys179Awoyaa15DVT8DmLECwyha1F8Drp3r9Bj",
+     "3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
+     "AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL",
+     "HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1",
+     "BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61"
+    ],
+    "include_composition": true,
+    "include": "dex"
+   },
+   "status": 200
+  },
+  {
+   "file": "trades.json",
+   "endpoint": "trades",
+   "params": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "from": "2026-12-08T12:17",
+    "to": "2026-12-09T12:17",
+    "page": 1,
+    "include_anomalous": true,
+    "per_page": 300
+   },
+   "status": 200
+  },
+  {
+   "file": "trades-2.json",
+   "endpoint": "trades",
+   "params": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "from": "2026-12-08T12:17",
+    "to": "2026-12-09T12:17",
+    "page": 2,
+    "include_anomalous": true,
+    "per_page": 300
+   },
+   "status": 200
+  },
+  {
+   "file": "trades-3.json",
+   "endpoint": "trades",
+   "params": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "from": "2026-12-08T12:17",
+    "to": "2026-12-09T12:17",
+    "page": 3,
+    "include_anomalous": true,
+    "per_page": 300
+   },
+   "status": 200
+  },
+  {
+   "file": "trades-4.json",
+   "endpoint": "trades",
+   "params": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "from": "2026-12-08T12:17",
+    "to": "2026-12-09T12:17",
+    "page": 4,
+    "include_anomalous": true,
+    "per_page": 300
+   },
+   "status": 200
+  },
+  {
+   "file": "topTraders.json",
+   "endpoint": "topTraders",
+   "params": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "traders": "max",
+    "include_address_label": true
+   },
+   "status": 200
+  },
+  {
+   "file": "topHolders.json",
+   "endpoint": "topHolders",
+   "params": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "holders": "40",
+    "include_pnl_details": true
+   },
+   "status": 200
+  },
+  {
+   "file": "holdersChart.json",
+   "endpoint": "holdersChart",
+   "params": {
+    "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "days": "7"
+   },
+   "status": 200
+  },
+  {
+   "file": "liquidityRemovals.json",
+   "endpoint": "liquidityRemovals",
+   "params": {
+    "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+    "kind": "remove",
+    "per_page": 50,
+    "page": 1
+   },
+   "status": 400
+  }
+ ]
+}

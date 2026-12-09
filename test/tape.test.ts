@@ -384,7 +384,9 @@ describe('the routes', () => {
   it('keeps the page’s views of a tape made from every validation recording (WRITE_VIEW_FIXTURES=1 writes them)', async () => {
     // Every recording, in folder order, as one trending list: the drained pools give rows with no
     // activity label and thin exits beside the live tokens. The page's tests and screenshots read these.
-    const all = recordingFolders();
+    // A token recorded twice (JUP, Dec 8 and Dec 9) is listed once, from its first recording.
+    const mints = new Set<string>();
+    const all = recordingFolders().filter((f) => !mints.has(readRecording(f).mint) && mints.add(readRecording(f).mint));
     const settings = DEFAULTS;
     const cg = () =>
       createCoingecko({

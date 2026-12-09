@@ -22,6 +22,7 @@ const FOLDERS: Record<string, string> = {
   '9': 'JUP-JUPy',
   '10': 'BONK-DezX',
   '11': 'SOL-So11',
+  '12': 'JUP-live-JUPy',
 };
 
 const doc = readFileSync('docs/validation.md', 'utf8');
@@ -64,7 +65,7 @@ describe('the validation results', () => {
   }
 
   it('never calls a deep control mostly a few wallets or thin', () => {
-    for (const n of ['9', '10', '11']) {
+    for (const n of ['9', '10', '11', '12']) {
       const row = rows.find((r) => r[0] === n)!;
       expect(got(row[2]!), `#${n} activity`).not.toMatch(/^few wallets/);
       expect(got(row[3]!), `#${n} exit`).not.toMatch(/^thin/);

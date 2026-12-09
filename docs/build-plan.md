@@ -304,6 +304,9 @@ The rules for every phase:
    Thresholds): `T_spread` went from 25% to 30% for JUP, and the rest were kept. A sanity limit on
    lopsided pools brought SOL's depth from $9.4 billion to $15.0M (Changes, 13).
    `test/validation.test.ts` pins every answer.
+   Dec 9, evening: the live site called JUP "mixed" on its busiest pool, where order-splitting bots made
+   a third of the sample. Token 12 records that pool; A9 sets one-way wallets aside on an established
+   market (methodology, Changes, 15). 14 of the 17 scored answers are now right, and no other answer moved.
 
 ### Phase 4: The pages (Fri Dec 11 to Sat Dec 12)
 

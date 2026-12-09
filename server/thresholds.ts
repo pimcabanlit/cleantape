@@ -3,7 +3,7 @@
 // METHODOLOGY_VERSION, so a stored check made under other thresholds is never served as fresh;
 // test/thresholds.test.ts reads the table and compares.
 
-export const METHODOLOGY_VERSION = '2026-12-09.1';
+export const METHODOLOGY_VERSION = '2026-12-09.2';
 
 /** Main pool: the least depth (USD) a pool needs to be the main pool. */
 export const T_mainpool_depth = 10_000;
@@ -25,6 +25,9 @@ export const T_micro_share = 0.7;
 export const T_rt_min = 20;
 export const T_rt_count = 0.2;
 export const T_rt_price = 0.02;
+/** A9: order-splitting wallets. */
+export const T_split_min = 20;
+export const T_split_oneway = 0.9;
 /** Activity rules. */
 export const T_few = 0.5;
 export const T_spread = 0.3;
