@@ -356,6 +356,9 @@ The rules for every phase:
    tokens, all checked, in 17 seconds ([setup.md](setup.md)). Follow-up: Vercel now marks Cron Jobs
    "Legacy" in favour of Schedules; check before Dec 15 whether Schedules keep Hobby's once-a-day limit
    and the bearer secret, and move only if the crons stop being supported.
+   Dec 9, later: the title says both halves ("Of 19 trending tokens, 3 are traded mostly by a few
+   wallets, and 11 have a thin exit"), each key phrase in its answer's colour, and the paragraph under
+   it says what a thin exit means (methodology, exit rules 1 and 2).
 3. **The wallet check.** Paste a Solana address, or connect a wallet read-only (spike 8), and CleanTape
    reads its holdings from Coingecko's wallet balances and runs the token check on each one it can (up
    to a cap, cached), then says how much of the wallet's value sits in tokens whose activity is

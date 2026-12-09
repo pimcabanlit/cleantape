@@ -183,6 +183,9 @@ underneath. At 375px the nav wraps under the mark.
   confidence adds the amber outline pill. The bubbles draw only tokens whose trending pool lists 24-hour
   volume, and the caption says how many are left out. The symbol is the row's link, stretched over the
   card, and the card shows the focus ring. Search by name is not built yet: the input takes a mint.
+- Dec 9, later: the title has two key phrases, the activity half and then the exit half (", and 4 have a
+  thin exit" in `--few`, or ", and none has a thin exit" in `--spread`), and the paragraph under it
+  defines a thin exit in one sentence.
 
 ### A token check (`/token/:mint`)
 

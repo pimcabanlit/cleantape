@@ -101,13 +101,22 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
             <Box component="span" sx={{ color: finding.answer ? colour[finding.answer] : 'inherit' }}>
               {finding.key}
             </Box>
+            {finding.exit && (
+              <>
+                {finding.exit.before}
+                <Box component="span" sx={{ color: finding.exit.answer ? colour[finding.exit.answer] : 'inherit' }}>
+                  {finding.exit.key}
+                </Box>
+              </>
+            )}
           </>
         }
         intro={
           <>
             <p style={{ margin: 0 }}>
               The day's trending Solana tokens, checked for who is trading them and whether their pools could absorb the
-              big holders leaving.
+              big holders leaving. A thin exit means the holders who bought on the market hold more than twice
+              what its pools could absorb, or its liquidity was pulled.
               {volume !== null ? ` ${usd(volume)} traded in their trending pools in 24 hours.` : ''}
             </p>
             {unchecked > 0 && (

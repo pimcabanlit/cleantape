@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TapeAnswer, TapeRow, TapeView } from '../shared/tape';
 import { routes } from '../src/App';
 import { bounds, pack } from '../src/tape/pack';
-import { dayWords, manilaTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
+import { dayWords, findingText, manilaTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
 import { theme } from '../src/theme/theme';
 
 const fixture = (name: string): TapeView => JSON.parse(readFileSync(join('test', 'fixtures', 'views', `${name}.json`), 'utf8'));
@@ -60,10 +60,13 @@ describe('the tape page', () => {
   it("shows today's tape: the finding as the title, its key phrase in the answer's colour", async () => {
     const calls = serve({ status: 200, body: DONE });
     show('/');
-    await h1('Of 10 trending tokens, 2 are traded by many people');
+    await h1('Of 10 trending tokens, 2 are traded by many people, and 4 have a thin exit');
     expect(calls).toEqual(['/api/tape/latest']);
     const key = within(screen.getByRole('heading', { level: 1 })).getByText('2 are traded by many people');
     expect(getComputedStyle(key).color).toBe('rgb(97, 254, 195)');
+    const exitKey = within(screen.getByRole('heading', { level: 1 })).getByText('4 have a thin exit');
+    expect(getComputedStyle(exitKey).color).toBe('rgb(255, 107, 129)');
+    expect(screen.getByText(/A thin exit means the holders who bought on the market hold more than twice/)).toBeTruthy();
     expect(screen.getByText(/^Today's tape · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time$/)).toBeTruthy();
     expect(screen.getByText(/traded in their trending pools in 24 hours/).textContent).toContain(`$3.44M`);
     expect(document.title).toMatch(/Today's tape/);
@@ -199,6 +202,18 @@ describe('the tape’s words', () => {
     const noSpread = { ...DONE, rows: DONE.rows.map((r) => (r.activity?.label === 'spread' ? { ...r, activity: { ...r.activity!, label: 'mixed' as Label } } : r)) };
     expect(tapeFinding(noSpread)).toMatchObject({ key: 'none is traded by many people', answer: 'mixed' });
     expect(tapeFinding({ ...DONE, entries: 1, rows: [row(null, 6)] })).toMatchObject({ lead: 'Of 1 trending token, ', answer: null });
+  });
+
+  it('adds the exit half: how many have a thin exit, one by name, or none', () => {
+    const exitRow = (r: TapeRow, label: Label): TapeRow => ({ ...r, exit: r.exit ? { ...r.exit, label } : null });
+    expect(tapeFinding(DONE).exit).toEqual({ before: ', and ', key: '4 have a thin exit', answer: 'few' });
+    const oneThin = { ...DONE, rows: DONE.rows.map((r) => (r.exit?.label === 'thin' && r.token.symbol !== 'FEPE' ? exitRow(r, 'tight') : r)) };
+    expect(tapeFinding(oneThin).exit).toEqual({ before: ', and ', key: 'FEPE has a thin exit', answer: 'few' });
+    const none = { ...DONE, rows: DONE.rows.map((r) => (r.exit?.label === 'thin' ? exitRow(r, 'tight') : r)) };
+    expect(tapeFinding(none).exit).toEqual({ before: ', and ', key: 'none has a thin exit', answer: 'spread' });
+    expect(tapeFinding({ ...DONE, rows: DONE.rows.map((r) => ({ ...r, exit: null })) }).exit).toBeNull();
+    expect(tapeFinding({ ...DONE, state: 'running' }).exit).toBeNull();
+    expect(findingText(tapeFinding(DONE))).toBe('Of 10 trending tokens, 2 are traded by many people, and 4 have a thin exit');
   });
 
   it('sums the volume, words a skipped row, and writes days and Manila times', () => {
