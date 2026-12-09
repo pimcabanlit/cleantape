@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createCoingecko, type CoingeckoModule } from '../server/coingecko';
 import type { Db } from '../server/db/client';
-import { DEFAULTS } from '../server/settings';
+import { DEFAULTS, type Settings } from '../server/settings';
 
 const ROOT = new URL('./fixtures/validation/', import.meta.url);
 
@@ -36,7 +36,7 @@ function body(folder: string, file: string): { status: number; body: unknown } |
 }
 
 /** A module whose fetch serves `folder`'s recording, on a fresh test database. */
-export function recordedModule(folder: string, db: Db, now: () => Date): CoingeckoModule {
+export function recordedModule(folder: string, db: Db, now: () => Date, settings: Settings = DEFAULTS): CoingeckoModule {
   const rec = readRecording(folder);
   const pages = new Map<string, number>();
   const page = (base: string, cursor: string | null) => {
@@ -73,5 +73,5 @@ export function recordedModule(folder: string, db: Db, now: () => Date): Coingec
       headers: { 'content-type': 'application/json', 'retry-after-ms': '0' },
     });
   };
-  return createCoingecko({ db, settings: DEFAULTS, apiKey: 'test-key-not-real', now, fetch });
+  return createCoingecko({ db, settings, apiKey: 'test-key-not-real', now, fetch });
 }

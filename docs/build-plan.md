@@ -315,6 +315,11 @@ The rules for every phase:
    Done when: on a preview, each validation token's check shows its answers with working evidence links
    at 375px and 1280px, an uncached check fills in section by section, and a token with missing Beta data
    shows its lowered confidence.
+   Status (Dec 9): **the route is in code**, the page is next. `GET /api/check/:mint/:answer`
+   (`server/routes/check.ts`) serves a stored answer made within `CHECK_FRESH_MINUTES`, or claims one from
+   the caps, gathers the inputs within `ROUTE_BUDGET_MS`, stores the answer with its gaps and context (a
+   second migration) and returns it; a refusal returns the latest stored answer with its words.
+   `test/check.test.ts` runs it on every validation recording.
 2. **Today's tape.** A once-a-day Vercel cron job (Hobby: once a day, within the hour) checks the day's
    trending Solana pools (20, from `trending_pools` over 24 hours) and stores the results; the page reads
    only the database, ranks the tokens by how concentrated their activity is, and links each to its

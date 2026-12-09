@@ -71,6 +71,8 @@ export interface CgResult<T> {
   refusal?: Refusal;
   /** For a stale answer: what the live call returned instead. */
   liveStatus?: CgStatus;
+  /** Set only by a check route's time limit (server/checks/gather.ts, withDeadline), never by the module. */
+  timedOut?: true;
 }
 
 export interface Page<T> {

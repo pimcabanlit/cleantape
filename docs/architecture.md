@@ -62,8 +62,9 @@ flowchart LR
 2. The route checks the mint's shape (Validation rules), then looks for a stored check of that mint made
    within `CHECK_FRESH_MINUTES` with the current `METHODOLOGY_VERSION`. If there is one, it is returned
    with its time, and nothing else runs.
-3. Otherwise the route asks the per-visitor and site-wide caps for one uncached check (claimed before any
-   call, given back if the token isn't found). Past a cap, it returns the latest stored check of that
+3. Otherwise the route asks the per-visitor and site-wide caps for one uncached answer (claimed before any
+   call, given back if the token isn't found or its pools can't be read). The page asks for both answers at
+   once, so each answer claims one of twice the daily caps. Past a cap, it returns the latest stored check of that
    mint, if any, with the cap's plain message (data dictionary, Caps).
 4. The module fetches what the answer needs, each response from the cache if it is younger than its
    endpoint's cache time: token info and token pools first (they pick the main pool), then the pool data,
@@ -77,7 +78,15 @@ flowchart LR
 
 A cold check of a busy token was about 7 seconds for its 4 trade pages alone on Dec 6, so the activity
 route has `ROUTE_BUDGET_MS` to finish; past it, it stores and returns what it has with confidence lowered
-("the trade sample was cut short"), never a timeout page.
+(each input not back is named, "the trade sample wasn't back within the time a check may take"), never a
+timeout page. Such an answer is `partial` and is checked again on the next visit; its slow call goes on
+and fills the cache for that visit (`server/checks/gather.ts`, `withDeadline`).
+
+The route is `server/routes/check.ts` (Dec 9). It answers `200` with the answer (`shared/check.ts`,
+`CheckView`: the label, lines, confidence, gaps, signals, evidence, coverage, context, its time and
+whether it is fresh), or with the latest stored answer and a `notice` when refused; without a stored
+answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the per-minute budget, and
+`503` when paused or CoinGecko can't be reached, each as `{ error, message }`.
 
 ## How Today's tape flows
 

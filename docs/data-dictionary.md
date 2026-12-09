@@ -17,6 +17,9 @@ written. Two things the page didn't say: each column with a fixed set of values 
 a stored `checks.state` is only `complete` or `partial`; and `jsonb` columns default to an empty list or
 object, never `null`. A test compares every table and column with this page.
 
+**Dec 9:** the second migration (`0001_check_gaps_context.sql`, Phase 4, task 1) adds `checks.gaps` and
+`checks.context`, so a stored answer holds everything the token check page shows.
+
 ## Conventions
 
 - **Database.** Postgres on Neon Free through Drizzle and Neon's serverless driver. Schema in
@@ -91,7 +94,7 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `answer` | `text` | `activity` or `exit` |
 | `made_at` | `timestamptz` | |
 | `source` | `text` | `visitor`, `tape` or `wallet` |
-| `main_pool` | `text`, nullable | The pool the activity answer read; `null` when no pool of the token holds anything and traded in 24 hours |
+| `main_pool` | `text`, nullable | The pool the answer read: the main pool for activity, the exit pool for exit (methodology, Conventions); `null` when there was none |
 | `token_name`, `token_symbol` | `text`, nullable | Cut to `NAME_MAX_CHARS` and `SYMBOL_MAX_CHARS`; untrusted |
 | `label` | `text`, nullable | Activity: `few_wallets`, `mixed`, `spread`. Exit: `thin`, `tight`, `deep`. `null` when there was too little data to answer |
 | `lines` | `jsonb` | The extra lines, as codes with their numbers: `micro_trades`, `market_makers`, `turnover`, `liquidity_removed`, `outside_market`, `value_dropped`, `pool_empty`, `no_trades` |
@@ -99,8 +102,10 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `signals` | `jsonb` | Each signal by its methodology number (`A1` … `E9`): value, window, and `null` with a reason when missing |
 | `evidence` | `jsonb` | Up to `EVIDENCE_MAX` links: `{ kind: 'trade' \| 'wallet' \| 'pool' \| 'event' \| 'holder', address or tx_hash, value_usd, note }` |
 | `coverage` | `jsonb` | What was read and what was missing: each input by name with its status (the module's, or `not_fetched` when there was no pool to fetch it for), freshness, fetch time and cache key, and a paged input's pages; the activity answer's sample span and size are in `signals` and its `sample` |
+| `gaps` | `jsonb` | Each gap that lowered the confidence, as `{ code, note }` (methodology, Confidence): the sentences the page shows. Added Dec 9 (`0001_check_gaps_context.sql`) |
+| `context` | `jsonb` | What the page shows beside the signals. Activity: `established`, `depth`, `marketDepth`, `age`, `uniqueTraders24h`, `sample` (its span, size, pages and dropped trades). Exit: `depth` (all pools, the estimated share, pools counted and capped). Added Dec 9 |
 | `methodology_version` | `text` | From `server/thresholds.ts`; a check of another version is never served as fresh |
-| `state` | `text` | `complete`, `partial` (cut short by `ROUTE_BUDGET_MS` or a missing input), `refused` (a cap; no row is stored for a refusal, the state is only returned) |
+| `state` | `text` | `complete`, `partial` (an input that was fetched failed, came back empty or refused, came from an expired cache row, or wasn't back within `ROUTE_BUDGET_MS`; liquidity events "not tracked" are a fact, not a gap). A refusal stores no row. Only a `complete` answer is served as fresh: a partial one is checked again on the next visit |
 
 ### `tape_days`
 
@@ -131,10 +136,11 @@ The page ranks a day's entries by the activity answer (few wallets first), then 
 | State | Where | Means | The page says |
 | --- | --- | --- | --- |
 | Fresh | A check | Made within `CHECK_FRESH_MINUTES` | The time it was made |
-| Stored | A check | Older, served because of a cap, `CHECKS_ON=false` or `KEY_ENDED` | "Checked on <date, time>. <the cap's message>" |
+| Stored | A check | Older, served because of a cap, `CHECKS_ON=false`, `KEY_ENDED` or CoinGecko unreachable | "Checked on <date, time>. <the cap's message>" |
 | Partial | A check | An input missing or the route's time ran out | Each missing input by name, confidence lowered |
 | Stale input | A check | An input served from an expired cache row because CoinGecko couldn't be reached | "Some data is <age> old: CoinGecko couldn't be reached." |
-| Not found | A check | No such token on Solana in CoinGecko | "CoinGecko has no Solana token at this address." |
+| Not found | A check | No such token on Solana in CoinGecko (its token pools answer `404`, checked live on Dec 9) | "CoinGecko has no Solana token at this address." |
+| Unreachable | A check | The token's pools couldn't be read (an error, or CoinGecko busy after the SDK's retries), and nothing is stored | "CoinGecko couldn't be reached. Try again in a minute." |
 | No pools | A check | A token with no pool of at least `T_mainpool_depth` | "This token has no pool with enough liquidity to check." |
 | Running, partial, failed | A tape | As in `tape_days.state` | The tape's time, and "N of 20 tokens checked" when partial |
 
@@ -153,8 +159,8 @@ none is ever `VITE_`, in `vercel.json`, the repo or a fixture. A change takes ef
 | `KEY_ENDED` | No | `false` | `true` after Dec 31: no live call at all |
 | `CG_CALLS_PER_MINUTE_MAX` | No | `250` | Site-wide, half the key's 500 |
 | `CG_CALLS_PER_MONTH_STOP` | No | `150000` | Live calls stop past this many in a UTC month, by our count or `/key`'s, whichever is higher: the build plan's ceiling, under a third of the key's 500k |
-| `CAP_CHECKS_PER_VISITOR_PER_DAY` | No | `15` | Uncached token checks per visitor; a fresh stored check doesn't count |
-| `CAP_CHECKS_PER_DAY` | No | `400` | Uncached token checks across the site, about 4,000 calls |
+| `CAP_CHECKS_PER_VISITOR_PER_DAY` | No | `15` | Uncached token checks per visitor; a fresh stored check doesn't count. A check is two answers asked for at once, so each answer claims one of twice this (30) |
+| `CAP_CHECKS_PER_DAY` | No | `400` | Uncached token checks across the site, about 4,000 calls; each answer claims one of twice this (800) |
 | `CAP_WALLETS_PER_VISITOR_PER_DAY` | No | `3` | Wallet checks per visitor |
 | `CAP_TAPE_CALLS_PER_DAY` | No | `400` | The tape job's own allowance (about 200 expected) |
 | `TAPE_SIZE` | No | `20` | Trending tokens on a day's tape; the first cut if calls run high is 10 |
@@ -192,7 +198,7 @@ Constants in `server/limits.ts`, each with a test. The methodology's `T_*` thres
 | --- | --- | --- |
 | `CG_TIMEOUT_MS` | 15,000 | Each CoinGecko call; the SDK retries twice inside the route's time |
 | `CG_CONCURRENCY` | 4 | Calls in flight for one request or one tape entry (spike 10 may change it) |
-| `ROUTE_BUDGET_MS` | 25,000 | A check route stores what it has after this (the function may run 300 s; a visitor won't wait that long) |
+| `ROUTE_BUDGET_MS` | 25,000 | A check route stores what it has after this (the function may run 300 s; a visitor won't wait that long): an input not back by then is named as missing, and its call goes on filling the cache |
 | `TAPE_BUDGET_MS` | 240,000 | The tape job starts no new check after this, inside Hobby's 300 seconds |
 | `TRADE_PAGES_MAX`, `TRADES_PER_PAGE` | 4, 300 | The trade sample (`T_pages`) |
 | `EVENT_PAGES_MAX`, `EVENTS_PER_PAGE` | 2, 50 | Liquidity removals; 50 is the endpoint's maximum |
@@ -212,7 +218,7 @@ token, if there is one.
 
 | Guard | Where | At the cap |
 | --- | --- | --- |
-| Per-visitor checks, `CAP_CHECKS_PER_VISITOR_PER_DAY` | `usage_counters` `check:visitor:<id>`, claimed before the first call, given back on not found | "You've used today's live checks. Tokens on Today's tape and tokens checked recently still open. Try again tomorrow." |
+| Per-visitor checks, `CAP_CHECKS_PER_VISITOR_PER_DAY` | `usage_counters` `check:visitor:<id>`, claimed before the first call (one per answer), given back when the token isn't found or its pools can't be read | "You've used today's live checks. Tokens on Today's tape and tokens checked recently still open. Try again tomorrow." |
 | Site-wide checks, `CAP_CHECKS_PER_DAY` | `check:all` | "Today's live checks are used up across the site. Tokens on Today's tape and tokens checked recently still open." |
 | Wallet checks, `CAP_WALLETS_PER_VISITOR_PER_DAY` | `wallet:visitor:<id>` | "You've used today's wallet checks. Try again tomorrow, or open the sample wallet." |
 | Per minute, `CG_CALLS_PER_MINUTE_MAX` | `cg_usage` minute row | "CleanTape is busy. Try again in a minute." |
