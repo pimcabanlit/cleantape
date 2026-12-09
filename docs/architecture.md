@@ -91,18 +91,25 @@ answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the
 ## How Today's tape flows
 
 1. Vercel Cron calls `/api/cron/tape` once a day, at `TAPE_HOUR_UTC` (Hobby runs it within that hour),
-   with `Authorization: Bearer $CRON_SECRET`; any other caller gets `401`.
+   with `Authorization: Bearer $CRON_SECRET`; any other caller gets `401` before anything else is read.
+   Each UTC hour runs once (`usage_counters` `tape:run:<hour>`), so a cron event delivered twice doesn't
+   check the same tokens twice.
 2. The job opens today's `tape_days` row (one per UTC date; a second call the same day resumes it rather
    than starting again), reads trending pools for Solana over 24 hours, keeps the first `TAPE_SIZE`
-   distinct mints, and writes them as `tape_entries` in their trending order.
-3. It runs the token check on each entry, `CG_CONCURRENCY` at a time, inside the same caps as a visitor
-   (with its own allowance, `CAP_TAPE_CALLS_PER_DAY`), and stops starting new checks once
-   `TAPE_BUDGET_MS` of the function's 300 seconds is spent. Entries not reached stay `pending`, and a
-   second scheduled run an hour later (`TAPE_RETRY_HOUR_UTC`) finishes them (spike 10 decides whether one
-   run is enough).
-4. The page `/` reads only `tape_days` and `tape_entries` joined to `checks`, ranked by how concentrated
-   each token's activity is, with the date and time the tape was made. Past tapes stay at `/tape/:date`.
-   A visit makes no CoinGecko call, and the response is cached at the CDN until the next tape.
+   distinct tokens (each pool's base, or its quote when the base is wrapped SOL, USDC or USDT; never a
+   pool of two of those), and writes them as `tape_entries` in their trending order.
+3. It runs the token check on each entry, `CG_CONCURRENCY` entries at a time, through the same code as a
+   visitor's check (`server/store.ts`), with its own allowance of calls (`CAP_TAPE_CALLS_PER_DAY`) on top
+   of the per-minute and monthly guards, and reuses an answer stored within `CHECK_FRESH_MINUTES`. It
+   starts no new entry once `TAPE_BUDGET_MS` of the function's 300 seconds is spent, or after a refusal,
+   and cuts calls still in flight 40 seconds later. Entries not reached stay `pending`, and a second
+   scheduled run an hour later (`TAPE_RETRY_HOUR_UTC`) finishes them; what it can't finish leaves the day
+   `partial` (spike 10 decides whether one run is enough). A token CoinGecko doesn't know is `skipped`.
+   The job also deletes expired cache rows and old counters.
+4. The page `/` reads only `tape_days` and `tape_entries` joined to `checks` (`/api/tape/latest`), ranked
+   by how concentrated each token's activity is, with the date and time the tape was made. Past tapes
+   stay at `/tape/:date` (`/api/tape/:date`). A visit makes no CoinGecko call. Vercel's CDN keeps the
+   latest tape and today's 10 minutes (`s-maxage=600`) and a finished past day a day (`s-maxage=86400`).
 
 ## How a wallet check flows
 

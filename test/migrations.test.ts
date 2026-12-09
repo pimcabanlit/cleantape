@@ -20,8 +20,8 @@ function documentedColumns(table: string): string[] {
   const start = tablesSection.indexOf(`### \`${table}\``);
   const end = tablesSection.indexOf('\n### ', start + 1);
   const body = tablesSection.slice(start, end === -1 ? undefined : end);
-  return [...body.matchAll(/^\| ((?:`[a-z_]+`(?:, )?)+) \|/gm)].flatMap((m) =>
-    [...m[1]!.matchAll(/`([a-z_]+)`/g)].map((c) => c[1]!),
+  return [...body.matchAll(/^\| ((?:`[a-z][a-z0-9_]*`(?:, )?)+) \|/gm)].flatMap((m) =>
+    [...m[1]!.matchAll(/`([a-z][a-z0-9_]*)`/g)].map((c) => c[1]!),
   );
 }
 

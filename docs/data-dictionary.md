@@ -18,7 +18,9 @@ a stored `checks.state` is only `complete` or `partial`; and `jsonb` columns def
 object, never `null`. A test compares every table and column with this page.
 
 **Dec 9:** the second migration (`0001_check_gaps_context.sql`, Phase 4, task 1) adds `checks.gaps` and
-`checks.context`, so a stored answer holds everything the token check page shows.
+`checks.context`, so a stored answer holds everything the token check page shows. The third
+(`0002_tape_entry_pool_figures.sql`, Phase 4, task 2) adds the trending pool's DEX, 24-hour volume and
+trades to `tape_entries`, which the tape's bubbles and rows show.
 
 ## Conventions
 
@@ -78,7 +80,7 @@ Daily caps for visitors and the site.
 | Column | Type | Notes |
 | --- | --- | --- |
 | `day` | `date` | Part of the primary key |
-| `key` | `text` | Part of the primary key: `check:visitor:<id>`, `check:all`, `wallet:visitor:<id>`, `tape` |
+| `key` | `text` | Part of the primary key: `check:visitor:<id>`, `check:all`, `wallet:visitor:<id>`, `tape` (the job's live calls), `tape:run:<hour>` (one tape run per UTC hour, capped at 1, so a cron event delivered twice runs once) |
 | `count` | `integer` | Increased by one conditional upsert, so two requests can't both pass |
 
 Rows older than 2 days are deleted by the tape job.
@@ -112,11 +114,11 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | Column | Type | Notes |
 | --- | --- | --- |
 | `day` | `date` primary key | The UTC date |
-| `state` | `text` | `running`, `done`, `partial` (some entries unchecked after both runs), `failed` |
+| `state` | `text` | `running` (entries still pending, before the retry), `done` (none pending), `partial` (some still pending after the retry, the run in a later UTC hour than the first; a past day left `running` reads as `partial`), `failed` (trending pools couldn't be read, so no entries) |
 | `started_at`, `finished_at` | `timestamptz` | |
 | `entries` | `integer` | How many trending tokens were taken |
 | `checked` | `integer` | How many have both answers |
-| `calls` | `integer` | CoinGecko calls the job made, from `cg_usage` deltas |
+| `calls` | `integer` | Live CoinGecko calls the job made that day: its `usage_counters` `tape` count |
 
 ### `tape_entries`
 
@@ -126,10 +128,16 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `mint` | `text` | Part of the primary key |
 | `trending_rank` | `integer` | Its place in CoinGecko's trending pools that day |
 | `pool` | `text` | The trending pool's address |
+| `dex` | `text`, nullable | The trending pool's DEX, by the name CoinGecko gives it (cut to 32 characters; untrusted). Added Dec 9 (`0002_tape_entry_pool_figures.sql`) |
+| `volume_24h_usd` | `double precision`, nullable | The trending pool's 24-hour volume that day, as listed; `null` when not a number. Added Dec 9 |
+| `trades_24h` | `integer`, nullable | The trending pool's buys and sells in 24 hours that day, as listed. Added Dec 9 |
 | `activity_check`, `exit_check` | `uuid`, nullable | References `checks`; `null` while pending |
-| `state` | `text` | `pending`, `checked`, `skipped` (no pool with depth, or not found) |
+| `state` | `text` | `pending`, `checked`, `skipped` (CoinGecko has no Solana token at that address). A token with no pool deep enough is `checked`, with no label, and ranks last |
 
-The page ranks a day's entries by the activity answer (few wallets first), then by the top-5 share.
+The job takes each trending pool's base token, or its quote token when the base is wrapped SOL, USDC or USDT,
+leaves out pools of two of those (SOL/USDC) and repeats, and keeps the first `TAPE_SIZE`. It reuses an answer
+stored within `CHECK_FRESH_MINUTES` instead of checking again. The page ranks a day's entries by the activity
+answer (few wallets, mixed, spread, then no answer), then by the top-5 share (A5), then by trending rank.
 
 ## Check and tape states
 
@@ -236,8 +244,8 @@ Checked before any call or query; a failure is `400` with a plain message and no
 | --- | --- |
 | `:mint`, `:address` | Base58 (`^[1-9A-HJ-NP-Za-km-z]{32,44}$`) |
 | Search query | 1 to `SEARCH_MAX_CHARS` printable characters, trimmed |
-| `:date` | `YYYY-MM-DD`, not after today (UTC), not before the first tape |
-| Cron route | `Authorization: Bearer <CRON_SECRET>`, compared in constant time |
+| `:date` | `latest`, or a real `YYYY-MM-DD` day not after today (UTC); a day with no tape is `404` "There is no tape for that day." |
+| Cron route | `Authorization: Bearer <CRON_SECRET>`, compared in constant time (as SHA-256 digests); `401` when it differs, or when `CRON_SECRET` is unset or under 16 characters. Checked before anything else |
 | Visitor cookie `ct_visitor` | A UUID; anything else is replaced. `HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/api`, expires at the end of the UTC day |
 | A URL from CoinGecko | Linked only if `https:` and on the allowlist (Solscan, CoinGecko, GeckoTerminal); otherwise shown as text |
 

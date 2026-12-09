@@ -9,7 +9,7 @@ export function utcDay(now: Date): string {
   return now.toISOString().slice(0, 10);
 }
 
-export type CapKey = `check:visitor:${string}` | 'check:all' | `wallet:visitor:${string}` | 'tape';
+export type CapKey = `check:visitor:${string}` | 'check:all' | `wallet:visitor:${string}` | 'tape' | `tape:run:${number}`;
 
 /** Takes one from today's allowance under `key`. False when `cap` is already reached (or is 0). */
 export async function claim(db: Db, key: CapKey, cap: number, now: Date): Promise<boolean> {
