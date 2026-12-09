@@ -1,0 +1,1382 @@
+{
+  "sample": false,
+  "readAt": "2026-12-08T02:13:30.000Z",
+  "holdings": 240,
+  "read": 11,
+  "countedUsd": 1530,
+  "leftOut": 1,
+  "baseUsd": 500,
+  "beyondCap": 0,
+  "shares": {
+    "checked": 0.6405228758169935,
+    "fewWallets": 0,
+    "thin": 0.05228758169934641
+  },
+  "rows": [
+    {
+      "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+      "token": {
+        "name": "Quantum Aura",
+        "symbol": "QAURA"
+      },
+      "valueUsd": 200,
+      "share": 0.13071895424836602,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "mixed",
+        "lines": [
+          {
+            "code": "micro_trades",
+            "value": 0.75
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "short_sample",
+            "note": "trade sample: 16 trades over 1268 minutes, under 100 trades or 15 minutes"
+          },
+          {
+            "code": "main_pool_shallow",
+            "note": "No pool has $10,000 of depth; the busiest pool was read"
+          }
+        ],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": null,
+              "h24": 1.1428571428571428
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": null,
+              "h24": 6.00617731916875
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 0.20365779844514167,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": null,
+              "volume_h1": null,
+              "people_h24": 0.5555555555555556,
+              "volume_h24": 0.6590592496720682
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.4375,
+            "window": "trade sample: 16 trades over 1268 minutes"
+          },
+          "A6": {
+            "value": 0.75,
+            "window": "trade sample: 16 trades over 1268 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 0
+            },
+            "window": "top traders: all time; trade sample: 16 trades over 1268 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 16 trades over 1268 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 2.9811574074074074,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 471.8642636834046,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T00:01:39.000Z",
+            "from": "2026-12-07T02:53:57.000Z",
+            "size": 16,
+            "pages": 1,
+            "dropped": 0,
+            "complete": true,
+            "spanMinutes": 1267.7
+          },
+          "established": false,
+          "marketDepth": 984.06565,
+          "uniqueTraders24h": 14
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "tight",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 12,
+            "value": 0.019893573197127312
+          }
+        ],
+        "confidence": "high",
+        "gaps": [],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 39,
+              "removed": {
+                "burn": 0,
+                "pool": 1
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 27,
+              "value": 114.15,
+              "unrealizedPnl": -2126.96070637001
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 12,
+              "value": 9.409999999999998,
+              "shareOfCounted": 0.07615733247005502
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 0.24132320727439777,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 0.23806751091695075,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 0.08003939226814454,
+              "supply": 0.023138000000000002
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 1,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": {
+              "share": 0,
+              "events": 0,
+              "removedUsd": 0
+            },
+            "window": "exit pool, last 7 days"
+          },
+          "E9": {
+            "value": 0.057253136056609845,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 473.01708480198164,
+            "pools": 3,
+            "capped": 0,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m"
+      }
+    },
+    {
+      "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
+      "token": {
+        "name": "Quantum Intelligence",
+        "symbol": "QI"
+      },
+      "valueUsd": 180,
+      "share": 0.11764705882352941,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "mixed",
+        "lines": [
+          {
+            "code": "micro_trades",
+            "value": 0.9966666666666667
+          },
+          {
+            "code": "turnover",
+            "value": 25.200135721693734
+          }
+        ],
+        "confidence": "medium",
+        "gaps": [
+          {
+            "code": "main_pool_shallow",
+            "note": "No pool has $10,000 of depth; the busiest pool was read"
+          }
+        ],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": 1,
+              "h24": 1.0027305825242718
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": 13.4560891985,
+              "h24": 0.9977665860682299
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 25.200135721693734,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": 1,
+              "volume_h1": 0.4241328159344544,
+              "people_h24": 0.00303951367781155,
+              "volume_h24": 0.05503356417980694
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.004166666666666667,
+            "window": "trade sample: 1200 trades over 42 minutes"
+          },
+          "A6": {
+            "value": 0.9966666666666667,
+            "window": "trade sample: 1200 trades over 42 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 0
+            },
+            "window": "top traders: all time; trade sample: 1200 trades over 42 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 1200 trades over 42 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 3.9860300925925927,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 392.5715246188201,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T01:30:00.000Z",
+            "from": "2026-12-08T00:47:47.000Z",
+            "size": 1200,
+            "pages": 4,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": 42.21666666666667
+          },
+          "established": false,
+          "marketDepth": 917.5721001187638,
+          "uniqueTraders24h": 9888
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "tight",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 12,
+            "value": 0.003897378957126679
+          }
+        ],
+        "confidence": "high",
+        "gaps": [],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 39,
+              "removed": {
+                "burn": 0,
+                "pool": 1
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 27,
+              "value": 148.77,
+              "unrealizedPnl": -966.9276412586673
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 12,
+              "value": 1.5300000000000002,
+              "shareOfCounted": 0.010179640718562874
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 0.37896278918414117,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 0.3780457588412879,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 0.12143010123282925,
+              "supply": 0.030512
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 1,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": {
+              "share": 0,
+              "events": 0,
+              "removedUsd": 0
+            },
+            "window": "exit pool, last 7 days"
+          },
+          "E9": {
+            "value": 0.06826045926391947,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 392.57152481984565,
+            "pools": 3,
+            "capped": 0,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp"
+      }
+    },
+    {
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "token": {
+        "name": "zerebro",
+        "symbol": "ZEREBRO"
+      },
+      "valueUsd": 160,
+      "share": 0.10457516339869281,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "mixed",
+        "lines": [
+          {
+            "code": "market_makers",
+            "count": 5,
+            "value": 0.8608333333333333
+          }
+        ],
+        "confidence": "high",
+        "gaps": [],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": 14.181818181818182,
+              "h24": 20.600436681222707
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": 47.565872133507696,
+              "h24": 62.09770149865161
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 0.5691284660719452,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": 1,
+              "volume_h1": 0.23040910700246625,
+              "people_h24": 1.1258278145695364,
+              "volume_h24": 0.5115598115601802
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.40718562874251496,
+            "window": "trade sample: 1200 trades over 327 minutes"
+          },
+          "A6": {
+            "value": 0.13166666666666665,
+            "window": "trade sample: 1200 trades over 327 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0.8608333333333333,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 5
+            },
+            "window": "top traders: all time; trade sample: 1200 trades over 327 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 1200 trades over 327 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 770.295162037037,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 1029454.417705604,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T02:11:52.000Z",
+            "from": "2026-12-07T20:44:25.000Z",
+            "size": 1200,
+            "pages": 4,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": 327.45
+          },
+          "established": true,
+          "marketDepth": 1052865.2897,
+          "uniqueTraders24h": 458
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "tight",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 28,
+            "value": 17.286304021974598
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "outside_market_majority",
+            "note": "Wallets that didn't buy on the market hold most of the value: CleanTape can't tell whether those tokens are locked, held by an exchange or free to sell"
+          },
+          {
+            "code": "value_dropped",
+            "note": "11 pools' two sides differed over 10 times, so their smaller side was counted as depth"
+          }
+        ],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 39,
+              "removed": {
+                "burn": 0,
+                "pool": 1
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 11,
+              "value": 1444665.51,
+              "unrealizedPnl": -994101.9322096788
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 28,
+              "value": 17976245.54,
+              "shareOfCounted": 0.9256128867342708
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 1.3892181857636656,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 1.3540051114792588,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 0.5640373951838884,
+              "supply": 0.025394
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 0.993999999999789,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": null,
+            "window": "exit pool, last 7 days",
+            "missing": "not tracked for this DEX"
+          },
+          "E9": {
+            "value": 1.0028944392263606,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 1039912.6104196905,
+            "pools": 20,
+            "capped": 11,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp"
+      }
+    },
+    {
+      "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "token": {
+        "name": "Act I : The AI Prophecy",
+        "symbol": "ACT"
+      },
+      "valueUsd": 140,
+      "share": 0.0915032679738562,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "mixed",
+        "lines": [
+          {
+            "code": "market_makers",
+            "count": 3,
+            "value": 0.9066666666666666
+          }
+        ],
+        "confidence": "high",
+        "gaps": [],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": 17.2,
+              "h24": 42.035
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": 27.50650092909477,
+              "h24": 57.53889944911217
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 0.8654062092636294,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": 0.75,
+              "volume_h1": 0.34712596402746204,
+              "people_h24": 0.6646341463414634,
+              "volume_h24": 0.516147864885176
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.41964285714285715,
+            "window": "trade sample: 1200 trades over 365 minutes"
+          },
+          "A6": {
+            "value": 0.1275,
+            "window": "trade sample: 1200 trades over 365 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0.9066666666666666,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 3
+            },
+            "window": "top traders: all time; trade sample: 1200 trades over 365 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 1200 trades over 365 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 779.6089236111111,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 558962.3953360462,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T02:10:09.000Z",
+            "from": "2026-12-07T20:04:41.000Z",
+            "size": 1200,
+            "pages": 4,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": 365.46666666666664
+          },
+          "established": true,
+          "marketDepth": 610772.6587500001,
+          "uniqueTraders24h": 200
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "deep",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 33,
+            "value": 13.573180979407493
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "outside_market_majority",
+            "note": "Wallets that didn't buy on the market hold most of the value: CleanTape can't tell whether those tokens are locked, held by an exchange or free to sell"
+          },
+          {
+            "code": "value_dropped",
+            "note": "3 pools' two sides differed over 10 times, so their smaller side was counted as depth"
+          }
+        ],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 39,
+              "removed": {
+                "burn": 0,
+                "pool": 1
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 6,
+              "value": 165597.26999999996,
+              "unrealizedPnl": -48422.45798348813
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 33,
+              "value": 8203354.000000001,
+              "shareOfCounted": 0.980212900678056
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 0.2739954554449078,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 0.2739954554449078,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 0.08250240101116817,
+              "supply": 0.005242
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 0.999699999999953,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": null,
+            "window": "exit pool, last 7 days",
+            "missing": "not tracked for this DEX"
+          },
+          "E9": {
+            "value": 1.0041376197402077,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 604379.6227609204,
+            "pools": 20,
+            "capped": 3,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX"
+      }
+    },
+    {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "token": {
+        "name": "Jupiter",
+        "symbol": "JUP"
+      },
+      "valueUsd": 120,
+      "share": 0.0784313725490196,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "spread",
+        "lines": [
+          {
+            "code": "market_makers",
+            "count": 19,
+            "value": 0.555
+          }
+        ],
+        "confidence": "medium",
+        "gaps": [
+          {
+            "code": "main_pool_minor",
+            "note": "The main pool holds under half the token's 24-hour volume"
+          }
+        ],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": 3.891891891891892,
+              "h24": 10.522229595222296
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": 120.7324975555949,
+              "h24": 121.04157027375355
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 7.882848818466423,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": 0.3977272727272727,
+              "volume_h1": 0.5381679586814555,
+              "people_h24": 1.4736091298145506,
+              "volume_h24": 0.49359798361048074
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.28277153558052437,
+            "window": "trade sample: 1200 trades over 152 minutes"
+          },
+          "A6": {
+            "value": 0.1025,
+            "window": "trade sample: 1200 trades over 152 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0.555,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 19
+            },
+            "window": "top traders: all time; trade sample: 1200 trades over 152 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 1200 trades over 152 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 1034.0061921296297,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 243485.09327422484,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T02:13:00.000Z",
+            "from": "2026-12-07T23:41:15.000Z",
+            "size": 1200,
+            "pages": 4,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": 151.75
+          },
+          "established": true,
+          "marketDepth": 1566329.8857500001,
+          "uniqueTraders24h": 1507
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "tight",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 39,
+            "value": 673.114266161936
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "outside_market_majority",
+            "note": "Wallets that didn't buy on the market hold most of the value: CleanTape can't tell whether those tokens are locked, held by an exchange or free to sell"
+          },
+          {
+            "code": "value_dropped",
+            "note": "2 pools' two sides differed over 10 times, so their smaller side was counted as depth"
+          }
+        ],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 40,
+              "removed": {
+                "burn": 0,
+                "pool": 0
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 1,
+              "value": 2693595.24,
+              "unrealizedPnl": 110524.6829157404
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 39,
+              "value": 1061074052.2199998,
+              "shareOfCounted": 0.9974678725693232
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 1.7087378392832118,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 1.7087378392832118,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 1.7087378392832118,
+              "supply": 0.001943
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 3.6415070660638804e-7,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": null,
+            "window": "exit pool, last 7 days",
+            "missing": "not tracked for this DEX"
+          },
+          "E9": {
+            "value": 0.9996122326071177,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 1576365.4190100457,
+            "pools": 20,
+            "capped": 2,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz"
+      }
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "token": {
+        "name": "Bonk",
+        "symbol": "Bonk"
+      },
+      "valueUsd": 100,
+      "share": 0.06535947712418301,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": "spread",
+        "lines": [
+          {
+            "code": "market_makers",
+            "count": 9,
+            "value": 0.38333333333333336
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "top_traders_missing",
+            "note": "Top traders not covered for this token"
+          },
+          {
+            "code": "main_pool_minor",
+            "note": "The main pool holds under half the token's 24-hour volume"
+          }
+        ],
+        "signals": {
+          "A1": {
+            "value": {
+              "h1": 2.0174418604651163,
+              "h24": 5.035445420326224
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A2": {
+            "value": {
+              "h1": 14.575193688701729,
+              "h24": 27.627294007319005
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A3": {
+            "value": 6.888209117199875,
+            "window": "pool data, 24 h"
+          },
+          "A4": {
+            "value": {
+              "people_h1": 0.17419354838709677,
+              "volume_h1": 0.482282225582821,
+              "people_h24": 0.8213333333333334,
+              "volume_h24": 0.5145901888501158
+            },
+            "window": "pool data, 1 h and 24 h"
+          },
+          "A5": {
+            "value": 0.10945945945945947,
+            "window": "trade sample: 1200 trades over 238 minutes"
+          },
+          "A6": {
+            "value": 0.5241666666666667,
+            "window": "trade sample: 1200 trades over 238 minutes"
+          },
+          "A7": {
+            "value": {
+              "share": 0.38333333333333336,
+              "sources": [
+                "sample"
+              ],
+              "wallets": 9
+            },
+            "window": "trade sample: 1200 trades over 238 minutes"
+          },
+          "A8": {
+            "value": 0,
+            "window": "trade sample: 1200 trades over 238 minutes"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 1432.7476273148147,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": 64385.52360323513,
+            "from": "composition"
+          },
+          "sample": {
+            "to": "2026-12-08T02:12:43.000Z",
+            "from": "2026-12-07T22:14:54.000Z",
+            "size": 1200,
+            "pages": 4,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": 237.81666666666666
+          },
+          "established": true,
+          "marketDepth": 357304.49740000005,
+          "uniqueTraders24h": 3188
+        },
+        "state": "partial",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "deep",
+        "lines": [
+          {
+            "code": "outside_market",
+            "count": 40,
+            "value": 362.57459831313435
+          }
+        ],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "outside_market_majority",
+            "note": "Wallets that didn't buy on the market hold most of the value: CleanTape can't tell whether those tokens are locked, held by an exchange or free to sell"
+          },
+          {
+            "code": "value_dropped",
+            "note": "4 pools' two sides differed over 10 times, so their smaller side was counted as depth"
+          }
+        ],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 40,
+              "removed": {
+                "burn": 0,
+                "pool": 0
+              },
+              "returned": 40
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 0,
+              "value": 0,
+              "unrealizedPnl": 0
+            },
+            "window": "top holders now"
+          },
+          "E3": {
+            "value": {
+              "count": 40,
+              "value": 106283068.17999999,
+              "shareOfCounted": 1
+            },
+            "window": "top holders now"
+          },
+          "E4": {
+            "value": 0,
+            "window": "top holders now, all pools"
+          },
+          "E5": {
+            "value": 0,
+            "window": "top holders now, all pools"
+          },
+          "E6": {
+            "value": {
+              "ratio": 0,
+              "supply": null
+            },
+            "window": "top holders now, all pools"
+          },
+          "E7": {
+            "value": 0,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": null,
+            "window": "exit pool, last 7 days",
+            "missing": "not tracked for this DEX"
+          },
+          "E9": {
+            "value": 0.9946002711619997,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 293134.3471784241,
+            "pools": 20,
+            "capped": 4,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9"
+      }
+    },
+    {
+      "mint": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+      "token": {
+        "name": "Pump Quantum FEPE",
+        "symbol": "FEPE"
+      },
+      "valueUsd": 80,
+      "share": 0.05228758169934641,
+      "state": "checked",
+      "activity": {
+        "answer": "activity",
+        "label": null,
+        "lines": [],
+        "confidence": "low",
+        "gaps": [
+          {
+            "code": "no_main_pool",
+            "note": "No pool of the token holds anything and traded in the last 24 hours"
+          }
+        ],
+        "signals": {
+          "A1": {
+            "value": null,
+            "window": "pool data, 1 h and 24 h",
+            "missing": "pool data"
+          },
+          "A2": {
+            "value": null,
+            "window": "pool data, 1 h and 24 h",
+            "missing": "pool data"
+          },
+          "A3": {
+            "value": null,
+            "window": "pool data, 24 h",
+            "missing": "depth"
+          },
+          "A4": {
+            "value": null,
+            "window": "pool data, 1 h and 24 h",
+            "missing": "pool data"
+          },
+          "A5": {
+            "value": null,
+            "window": "trade sample: no trades",
+            "missing": "no trades in the sample"
+          },
+          "A6": {
+            "value": null,
+            "window": "trade sample: no trades",
+            "missing": "no trades in the sample"
+          },
+          "A7": {
+            "value": {
+              "share": null,
+              "sources": [
+                "top_traders",
+                "sample"
+              ],
+              "wallets": 0
+            },
+            "window": "top traders: all time; trade sample: no trades"
+          },
+          "A8": {
+            "value": null,
+            "window": "trade sample: no trades",
+            "missing": "no trades in the sample"
+          }
+        },
+        "context": {
+          "age": {
+            "days": 2.242951388888889,
+            "from": "earliest_pool"
+          },
+          "depth": {
+            "usd": null,
+            "from": null
+          },
+          "sample": {
+            "to": null,
+            "from": null,
+            "size": 0,
+            "pages": 0,
+            "dropped": 0,
+            "complete": false,
+            "spanMinutes": null
+          },
+          "established": false,
+          "marketDepth": 8.12502648301995e-7,
+          "uniqueTraders24h": null
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": null
+      },
+      "exit": {
+        "answer": "exit",
+        "label": "thin",
+        "lines": [
+          {
+            "code": "liquidity_removed",
+            "count": 6,
+            "value": 0.9999999999950775
+          }
+        ],
+        "confidence": "high",
+        "gaps": [],
+        "signals": {
+          "E1": {
+            "value": {
+              "counted": 24,
+              "removed": {
+                "burn": 0,
+                "pool": 1
+              },
+              "returned": 25
+            },
+            "window": "top holders now"
+          },
+          "E2": {
+            "value": {
+              "count": 5,
+              "value": null,
+              "unrealizedPnl": null
+            },
+            "window": "top holders now",
+            "missing": "the pool was emptied, so holder values are not prices anyone could sell at"
+          },
+          "E3": {
+            "value": {
+              "count": 19,
+              "value": null,
+              "shareOfCounted": null
+            },
+            "window": "top holders now",
+            "missing": "the pool was emptied, so holder values are not prices anyone could sell at"
+          },
+          "E4": {
+            "value": null,
+            "window": "top holders now, all pools",
+            "missing": "the pool was emptied, so holder values are not prices anyone could sell at"
+          },
+          "E5": {
+            "value": null,
+            "window": "top holders now, all pools",
+            "missing": "the pool was emptied, so holder values are not prices anyone could sell at"
+          },
+          "E6": {
+            "value": null,
+            "window": "top holders now, all pools",
+            "missing": "the pool was emptied, so holder values are not prices anyone could sell at"
+          },
+          "E7": {
+            "value": 1,
+            "window": "exit pool now"
+          },
+          "E8": {
+            "value": {
+              "share": 0.9999999999950775,
+              "events": 6,
+              "removedUsd": 330112.8386937213
+            },
+            "window": "exit pool, last 7 days"
+          },
+          "E9": {
+            "value": 0.012543903662819869,
+            "window": "holders chart, 7 days"
+          }
+        },
+        "context": {
+          "depth": {
+            "usd": 8.267622095099291e-7,
+            "pools": 1,
+            "capped": 0,
+            "estimatedShare": 0
+          }
+        },
+        "state": "complete",
+        "madeAt": "2026-12-08T02:13:30.000Z",
+        "methodologyVersion": "2026-12-09.1",
+        "pool": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu"
+      }
+    },
+    {
+      "mint": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "token": {
+        "name": "Token 9WzD",
+        "symbol": "9WzD"
+      },
+      "valueUsd": 50,
+      "share": 0.032679738562091505,
+      "state": "not_found",
+      "activity": null,
+      "exit": null
+    }
+  ],
+  "state": "complete"
+}

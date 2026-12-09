@@ -7,6 +7,8 @@ import { problem } from './http.js';
 import { checkRoute, MESSAGES } from './routes/check.js';
 import { health } from './routes/health.js';
 import { cronAuthorized, cronSecret, cronTapeRoute, TAPE_MESSAGES, tapeRoute } from './routes/tape.js';
+import { WALLET_MESSAGES, walletRoute } from './routes/wallet.js';
+import { SAMPLE_WALLET } from '../shared/wallet.js';
 import { readSettings, type Settings } from './settings.js';
 
 export interface Deps {
@@ -16,6 +18,10 @@ export interface Deps {
   /** The module for the tape job, with its own daily allowance (CAP_TAPE_CALLS_PER_DAY). */
   tapeCg?: (db: Db, settings: Settings) => CoingeckoModule;
   cronSecret?: () => string | undefined;
+  /** The sample wallet's address (shared/wallet.ts); tests set their own. */
+  sampleWallet?: string | null;
+  /** Tests only: the wallet check's time to start new tokens. */
+  walletBudgetMs?: number;
   now?: () => Date;
 }
 
@@ -64,6 +70,21 @@ export async function route(request: Request, deps: Deps = live): Promise<Respon
     const settings = (deps.settings ?? live.settings!)();
     const makeCg = deps.tapeCg ?? live.tapeCg!;
     return cronTapeRoute(request, { db, settings, cg: () => makeCg(db, settings), now: deps.now ?? live.now!, secret });
+  }
+
+  if (path === '/api/wallet') {
+    const db = deps.db();
+    if (!db) return problem(503, 'unavailable', WALLET_MESSAGES.unavailable);
+    const settings = (deps.settings ?? live.settings!)();
+    const makeCg = deps.cg ?? live.cg!;
+    return walletRoute(request, {
+      db,
+      settings,
+      cg: () => makeCg(db, settings),
+      now: deps.now ?? live.now!,
+      sampleWallet: deps.sampleWallet === undefined ? SAMPLE_WALLET : deps.sampleWallet,
+      budgetMs: deps.walletBudgetMs,
+    });
   }
 
   const tape = TAPE_PATH.exec(path);
