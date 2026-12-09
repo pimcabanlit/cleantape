@@ -112,8 +112,10 @@ export function missingInputs(inputs: Record<string, CgResult<unknown> | null | 
   for (const [name, r] of Object.entries(inputs)) {
     if (!r || handled.has(name)) continue;
     const status = r.status;
+    const timedOut = r.timedOut === true;
     if (usable(r)) continue;
-    gaps.push({ code: 'input_missing', note: `${INPUT_NAMES[name] ?? name} ${WHY[status] ?? 'was missing'}` });
+    const why = timedOut ? "wasn't back within the time a check may take" : (WHY[status] ?? 'was missing');
+    gaps.push({ code: 'input_missing', note: `${INPUT_NAMES[name] ?? name} ${why}` });
   }
   return gaps;
 }

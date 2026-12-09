@@ -70,6 +70,8 @@ export const checks = pgTable(
     signals: jsonb('signals').notNull().default(sql`'{}'::jsonb`),
     evidence: jsonb('evidence').notNull().default(sql`'[]'::jsonb`),
     coverage: jsonb('coverage').notNull().default(sql`'{}'::jsonb`),
+    gaps: jsonb('gaps').notNull().default(sql`'[]'::jsonb`),
+    context: jsonb('context').notNull().default(sql`'{}'::jsonb`),
     methodologyVersion: text('methodology_version').notNull(),
     state: text('state').notNull(),
   },
