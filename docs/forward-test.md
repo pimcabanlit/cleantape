@@ -78,6 +78,20 @@ files and the grading script linked.
 - The grade reads one pool's price. A token that moved its trading to another pool is graded on the pool
   the tape read, and that is said next to it.
 
+## How it is graded
+
+- `shared/forward-test.ts` holds the rules above as code: the window, one token's grade, Spearman's
+  correlation, the shuffled p-value, Fisher's test and the result. `test/forward-grade.test.ts` checks
+  each on hand-made numbers.
+- Each counted token's candles are recorded as CoinGecko returned them in
+  `forward-test/ohlcv/<day>/<mint>.json`, once its 72 hours have passed.
+- `npx tsx scripts/forward-result.ts` computes `forward-test/result.json` from the locks and the
+  recordings, and `test/forward-result.test.ts` fails while the two differ. The pages show that file.
+
 ## Changes
 
-None yet.
+- **Dec 9, before any grade:** the candles are read through the claude.ai CoinGecko connector, on the same
+  API and plan as `server/coingecko.ts`, and recorded as received, instead of through the module. The
+  module runs only where the key is (Vercel, or Pim's machine), and reading through it would mean a
+  production route or a run on Pim's machine for each day. The request is the one described under "The
+  outcome".

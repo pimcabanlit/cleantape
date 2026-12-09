@@ -1,0 +1,39 @@
+{
+  "days": [],
+  "graded": 0,
+  "left": [],
+  "primary": {
+    "n": 0,
+    "rho": null,
+    "p": null,
+    "supported": false
+  },
+  "secondary": {
+    "thin": {
+      "n": 0,
+      "collapsed": 0
+    },
+    "others": {
+      "n": 0,
+      "collapsed": 0
+    },
+    "p": null
+  },
+  "activity": [],
+  "daysGraded": [],
+  "daysWaiting": [
+    {
+      "day": "2026-12-09",
+      "why": "not_graded"
+    },
+    {
+      "day": "2026-12-10",
+      "why": "not_locked"
+    },
+    {
+      "day": "2026-12-11",
+      "why": "not_locked"
+    }
+  ],
+  "calls": []
+}
