@@ -13,7 +13,7 @@ const LOCKS: Record<string, string> = {
 const doc = readFileSync(join('docs', 'forward-test.md'), 'utf8');
 
 describe('the forward test locks', () => {
-  const files = readdirSync(DIR).filter((f) => f.endsWith('.json'));
+  const files = readdirSync(DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
 
   it('pins every lock file, here and in the doc', () => {
     expect(files.sort()).toEqual(Object.keys(LOCKS).sort());
