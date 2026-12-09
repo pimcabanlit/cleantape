@@ -230,7 +230,7 @@ token, if there is one.
 | --- | --- | --- |
 | Per-visitor checks, `CAP_CHECKS_PER_VISITOR_PER_DAY` | `usage_counters` `check:visitor:<id>`, claimed before the first call (one per answer), given back when the token isn't found or its pools can't be read | "You've used today's live checks. Tokens on Today's tape and tokens checked recently still open. Try again tomorrow." |
 | Site-wide checks, `CAP_CHECKS_PER_DAY` | `check:all` | "Today's live checks are used up across the site. Tokens on Today's tape and tokens checked recently still open." |
-| Wallet checks, `CAP_WALLETS_PER_VISITOR_PER_DAY` | `wallet:visitor:<id>` | "You've used today's wallet checks. Try again tomorrow, or open the sample wallet." |
+| Wallet checks, `CAP_WALLETS_PER_VISITOR_PER_DAY` | `wallet:visitor:<id>`, claimed before the holdings are read; not for the sample wallet; given back when the holdings can't be read or were already cached (a check finished within `CACHE_WALLET_MINUTES`). Each new answer it makes claims one of `check:all` | "You've used today's wallet checks. Try again tomorrow, or open the sample wallet." |
 | Per minute, `CG_CALLS_PER_MINUTE_MAX` | `cg_usage` minute row | "CleanTape is busy. Try again in a minute." |
 | Per month, `CG_CALLS_PER_MONTH_STOP` | `cg_usage` month row and `/key` | "Live checks are paused for the rest of the month to keep the site up. Stored checks and tapes still open." |
 | `CHECKS_ON=false` | Setting | "Live checks are paused. Stored checks and tapes still open." |

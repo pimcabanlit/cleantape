@@ -36,7 +36,7 @@ flowchart LR
   subgraph Vercel["Vercel (Hobby)"]
     API_CHECK["/api/check/:mint<br/>activity · exit"]
     API_TAPE["/api/tape/:date"]
-    API_WALLET["/api/wallet/:address"]
+    API_WALLET["POST /api/wallet"]
     API_CARD["/api/card/...<br/>(share images)"]
     CRON["/api/cron/tape<br/>(once a day)"]
     CHECKS["checks<br/>(pure functions)"]
@@ -116,14 +116,23 @@ answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the
 1. The visitor pastes an address or connects a wallet read-only (`@solana/kit-plugin-wallet` with
    `@solana/react`, which only hands over the public address; spike 8). Nothing is signed, and no Solana
    RPC is called.
-2. `GET /api/wallet/:address` checks the address's shape, claims one wallet check from the visitor's cap,
-   and reads the wallet's balances through the module (top 50 holdings by value, with each token's pool
-   liquidity).
-3. It runs the token check on the `WALLET_TOKENS_MAX` largest holdings that have a pool, from stored
-   checks where fresh, and returns the share of the wallet's value in tokens whose activity is "mostly a
-   few wallets" or whose exit is "thin", with each token's answers linked.
-4. The address is not stored with the result. The balances response sits in the cache under a SHA-256 of
-   the address for its cache time and is then deleted (Privacy, below).
+2. `POST /api/wallet` takes `{"address": "…"}` as JSON. The address travels in the body, never in a URL,
+   so it stays out of request logs and browser history (changed from `GET /api/wallet/:address` on Dec 9,
+   when it was built). The route checks the request's and the address's shape before any call or claim,
+   then claims one wallet check from the visitor's cap. The sample wallet doesn't count, and a check whose
+   holdings were already in the cache gives its claim back, so "Check again" finishes a check cut short
+   without counting twice.
+3. It reads the wallet's balances through the module (the 100 largest Solana holdings by value, each with
+   its token's reserve in pools). SOL, wrapped SOL, USDC and USDT are counted but not checked; a token with
+   less than `T_mainpool_depth` in pools is left out, because its price can't be trusted (spike 11).
+4. It runs the token check on the `WALLET_TOKENS_MAX` largest remaining holdings, `CG_CONCURRENCY` at a
+   time, from stored checks where fresh, each new answer claiming one of the site's daily checks
+   (`check:all`) and stored with source `wallet`. It starts no token after `WALLET_BUDGET_MS` and cuts calls
+   in flight `WALLET_IN_FLIGHT_MS` later; a token not reached is named, with why. It returns the share of
+   the counted value in tokens whose activity is "mostly a few wallets" and whose exit is "thin", with each
+   token's answers linked.
+5. The address is not stored with the result, logged or returned. The balances response sits in the cache
+   under a SHA-256 of the address for its cache time and is then deleted (Privacy, below).
 
 ## Components
 
@@ -145,7 +154,7 @@ answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the
 | `/` | Today's tape, with search on top | `/api/tape/latest` |
 | `/tape/:date` | A past day's tape | `/api/tape/:date` |
 | `/token/:mint` | A token check | `/api/check/:mint/activity`, `/api/check/:mint/exit` |
-| `/wallet` | The wallet check (paste or connect, or the sample wallet) | `/api/wallet/:address` |
+| `/wallet` | The wallet check (paste or connect, or the sample wallet) | `POST /api/wallet` |
 | `/method` | The methodology and the validation results | Static, built from the docs |
 | anything else | Not found | — |
 

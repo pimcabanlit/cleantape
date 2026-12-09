@@ -217,6 +217,12 @@ underneath. At 375px the nav wraps under the mark.
 - The result: two area-true circles filled to the share of the wallet's value in tokens with
   concentrated trading and in tokens with a thin exit, then the tokens checked, each with its two pills.
 - The privacy note under the result, saying what is kept and for how long.
+- Built Dec 9: the result is a card titled with the finding ("5% of this wallet sits in tokens with a
+  thin exit"), the two circles (a dashed coral ring for the whole counted value, a filled coral circle
+  resting on its base for the share), then the line of what was counted and left out, an amber note when
+  the check stopped short (with "Check again" when time ran out), and the tokens as the tape's rows with
+  the holding's value in place of the trading figure. The sample wallet button is hidden until it is
+  chosen.
 
 ### Method (`/method`)
 

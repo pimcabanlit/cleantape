@@ -4,6 +4,7 @@
 // kept out of the answer, the cache and the logs, the request's shape refused before any call, the
 // visitor's wallet checks (the sample wallet and a re-read within the cache time not counted), the time
 // limit, the site's daily checks, the pauses, CoinGecko down, and a token CoinGecko doesn't know.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { REFUSAL_MESSAGE } from '../server/caps';
@@ -293,5 +294,20 @@ describe('POST /api/wallet', () => {
     const res = await route(post({ address: WALLET }), { ...deps().d, db: () => undefined });
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ error: 'unavailable', message: WALLET_MESSAGES.unavailable });
+  });
+
+  it('keeps the page’s views of the made-up wallet (WRITE_VIEW_FIXTURES=1 writes them)', async () => {
+    // The page's tests and screenshots read these: a wallet not reached in time, then finished.
+    const write = (name: string, body: unknown) => {
+      const file = new URL(`./fixtures/views/${name}.json`, import.meta.url);
+      if (process.env.WRITE_VIEW_FIXTURES === '1') {
+        mkdirSync(new URL('./fixtures/views/', import.meta.url), { recursive: true });
+        writeFileSync(file, `${JSON.stringify(body, null, 2)}\n`);
+      }
+      expect(JSON.parse(readFileSync(file, 'utf8')), name).toEqual(body);
+    };
+    write('wallet-partial', await (await route(post({ address: WALLET }), deps({ settings: { capChecksPerDay: 2 } }).d)).json());
+    await emptyTables(t.client);
+    write('wallet-done', await (await route(post({ address: WALLET }), deps().d)).json());
   });
 });

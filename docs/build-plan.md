@@ -357,6 +357,13 @@ The rules for every phase:
    not stored beyond the cache time, and the page says so.
    Done when: the sample wallet's check works on a preview, a connect asks for no signature, an invalid
    address is refused before any call, and the privacy note matches what is stored.
+   Status (Dec 9, evening): **in code** (`server/wallet.ts`, `server/routes/wallet.ts`,
+   `src/pages/WalletPage.tsx`, `src/wallet/`). `POST /api/wallet` takes the address in a JSON body, so it
+   is never in a URL or a log; a bad address is refused before any call or claim (tested); the connect is
+   spike 8's, with no signer and no RPC (tested); the privacy note says what `cg_cache` keeps (a hash, 10
+   minutes). `test/wallet-check.test.ts` checks a made-up wallet holding seven validation tokens, and the
+   page was checked in Chromium at 375px and 1280px. What is left of "Done when": the sample wallet, still
+   Pim's to choose (Open decisions 1, by Dec 11; its button stays hidden until then), checked on a preview.
 4. **Sharing.** A share link per token check and per day's tape, with a social card image (the two
    answers, the date and "Data by Coingecko API") so it unfurls on X and in chats.
    Done when: a token check's link shows its card in a link-preview checker, with the attribution, and
