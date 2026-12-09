@@ -345,6 +345,11 @@ The rules for every phase:
    (`test/fixtures/views/tape-*.json`). Checked in Chromium at 375px and 1280px against it: one h1, no
    sideways scroll, no console error. What is left of "Done when" is the job run by hand on a preview,
    which needs `COINGECKO_API_KEY`, `DATABASE_URL` and `CRON_SECRET` on Vercel (Pim's go-ahead).
+   Status (Dec 9, evening): **done on production.** With the key and the cron secret set and production
+   redeployed, the job run once by hand from Vercel's Cron Jobs page made the day's tape: 19 trending
+   tokens, all checked, in 17 seconds ([setup.md](setup.md)). Follow-up: Vercel now marks Cron Jobs
+   "Legacy" in favour of Schedules; check before Dec 15 whether Schedules keep Hobby's once-a-day limit
+   and the bearer secret, and move only if the crons stop being supported.
 3. **The wallet check.** Paste a Solana address, or connect a wallet read-only (spike 8), and CleanTape
    reads its holdings from Coingecko's wallet balances and runs the token check on each one it can (up
    to a cap, cached), then says how much of the wallet's value sits in tokens whose activity is
