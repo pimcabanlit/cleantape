@@ -19,11 +19,14 @@ import {
 import {
   capEvidence,
   confidenceFrom,
+  coverageOf,
   isStale,
+  missingInputs,
   num,
   ratio,
   usable,
   type Confidence,
+  type Coverage,
   type Evidence,
   type Gap,
   type Line,
@@ -122,6 +125,8 @@ export interface ActivityAnswer {
   sample: Omit<Sample, 'trades'> & { size: number };
   signals: ActivitySignals;
   evidence: Evidence[];
+  /** What each input was: status, freshness, fetch time, cache key, and the trade sample's pages. */
+  coverage: Coverage;
 }
 
 // ---------------------------------------------------------------------------------------------- sample
@@ -355,9 +360,12 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
   const uniqueTraders24h = num(attrs(pool).transactions?.h24?.unique_traders);
 
   // Gaps (methodology, Confidence: the activity column).
-  if (!main || !pool) gaps.push({ code: 'no_main_pool', note: 'No pool with enough depth to read' });
-  if (pool && sample.trades.length === 0) gaps.push({ code: 'no_trades', note: 'No trades in the sample window' });
-  else if (pool && (sample.trades.length < T_sample_min || (sample.spanMinutes ?? 0) < T_span))
+  // A failed read of the pools or the main pool is named by missingInputs, below, not as "no pool".
+  if (usable(input.tokenPools) && !main) gaps.push({ code: 'no_main_pool', note: 'No pool of the token holds anything and traded in the last 24 hours' });
+  // "No trades" only when the sample was read and held none; a failed read is named by missingInputs.
+  const sampleRead = usable(input.trades);
+  if (pool && sampleRead && sample.trades.length === 0) gaps.push({ code: 'no_trades', note: 'No trades in the sample window' });
+  else if (pool && sampleRead && (sample.trades.length < T_sample_min || (sample.spanMinutes ?? 0) < T_span))
     gaps.push({ code: 'short_sample', note: `${window}, under ${T_sample_min} trades or ${T_span} minutes` });
   if (!usable(input.topTraders) || input.topTraders.data.length === 0)
     gaps.push({ code: 'top_traders_missing', note: 'Top traders not covered for this token' });
@@ -366,7 +374,9 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
   if (main && main.volumeShare !== null && main.volumeShare < 0.5)
     gaps.push({ code: 'main_pool_minor', note: "The main pool holds under half the token's 24-hour volume" });
   if (sample.dropped > 0) gaps.push({ code: 'value_dropped', note: `${sample.dropped} trades dropped by a sanity limit` });
-  if ([input.tokenPools, input.pool, input.trades, input.topTraders].some(isStale))
+  const inputs = { tokenPools: input.tokenPools, tokenInfo: input.tokenInfo, pool: input.pool, trades: input.trades, topTraders: input.topTraders };
+  gaps.push(...missingInputs(inputs, new Set(['topTraders'])));
+  if (Object.values(inputs).some(isStale))
     gaps.push({ code: 'stale', note: 'CoinGecko was unreachable; older data used' });
 
   // Rules, first match wins (methodology, The activity answer: Rules).
@@ -384,7 +394,7 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
     label = 'spread';
   else label = 'mixed';
 
-  if (pool && sample.trades.length === 0) lines.push({ code: 'no_trades' });
+  if (pool && sampleRead && sample.trades.length === 0) lines.push({ code: 'no_trades' });
   if (micro !== null && micro >= T_micro_share) lines.push({ code: 'micro_trades', value: micro });
   if (established && setAside.length > 0 && rtShare !== null) lines.push({ code: 'market_makers', value: rtShare, count: rt.wallets.size });
   if (!established && A3.value !== null && A3.value >= T_turnover) lines.push({ code: 'turnover', value: A3.value });
@@ -421,5 +431,6 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
     sample: { ...sampleSummary, size: sample.trades.length },
     signals,
     evidence: capEvidence(evidence),
+    coverage: coverageOf(inputs),
   };
 }

@@ -286,6 +286,11 @@ The rules for every phase:
    with each gap by rules in `methodology.md`; a gap is never filled with a guess.
    Done when: tests drop each input in turn and see the confidence and the sentence change, and no
    answer is shown at full confidence with an input missing.
+   Status (Dec 8): **done in code.** Both answers carry `coverage` (each input's status, freshness, fetch
+   time, cache key and pages) and name every input that failed, came back empty or was refused in a gap
+   whose sentence says which and why (methodology, Changes, 12). Tests drop each input of each answer in
+   turn, as an error and as an empty Beta answer, and see the confidence leave high and a new sentence;
+   liquidity events "not tracked for this DEX" stay a fact, not a gap, as the methodology says.
 4. **Score the validation set.** Run both checks over the recorded validation set and write the results
    next to the expectations in `validation.md`: right, wrong or unclear, with why. Thresholds are set
    here, once, and published.

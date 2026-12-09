@@ -3,7 +3,7 @@
 // addresses and labels are CoinGecko's, untrusted: they are compared and passed through, never read.
 import type { CgResult, HoldersChart, LiquidityEvent, Paged, Pool, Pools, TokenPools, TopHolder } from '../coingecko.js';
 import { T_deep, T_deep_one, T_empty, T_event_sanity, T_mainpool_depth, T_pulled, T_thin } from '../thresholds.js';
-import { capEvidence, confidenceFrom, isStale, num, ratio, usable, type Confidence, type Evidence, type Gap, type Line, type Signal } from './common.js';
+import { capEvidence, confidenceFrom, coverageOf, isStale, missingInputs, num, ratio, usable, type Confidence, type Coverage, type Evidence, type Gap, type Line, type Signal } from './common.js';
 import { depthOf, pickMainPool } from './market.js';
 
 /** Each signal's name and formula, word for word as methodology.md's table has them (a test compares). */
@@ -93,6 +93,8 @@ export interface ExitAnswer {
   depth: { usd: number | null; estimatedShare: number | null; pools: number };
   signals: ExitSignals;
   evidence: Evidence[];
+  /** What each input was: status, freshness, fetch time, cache key, and the removals' pages. */
+  coverage: Coverage;
 }
 
 // ---------------------------------------------------------------------------------------------- inputs
@@ -262,7 +264,7 @@ export function exitAnswer(input: ExitInput): ExitAnswer {
 
   // Gaps (methodology, Confidence: the exit column).
   const holdersShort = holdersIn.length < 20;
-  if (!exitPool) gaps.push({ code: 'no_main_pool', note: 'The token has no pool' });
+  if (usable(input.tokenPools) && !exitPool) gaps.push({ code: 'no_main_pool', note: 'The token has no pool' });
   if (holdersShort) gaps.push({ code: 'holders_missing', note: `${holdersIn.length} top holders returned, under 20` });
   const outsideMajority = !meaningless && countedValue > 0 && outsideValue / countedValue > 0.5;
   if (outsideMajority)
@@ -274,7 +276,10 @@ export function exitAnswer(input: ExitInput): ExitAnswer {
     gaps.push({ code: 'depth_estimated', note: "Most of the pools' depth is estimated from half their reserve" });
   if (dropped + suspect > 0)
     gaps.push({ code: 'value_dropped', note: `${dropped + suspect} removal values looked wrong and were left out (the other side's value was used where it was sane)` });
-  if ([input.tokenPools, input.pools, input.pool, input.topHolders, input.removals].some(isStale))
+  const inputs = { tokenPools: input.tokenPools, pools: input.pools, pool: input.pool, topHolders: input.topHolders, holdersChart: input.holdersChart, removals: input.removals };
+  // Top holders have their own gap; liquidity events not tracked for the DEX are not a gap (methodology, E8).
+  gaps.push(...missingInputs(inputs, new Set(['topHolders', ...(input.removals?.status === 'not_tracked' ? ['removals'] : [])])));
+  if (Object.values(inputs).some(isStale))
     gaps.push({ code: 'stale', note: 'CoinGecko was unreachable; older data used' });
 
   // Rules, first match wins (methodology, The exit answer: Rules).
@@ -310,5 +315,5 @@ export function exitAnswer(input: ExitInput): ExitAnswer {
   }
 
   const confidence: Confidence = label === null || holdersShort || outsideMajority ? 'low' : confidenceFrom(gaps);
-  return { answer: 'exit', mint, exitPool, label, lines, confidence, gaps, depth, signals, evidence: capEvidence(evidence) };
+  return { answer: 'exit', mint, exitPool, label, lines, confidence, gaps, depth, signals, evidence: capEvidence(evidence), coverage: coverageOf(inputs) };
 }

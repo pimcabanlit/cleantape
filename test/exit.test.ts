@@ -275,6 +275,40 @@ describe('the exit answer', () => {
   });
 });
 
+// --------------------------------------------------------------------------------------- coverage
+
+describe('confidence and coverage', () => {
+  const inputs = ['tokenPools', 'pools', 'pool', 'topHolders', 'holdersChart', 'removals'] as const;
+
+  it('starts from an answer at high confidence with every input read', () => {
+    const a = exitAnswer(input());
+    expect(a.confidence).toBe('high');
+    expect(Object.keys(a.coverage)).toEqual([...inputs]);
+    expect(Object.values(a.coverage).every((c) => c.status === 'ok')).toBe(true);
+  });
+
+  for (const name of inputs) {
+    for (const status of ['error', 'missing'] as const) {
+      it(`drops below high and says why when ${name} is ${status}`, () => {
+        const base = exitAnswer(input());
+        const a = exitAnswer(input({ [name]: failed(status) }));
+        expect(a.confidence).not.toBe('high');
+        expect(a.coverage[name]!.status).toBe(status);
+        expect(a.gaps.length).toBeGreaterThan(base.gaps.length);
+        if (name === 'topHolders') expect(a.gaps.map((g) => g.code)).toContain('holders_missing');
+        else expect(a.gaps.map((g) => g.note).join(' | ')).toMatch(new RegExp(status === 'missing' ? 'came back empty' : 'failed'));
+      });
+    }
+  }
+
+  it('says liquidity events are not tracked for the DEX without lowering confidence (methodology, E8)', () => {
+    const a = exitAnswer(input({ removals: failed('not_tracked') }));
+    expect(a.coverage.removals!.status).toBe('not_tracked');
+    expect(a.signals.E8.missing).toBe('not tracked for this DEX');
+    expect(a.confidence).toBe('high');
+  });
+});
+
 // --------------------------------------------------------------------------------------- recordings
 
 describe('the validation recordings', () => {

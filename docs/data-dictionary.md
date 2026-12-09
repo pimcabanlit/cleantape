@@ -98,7 +98,7 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `confidence` | `text` | `high`, `medium`, `low` |
 | `signals` | `jsonb` | Each signal by its methodology number (`A1` … `E9`): value, window, and `null` with a reason when missing |
 | `evidence` | `jsonb` | Up to `EVIDENCE_MAX` links: `{ kind: 'trade' \| 'wallet' \| 'pool' \| 'event' \| 'holder', address or tx_hash, value_usd, note }` |
-| `coverage` | `jsonb` | What was read and what was missing: each input's status, fetch time and cache key; the sample's span and size |
+| `coverage` | `jsonb` | What was read and what was missing: each input by name with its status (the module's, or `not_fetched` when there was no pool to fetch it for), freshness, fetch time and cache key, and a paged input's pages; the activity answer's sample span and size are in `signals` and its `sample` |
 | `methodology_version` | `text` | From `server/thresholds.ts`; a check of another version is never served as fresh |
 | `state` | `text` | `complete`, `partial` (cut short by `ROUTE_BUDGET_MS` or a missing input), `refused` (a cap; no row is stored for a refusal, the state is only returned) |
 

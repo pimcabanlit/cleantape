@@ -42,8 +42,80 @@ export interface Gap {
     | 'no_trades'
     | 'holders_missing'
     | 'outside_market_majority'
-    | 'depth_estimated';
+    | 'depth_estimated'
+    | 'input_missing';
   note: string;
+}
+
+/** One input as the answer read it (data dictionary, `checks.coverage`). */
+export interface InputCoverage {
+  /** The module's status, or `not_fetched` when an earlier input made the call pointless (no pool). */
+  status: CgResult<unknown>['status'] | 'not_fetched';
+  freshness: CgResult<unknown>['freshness'];
+  fetchedAt: string | null;
+  cacheKey: string | null;
+  /** Paged inputs: the pages read, each with its cache key. */
+  pages?: { cacheKey: string; freshness: CgResult<unknown>['freshness']; fetchedAt: string | null }[];
+}
+
+export type Coverage = Record<string, InputCoverage>;
+
+/** What each input was: its status, freshness, fetch time and cache key, and a paged input's pages. */
+export function coverageOf(inputs: Record<string, CgResult<unknown> | null | undefined>): Coverage {
+  const out: Coverage = {};
+  for (const [name, r] of Object.entries(inputs)) {
+    if (!r) {
+      out[name] = { status: 'not_fetched', freshness: null, fetchedAt: null, cacheKey: null };
+      continue;
+    }
+    const parts = (r.data as { parts?: { cacheKey: string; freshness: CgResult<unknown>['freshness']; fetchedAt: Date | null }[] } | null)?.parts;
+    out[name] = {
+      status: r.status,
+      freshness: r.freshness,
+      fetchedAt: r.fetchedAt ? r.fetchedAt.toISOString() : null,
+      cacheKey: r.cacheKey,
+      ...(parts ? { pages: parts.map((p) => ({ cacheKey: p.cacheKey, freshness: p.freshness, fetchedAt: p.fetchedAt ? p.fetchedAt.toISOString() : null })) } : {}),
+    };
+  }
+  return out;
+}
+
+/** Plain names for the inputs, for the sentences a gap carries. */
+export const INPUT_NAMES: Record<string, string> = {
+  tokenPools: "the token's pools",
+  tokenInfo: 'token info',
+  pool: "the main pool's data",
+  trades: 'the trade sample',
+  topTraders: 'top traders',
+  pools: "every pool's data",
+  topHolders: 'top holders',
+  holdersChart: 'the holders chart',
+  removals: 'liquidity events',
+};
+
+const WHY: Partial<Record<CgResult<unknown>['status'], string>> = {
+  missing: 'came back empty',
+  not_found: 'was not found',
+  not_tracked: 'is not tracked for this DEX',
+  rate_limited: 'was refused because CoinGecko was busy',
+  refused: 'was refused by a CleanTape limit',
+  error: 'failed',
+};
+
+/**
+ * One gap for each input that was fetched and didn't answer, unless the input is listed in `handled`
+ * (another gap already names it, or the methodology says its absence is not a gap). An input that was
+ * not fetched (no pool to fetch it for) is named by the gap that explains why.
+ */
+export function missingInputs(inputs: Record<string, CgResult<unknown> | null | undefined>, handled: ReadonlySet<string> = new Set()): Gap[] {
+  const gaps: Gap[] = [];
+  for (const [name, r] of Object.entries(inputs)) {
+    if (!r || handled.has(name)) continue;
+    const status = r.status;
+    if (usable(r)) continue;
+    gaps.push({ code: 'input_missing', note: `${INPUT_NAMES[name] ?? name} ${WHY[status] ?? 'was missing'}` });
+  }
+  return gaps;
 }
 
 const STEPS: Confidence[] = ['high', 'medium', 'low'];
