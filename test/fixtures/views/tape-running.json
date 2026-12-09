@@ -1,0 +1,163 @@
+{
+  "day": "2026-12-08",
+  "state": "running",
+  "startedAt": "2026-12-08T02:13:30.000Z",
+  "finishedAt": null,
+  "entries": 10,
+  "checked": 0,
+  "days": [
+    "2026-12-08"
+  ],
+  "rows": [
+    {
+      "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "rank": 1,
+      "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "dex": "Raydium",
+      "volume24hUsd": 483729.527668686,
+      "trades24h": 8407,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "rank": 2,
+      "pool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "dex": "Orca",
+      "volume24hUsd": 443500.950699492,
+      "trades24h": 16053,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "ECCnNemjboxjtztfA938sjXNuWPfVdezFHXKpj4c6NxN",
+      "rank": 3,
+      "pool": "DfYJZYPasr69PnqWNm8kgi7cGeDeMa9c2d55eyyMgcSu",
+      "dex": "PumpSwap",
+      "volume24hUsd": 0,
+      "trades24h": 0,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "rank": 4,
+      "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+      "dex": "Orca",
+      "volume24hUsd": 1919356.17983091,
+      "trades24h": 15857,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+      "rank": 5,
+      "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+      "dex": "PumpSwap",
+      "volume24hUsd": 96.0988371067,
+      "trades24h": 16,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
+      "rank": 6,
+      "pool": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+      "dex": "PumpSwap",
+      "volume24hUsd": 9892.8557008665,
+      "trades24h": 9915,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+      "rank": 7,
+      "pool": "3rP8heLXf36vchrjP6tfcA6nNZuMUQ6oeJfGcoKVToMf",
+      "dex": "PumpSwap",
+      "volume24hUsd": 0,
+      "trades24h": 0,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG",
+      "rank": 8,
+      "pool": "52z5TwdnoNEtVDfR8Rs3UH5Dvo7aN5VQ9JXofKhaZiAU",
+      "dex": "PumpSwap",
+      "volume24hUsd": 0,
+      "trades24h": 0,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "12YJScsp8f93i74JGcFDQgevxtFCHKt7BtkChndeQxNA",
+      "rank": 9,
+      "pool": "6s8miQEr2nkvkJYvEygVbzAzYYqixFDicz7Lqn1SQKp6",
+      "dex": "PumpSwap",
+      "volume24hUsd": 0,
+      "trades24h": 0,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    },
+    {
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "rank": 10,
+      "pool": "3sjNoCnkkhWPVXYGDtem8rCciHSGc9jSFZuUAzKbvRVp",
+      "dex": "Raydium",
+      "volume24hUsd": 585891.813639778,
+      "trades24h": 9435,
+      "state": "pending",
+      "token": {
+        "name": null,
+        "symbol": null
+      },
+      "activity": null,
+      "exit": null
+    }
+  ]
+}

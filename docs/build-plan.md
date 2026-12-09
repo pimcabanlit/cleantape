@@ -340,6 +340,11 @@ The rules for every phase:
    `vercel.json` schedules it at 00:00 and 01:00 UTC. `test/tape.test.ts` runs it on seven validation
    recordings served as one trending list: 6 tokens checked in about 62 calls (the recordings' tokens,
    less SOL/USDC, which has no token for the tape), the same answers a token check gives.
+   Status (Dec 9, later): **the page is in code** (`src/pages/TapePage.tsx`, `src/components/tape/`,
+   `src/tape/`), written from a tape the route returns for all eleven validation recordings
+   (`test/fixtures/views/tape-*.json`). Checked in Chromium at 375px and 1280px against it: one h1, no
+   sideways scroll, no console error. What is left of "Done when" is the job run by hand on a preview,
+   which needs `COINGECKO_API_KEY`, `DATABASE_URL` and `CRON_SECRET` on Vercel (Pim's go-ahead).
 3. **The wallet check.** Paste a Solana address, or connect a wallet read-only (spike 8), and CleanTape
    reads its holdings from Coingecko's wallet balances and runs the token check on each one it can (up
    to a cap, cached), then says how much of the wallet's value sits in tokens whose activity is
