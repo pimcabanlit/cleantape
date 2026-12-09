@@ -3,7 +3,7 @@
 // found skipped), one run per hour, the retry resuming and leaving the rest partial, the job's own call
 // allowance, a trending failure, the switch, a fresh stored answer reused, the housekeeping, the reads
 // ranked by concentration, and the routes (the cron secret, the dates, the CDN cache headers).
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCoingecko, type TrendingPools } from '../server/coingecko';
@@ -18,7 +18,7 @@ import { runAnswer } from '../server/store';
 import { QUOTE_MINTS, rankRows, readTape, runTape, tapeEntriesFrom, type TapeDeps } from '../server/tape';
 import type { TapeAnswer, TapeRow } from '../shared/tape';
 import { emptyTables, testDb } from './db';
-import { readRecording, recordedFetch, trendingFrom } from './recorded';
+import { readRecording, recordedFetch, recordingFolders, trendingFrom } from './recorded';
 
 let t: Awaited<ReturnType<typeof testDb>>;
 beforeAll(async () => {
@@ -379,6 +379,38 @@ describe('the routes', () => {
     expect(past.status).toBe(200);
     expect(past.headers.get('cache-control')).toBe(TAPE_CACHE.past);
     expect((await route(get('/api/tape/latest'), nextDay)).headers.get('cache-control')).toBe(TAPE_CACHE.current);
+  });
+
+  it('keeps the page’s views of a tape made from every validation recording (WRITE_VIEW_FIXTURES=1 writes them)', async () => {
+    // Every recording, in folder order, as one trending list: the drained pools give rows with no
+    // activity label and thin exits beside the live tokens. The page's tests and screenshots read these.
+    const all = recordingFolders();
+    const settings = DEFAULTS;
+    const cg = () =>
+      createCoingecko({
+        db: t.db,
+        settings,
+        apiKey: 'test-key-not-real',
+        now: () => AT,
+        fetch: recordedFetch(all, () => ({ status: 200, body: trendingFrom(all) })),
+        allowance: { key: 'tape', cap: settings.capTapeCallsPerDay },
+      });
+    const write = (name: string, body: unknown) => {
+      const file = new URL(`./fixtures/views/${name}.json`, import.meta.url);
+      if (process.env.WRITE_VIEW_FIXTURES === '1') {
+        mkdirSync(new URL('./fixtures/views/', import.meta.url), { recursive: true });
+        writeFileSync(file, `${JSON.stringify(body, null, 2)}\n`);
+      }
+      expect(JSON.parse(readFileSync(file, 'utf8')), name).toEqual(body);
+    };
+
+    await runTape({ db: t.db, settings, cg, now: () => AT, budgetMs: 0 });
+    write('tape-running', await (await route(get('/api/tape/latest'), deps())).json());
+
+    await runTape({ db: t.db, settings, cg, now: () => new Date('2026-12-08T03:10:00Z') });
+    const done = await (await route(get('/api/tape/latest'), deps())).json();
+    expect(done.state).toBe('done');
+    write('tape-done', done);
   });
 
   it('refuses a date that isn’t a real day, or is after today, and says when there is no tape', async () => {
