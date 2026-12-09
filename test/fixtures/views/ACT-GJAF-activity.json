@@ -1,0 +1,281 @@
+{
+  "answer": "activity",
+  "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+  "madeAt": "2026-12-08T02:12:53.215Z",
+  "state": "complete",
+  "token": {
+    "name": "Act I : The AI Prophecy",
+    "symbol": "ACT"
+  },
+  "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+  "label": "mixed",
+  "lines": [
+    {
+      "code": "market_makers",
+      "count": 3,
+      "value": 0.9066666666666666
+    }
+  ],
+  "confidence": "high",
+  "gaps": [],
+  "signals": {
+    "A1": {
+      "value": {
+        "h1": 17.2,
+        "h24": 42.035
+      },
+      "window": "pool data, 1 h and 24 h"
+    },
+    "A2": {
+      "value": {
+        "h1": 27.50650092909477,
+        "h24": 57.53889944911217
+      },
+      "window": "pool data, 1 h and 24 h"
+    },
+    "A3": {
+      "value": 0.8654062092636294,
+      "window": "pool data, 24 h"
+    },
+    "A4": {
+      "value": {
+        "people_h1": 0.75,
+        "volume_h1": 0.34712596402746204,
+        "people_h24": 0.6646341463414634,
+        "volume_h24": 0.516147864885176
+      },
+      "window": "pool data, 1 h and 24 h"
+    },
+    "A5": {
+      "value": 0.41964285714285715,
+      "window": "trade sample: 1200 trades over 365 minutes"
+    },
+    "A6": {
+      "value": 0.1275,
+      "window": "trade sample: 1200 trades over 365 minutes"
+    },
+    "A7": {
+      "value": {
+        "share": 0.9066666666666666,
+        "sources": [
+          "top_traders",
+          "sample"
+        ],
+        "wallets": 3
+      },
+      "window": "top traders: all time; trade sample: 1200 trades over 365 minutes"
+    },
+    "A8": {
+      "value": 0,
+      "window": "trade sample: 1200 trades over 365 minutes"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "pool",
+      "note": "main pool",
+      "address": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "value_usd": 558962.3953360462
+    },
+    {
+      "kind": "wallet",
+      "note": "17 trades in the sample (9 buys, 8 sells)",
+      "address": "4LxN9e94acsYbv7TqjWGU7aQUDboHDrE9w9pEm5VbkWU"
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "3XidiG65kHKNgoL9o78jTBhwJei3V3enJkF71599e6qgCW3sWRURWSKX8k8kDZS811VX12LAdXMxWrYd3cu1oPeR",
+      "value_usd": 12.615529569999484
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "5qdHHSJD2mkc8h2u7Wg8TWL5JoFvopoWctXUF5Tv4vMBNxii6sjoLxb8ZYH1bCE8X7UtfQdfsv6koNCnRMykgnq5",
+      "value_usd": 10.218825410161074
+    },
+    {
+      "kind": "trade",
+      "note": "sell",
+      "tx_hash": "36J3zWiEad2j3hSQ2uQDkBeDwt5mDvPeLy8owSm9uNLHy3LbbXDArvSeb2JEgnVaXMYwFHcB7ubSA5ifvW22ANYt",
+      "value_usd": 17.089023917107717
+    },
+    {
+      "kind": "wallet",
+      "note": "17 trades in the sample (10 buys, 7 sells)",
+      "address": "5g1mPDQMYUc7ic4DwaSGHkvgdykbFZsjiswR8eKfdn8E"
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "3wkmPzrEcHH9wuiJqoc5hLZgzC8KPUfrvySVrs247uu82GbRfGmghpzAUNNTswVMSvSrkr9Rq6TxhYQpcofHP2fL",
+      "value_usd": 299.27047877308166
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "4maYCmiJUQSSqtB1CEJKhySNdXjp84UVmPBFhC9wPPk3Jd58HkXNq2RNdzaty3k4EMFhnVqRFznbeqVY2iWJwkCU",
+      "value_usd": 300.07029192467684
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "5D55WgR6MuZ9EJjkJaZRirn3EZ2yZBM1J3BfecAh2YkFkDTxsjqaJaZYKCD9G3Pad3ZUgWqa7EtNYpnuGbg7Cvct",
+      "value_usd": 299.8576252981732
+    },
+    {
+      "kind": "wallet",
+      "note": "5 trades in the sample (3 buys, 2 sells)",
+      "address": "MoSteYX9cA88KzDukgxVTcbXcP18bMh6JzVsx3qXr6m"
+    },
+    {
+      "kind": "trade",
+      "note": "sell",
+      "tx_hash": "AdS1B5YBv66jqcxCiRdh7Am3oHLDUJwAQ9m2esLH3rPVRxPjW7p4gsKnrPSeWtVVMtKkNoUtP7MpiD1jXS51esb",
+      "value_usd": 0.01821517348251948
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "3BfCk5gtp2Y35hqPdG4cemAhrXqtnTzPvnmQPXoEZMGPkZPibBv3Cb7wVzxxA1ShJfSR8uYfhg2L8hTnigb7DTjZ",
+      "value_usd": 0.07685150623143007
+    },
+    {
+      "kind": "trade",
+      "note": "sell",
+      "tx_hash": "61KH6audU7fPVRHydJYSv1rXw4bfLzBLZ34hnFdgwJM44GaUZ9YR8db6bfBLedthNrXHxEMsKVPZx455QxSXu8mq",
+      "value_usd": 0.3732749575854653
+    },
+    {
+      "kind": "wallet",
+      "note": "4 trades in the sample (2 buys, 2 sells)",
+      "address": "52Arz5vJ21EQe6QYokuPNBvr3beMgDuPBS3wVWQz32RK"
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "5ysuJzyDpFaemswagAqvjnB9kymPDFRk4W3FhbzJecVW4M2AN81Uwnipi1zCxadnhJgyUEKfLVNXbg8AM7HedVHA",
+      "value_usd": 0.021291730679147483
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "2A1WzdLnJ9BmeiJiCeVh4TqKdCA2yeAhD3UUikJ9E2XFcq9WZWpNEhzbERA5qAqMGKsz26UkonWvJZHjws3SAPUT",
+      "value_usd": 0.1725472844433689
+    },
+    {
+      "kind": "trade",
+      "note": "sell",
+      "tx_hash": "vgf7KYM4cWbsXYb1jkYCV9WEJtfpQymLnkX97qqaM3RpyEAqRJ55HTw3S1KTZmWYJgme6SdqNEUK4YRCkJWjUJd",
+      "value_usd": 0.04317096770826339
+    },
+    {
+      "kind": "wallet",
+      "note": "4 trades in the sample (3 buys, 1 sells)",
+      "address": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n"
+    },
+    {
+      "kind": "trade",
+      "note": "sell",
+      "tx_hash": "4nhKuS1gJYfV9EQVAbZ2pfzve6p1G2X8URaYgKo3aHFwPyc7K9iZjqXLmouKSrpHD9NpsqAq54WxWBjgVxYAvU6f",
+      "value_usd": 0.007757772001513713
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "24FiHvYBQge6jYe9itj2tH64NPpkk7yXDGAjjD63YV9TjTVf7GLDo7HnXTtVe8cezTVzLgJ3dQTGhncXRdXcbKQ9",
+      "value_usd": 0.2645584203708629
+    },
+    {
+      "kind": "trade",
+      "note": "buy",
+      "tx_hash": "2VawPALKk93xyvQMQWVbaWnLhRgEQAPNbJQHnpxBw7ApbHZv4w2ZdA9BW7WkYMDsaNYxAWZcrSF871BTrY8DdtDa",
+      "value_usd": 0.28265801361860976
+    },
+    {
+      "kind": "wallet",
+      "note": "round trip: 69 buys, 152 sells (in the sample)",
+      "address": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa"
+    },
+    {
+      "kind": "wallet",
+      "note": "round trip: 387 buys, 450 sells (in the sample)",
+      "address": "HYe4vSaEGqQKnDrxWDrk3o5H2gznv7qtij5G6NNG8WHd"
+    },
+    {
+      "kind": "wallet",
+      "note": "round trip: 22 buys, 8 sells (in the sample)",
+      "address": "9nXDunV8eNvYSVys7JSBkm2hz9Q79Q3EYeko19srVeMC"
+    }
+  ],
+  "coverage": {
+    "pool": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:53.215Z",
+      "freshness": "live"
+    },
+    "trades": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:53.215Z",
+      "freshness": "live",
+      "pages": [
+        {
+          "fetchedAt": "2026-12-08T02:12:53.215Z",
+          "freshness": "live"
+        },
+        {
+          "fetchedAt": "2026-12-08T02:12:53.215Z",
+          "freshness": "live"
+        },
+        {
+          "fetchedAt": "2026-12-08T02:12:53.215Z",
+          "freshness": "live"
+        },
+        {
+          "fetchedAt": "2026-12-08T02:12:53.215Z",
+          "freshness": "live"
+        }
+      ]
+    },
+    "tokenInfo": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:53.215Z",
+      "freshness": "live"
+    },
+    "tokenPools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:53.215Z",
+      "freshness": "live"
+    },
+    "topTraders": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:53.215Z",
+      "freshness": "live"
+    }
+  },
+  "context": {
+    "age": {
+      "days": 779.6084978587963,
+      "from": "earliest_pool"
+    },
+    "depth": {
+      "usd": 558962.3953360462,
+      "from": "composition"
+    },
+    "sample": {
+      "to": "2026-12-08T02:10:09.000Z",
+      "from": "2026-12-07T20:04:41.000Z",
+      "size": 1200,
+      "pages": 4,
+      "dropped": 0,
+      "complete": false,
+      "spanMinutes": 365.46666666666664
+    },
+    "established": true,
+    "marketDepth": 610772.6587500001,
+    "uniqueTraders24h": 200
+  },
+  "methodologyVersion": "2026-12-09.1",
+  "current": true,
+  "fresh": true
+}

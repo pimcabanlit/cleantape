@@ -1,0 +1,384 @@
+{
+  "answer": "exit",
+  "mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump",
+  "madeAt": "2026-12-08T02:12:29.405Z",
+  "state": "complete",
+  "token": {
+    "name": "Quantum Aura",
+    "symbol": "QAURA"
+  },
+  "pool": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+  "label": "tight",
+  "lines": [
+    {
+      "code": "outside_market",
+      "count": 12,
+      "value": 0.019893573197127312
+    }
+  ],
+  "confidence": "high",
+  "gaps": [],
+  "signals": {
+    "E1": {
+      "value": {
+        "counted": 39,
+        "removed": {
+          "burn": 0,
+          "pool": 1
+        },
+        "returned": 40
+      },
+      "window": "top holders now"
+    },
+    "E2": {
+      "value": {
+        "count": 27,
+        "value": 114.15,
+        "unrealizedPnl": -2126.96070637001
+      },
+      "window": "top holders now"
+    },
+    "E3": {
+      "value": {
+        "count": 12,
+        "value": 9.409999999999998,
+        "shareOfCounted": 0.07615733247005502
+      },
+      "window": "top holders now"
+    },
+    "E4": {
+      "value": 0.24132320727439777,
+      "window": "top holders now, all pools"
+    },
+    "E5": {
+      "value": 0.23806751091695075,
+      "window": "top holders now, all pools"
+    },
+    "E6": {
+      "value": {
+        "ratio": 0.08003939226814454,
+        "supply": 0.023138000000000002
+      },
+      "window": "top holders now, all pools"
+    },
+    "E7": {
+      "value": 1,
+      "window": "exit pool now"
+    },
+    "E8": {
+      "value": {
+        "share": 0,
+        "events": 0,
+        "removedUsd": 0
+      },
+      "window": "exit pool, last 7 days"
+    },
+    "E9": {
+      "value": 0.057253136056609845,
+      "window": "holders chart, 7 days"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "pool",
+      "note": "exit pool",
+      "address": "4p7B29rZvjvCVbzjUSZDJJiMdWe6ywu8JhoduXgygn7m",
+      "value_usd": 471.8642636834046
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (4 buys)",
+      "address": "9JxVXREJ9NSXhv2mUwjFVENBasrcBLe8VEfcWKAqrpWr",
+      "value_usd": 37.86
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (9 buys)",
+      "address": "Cg5Ak8x9qsxq84QC3NnmnCddvyToC9ea8m7YEpRLxpKB",
+      "value_usd": 20.02
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "Fzdj34SxKNELhVjUHFkzGMKxnb28rx4ZALEvVAoZ99eT",
+      "value_usd": 18.38
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (10 buys)",
+      "address": "7vhbgPanibHUHFSTNuDsyk2vF9d24b4sJPZw4owJc6aE",
+      "value_usd": 17.32
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (15 buys)",
+      "address": "9qpoteXdaif2CaLgmjPDbbiP4fbH7JeM3ubnv6zP4hJ",
+      "value_usd": 10.98
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (7 buys)",
+      "address": "D6exZxyFLC2i5fpiScAQUjRuX33Ficrk2JpYv9NSgPQ4",
+      "value_usd": 4.64
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "EVwZDpE9WbRT2bt95XCBeyryQfiujZjjt9NMKPVaXTc1",
+      "value_usd": 4.6
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CemchKqsvYHjCxboahdYtziTmTJRCxkdxmn2iKXyXRu7",
+      "value_usd": 2.65
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (6 buys)",
+      "address": "zbTuGXLLEWNeJA4EwZU5ff1pmrW8SGurz5PL2Y6fwpq",
+      "value_usd": 2.01
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "2byuNiXgJ5XqDYQdzqdrkB1pfgi2vopQ7Htwaq6bTB9H",
+      "value_usd": 0.86
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (2 buys)",
+      "address": "8qFURkjbk2jfWmigYfZQVSh9X7MbhDdCxy5g9bcXifVs",
+      "value_usd": 0.62
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "DTuGXpwrY43LpSZUD1cWDjow6vmBscvdvwK25XLD9VDz",
+      "value_usd": 0.61
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (3 buys)",
+      "address": "7uEhVi5b3ricy1LtRntMAnKYHQN2HyoCTKNjMdHiPmCp",
+      "value_usd": 0.46
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (2 buys)",
+      "address": "HV6pABZGvzquVXU6hAdChrFzBodpCXm6gFnRDLoYzS6i",
+      "value_usd": 0.32
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "96zWEJgJnyHbadXavg3EZnFwNfaHWEsgpbDX2x9WrVFM",
+      "value_usd": 0.18
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "AqJUrNNzDZGnhrJ694bd8xo6HwybTdpbTedPCCNGafkv",
+      "value_usd": 0.18
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "FZvvPHSRFrhxYKnCTNFUq9vYfyCofP6qnvh5arEMMHCQ",
+      "value_usd": 0.16
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (2 buys)",
+      "address": "HLuzigmi7Qu6qujoXVhHeGmD3hsBGt7dr2SRetp79EAR",
+      "value_usd": 0.15
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "GPQSyVfDNBbChF9AcR8tNhKBUaADhEMTXoKpFxKQpXGJ",
+      "value_usd": 0.15
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (5 buys)",
+      "address": "EmiAfwV7zXKWrA3evYD6piPJr3AResrndgHYxKijT3GY",
+      "value_usd": 0.15
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "Gn11ZmrFGbzgc2vQeCQdzJF1CWL4svVUU7muLajjv6Yt",
+      "value_usd": 0.14
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (11 buys)",
+      "address": "EuwjwYr8qysqQS5WLbfMLnLHgaLZz7z4SkajN3UBpSrL",
+      "value_usd": 0.13
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "HCSFgPrmVhpD6ZEJ2dcpZj5MwZTVWPkZz3MMHbgmRWae",
+      "value_usd": 0.11
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (14 buys)",
+      "address": "D8U9XcMo1V3L4cw7nD9PmWNZmMjSZP6sn1hEZagDW6jK",
+      "value_usd": 0.09
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CWjtME39ruea1Cs8uw36MBuHES7uGvbJXKkvv57W7eaN",
+      "value_usd": 0.09
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "PhSJmhePb8QtNZcKVp9yXp2Y5rEouwo4LMzd3Vx74Bi",
+      "value_usd": 0.08
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "FEDwnHxrpCt2GXfWfh7dMeBZu4nz2mEy9skmmgT1Fxn9",
+      "value_usd": 0.06
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (2 buys)",
+      "address": "6EtHy3Md4Fkz9ePxCCqzt9WGt9PgyvBM7kTkTG4BUpP5",
+      "value_usd": 0.06
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "Gzm9sVa1bKeLfa3Qz8E1GXS8TeakPRT37nL8w9pSqQvd",
+      "value_usd": 0.06
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "9FaiDZA3mA2MGaBBNYJUNrTc7Jb45Qrhj5v2px7JEscN",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (4 buys)",
+      "address": "By5zUurXh9AJUMDkkkfPMyJsWAr4TXySYde9hLUEw8tb",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (4 buys)",
+      "address": "8ckMj8iL4qTHQJAieP9BtjWUja1aysAaLR4RGPx1hBDZ",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "4cYftygiNqB9QKsUdRNGshuwmVqGWSQAbgtEseFAnJyD",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "8WhfV2KGumzZNtqSER4AkBijJcAVgLefVDSpm8E4hoFW",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "8psNvWTrdNTiVRNzAgsou9kETXNJm2SXZyaKuJraVRtf",
+      "value_usd": 0.05
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "AzGQJ1xXtBqSuU5214CT6gLHtZqxBjiAt8FZ8eK3bduR",
+      "value_usd": 0.04
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "6gwsCAheVSefZDJwQ7JL4JujyKaZ4E2Br1ZbLfwWvioL",
+      "value_usd": 0.04
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (1 buys)",
+      "address": "E2W6wxw1MMNsQrPtxUGxCZEdobwxebVJUbVzSkvG5Lni",
+      "value_usd": 0.03
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "8r3f5wx5UwUu5h5bsCaxAhCcAuVLQ4CZLJycvte98bvf",
+      "value_usd": 0.03
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "5UcZsDQ4yyn64KwWuhjNYX6mkXVuUAt3LwHE8S6ivqSt",
+      "value_usd": 1.1528211185770172
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "9J6ArrXMKgFxs53jBSVJDHdYhyxjHcY54AED21wMdBGG",
+      "value_usd": 0
+    }
+  ],
+  "coverage": {
+    "pool": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "cached"
+    },
+    "pools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "live"
+    },
+    "removals": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "live",
+      "pages": [
+        {
+          "fetchedAt": "2026-12-08T02:12:29.405Z",
+          "freshness": "live"
+        }
+      ]
+    },
+    "tokenPools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "cached"
+    },
+    "topHolders": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "live"
+    },
+    "holdersChart": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:12:29.405Z",
+      "freshness": "live"
+    }
+  },
+  "context": {
+    "depth": {
+      "usd": 473.01708480198164,
+      "pools": 3,
+      "capped": 0,
+      "estimatedShare": 0
+    }
+  },
+  "methodologyVersion": "2026-12-09.1",
+  "current": true,
+  "fresh": true
+}

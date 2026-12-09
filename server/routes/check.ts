@@ -93,6 +93,15 @@ export function stateOf(coverage: Coverage): 'complete' | 'partial' {
   return 'complete';
 }
 
+/** The stored coverage without its cache keys (shared/check.ts, PublicCoverage). */
+export function publicCoverage(coverage: Coverage): CheckView['coverage'] {
+  const out: CheckView['coverage'] = {};
+  for (const [name, { cacheKey: _key, pages, ...rest }] of Object.entries(coverage)) {
+    out[name] = { ...rest, ...(pages ? { pages: pages.map(({ cacheKey: _k, ...page }) => page) } : {}) };
+  }
+  return out;
+}
+
 function view(row: Row, fresh: boolean, notice?: CheckView['notice']): CheckView {
   return {
     answer: row.answer as AnswerName,
@@ -107,7 +116,7 @@ function view(row: Row, fresh: boolean, notice?: CheckView['notice']): CheckView
     gaps: row.gaps as CheckView['gaps'],
     signals: row.signals as CheckView['signals'],
     evidence: row.evidence as CheckView['evidence'],
-    coverage: row.coverage as CheckView['coverage'],
+    coverage: publicCoverage(row.coverage as Coverage),
     context: row.context as CheckView['context'],
     methodologyVersion: row.methodologyVersion,
     current: row.methodologyVersion === METHODOLOGY_VERSION,

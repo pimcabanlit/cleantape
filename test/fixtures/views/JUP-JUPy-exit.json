@@ -1,0 +1,492 @@
+{
+  "answer": "exit",
+  "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+  "madeAt": "2026-12-08T02:13:03.654Z",
+  "state": "complete",
+  "token": {
+    "name": "Jupiter",
+    "symbol": "JUP"
+  },
+  "pool": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+  "label": "tight",
+  "lines": [
+    {
+      "code": "outside_market",
+      "count": 39,
+      "value": 673.114266161936
+    }
+  ],
+  "confidence": "low",
+  "gaps": [
+    {
+      "code": "outside_market_majority",
+      "note": "Wallets that didn't buy on the market hold most of the value: CleanTape can't tell whether those tokens are locked, held by an exchange or free to sell"
+    },
+    {
+      "code": "value_dropped",
+      "note": "2 pools' two sides differed over 10 times, so their smaller side was counted as depth"
+    }
+  ],
+  "signals": {
+    "E1": {
+      "value": {
+        "counted": 40,
+        "removed": {
+          "burn": 0,
+          "pool": 0
+        },
+        "returned": 40
+      },
+      "window": "top holders now"
+    },
+    "E2": {
+      "value": {
+        "count": 1,
+        "value": 2693595.24,
+        "unrealizedPnl": 110524.6829157404
+      },
+      "window": "top holders now"
+    },
+    "E3": {
+      "value": {
+        "count": 39,
+        "value": 1061074052.2199998,
+        "shareOfCounted": 0.9974678725693232
+      },
+      "window": "top holders now"
+    },
+    "E4": {
+      "value": 1.7087378392832118,
+      "window": "top holders now, all pools"
+    },
+    "E5": {
+      "value": 1.7087378392832118,
+      "window": "top holders now, all pools"
+    },
+    "E6": {
+      "value": {
+        "ratio": 1.7087378392832118,
+        "supply": 0.001943
+      },
+      "window": "top holders now, all pools"
+    },
+    "E7": {
+      "value": 3.6415070660638804e-7,
+      "window": "exit pool now"
+    },
+    "E8": {
+      "value": null,
+      "window": "exit pool, last 7 days",
+      "missing": "not tracked for this DEX"
+    },
+    "E9": {
+      "value": 0.9996122326071177,
+      "window": "holders chart, 7 days"
+    }
+  },
+  "evidence": [
+    {
+      "kind": "pool",
+      "note": "exit pool",
+      "address": "C1MgLojNLWBKADvu9BHdtgzz1oZX4dZ5zGdGcgvvW8Wz",
+      "value_usd": 243485.09327422484
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T",
+      "value_usd": 343460697.84
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "61aq585V8cR2sZBeawJFt2NPqmN7zDi1sws4KLs5xHXV",
+      "value_usd": 339965480.44
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "6tZT9AUcQn4iHMH79YZEXSy55kDLQ4VbA3PMtfLVNsFX",
+      "value_usd": 40469356.89
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "FVhQ3QHvXudWSdGix2sdcG47YmrmUxRhf3KCBmiKfekf",
+      "value_usd": 35033991.41
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "6DByueU46di4eSLW19Q5dg3oCBGL4knENTtHqVxrWA3P",
+      "value_usd": 32303561.74
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "Any5gL74oUQy9Psb3goym9STaYMau4CMrTkryS37T7iz",
+      "value_usd": 26321811.85
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CbU4oSFCk8SVgW23NLvb5BwctvWcZZHfxRD6HudP8gAo",
+      "value_usd": 25532652.71
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CPZmKkAhD2wv1Z21EUZvdH8ZeSD13geAnSfyVBwcW8XK",
+      "value_usd": 20985351.02
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "6wsjaQTidXNqmPDw4st2yMtFmTk7yyBEox5SydFQeJe7",
+      "value_usd": 19075154.17
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "3gd3dqgtJ4jWfBfLYTX67DALFetjc5iS72sCgRhCkW2u",
+      "value_usd": 13597003.32
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "27b4PRN7K37rpTywq65t29rjuNfQkYpxZUjkbtHc5VvZ",
+      "value_usd": 12895589.81
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "value_usd": 12122142.28
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "DRAuGJnQXKiViJpGV6SEReLd4bYaR1c9swqnF9cKvZzn",
+      "value_usd": 10103058.1
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "GM3sDVg4B3WavAzcVtwgjPMwCmCcrUHRVEPzsTZ6JkDx",
+      "value_usd": 10101785.23
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "BN5sEedysJxragPcFoR5UDXSiA7oZLe2FPbo7tZ2MZCG",
+      "value_usd": 9390014.3
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "9K1SJYStwyA7kV2j5gZvqhtSujEhRr5WvES6JRgMyYUY",
+      "value_usd": 8609944.29
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "DNLT3f7qw38rtq8toB4N8wXNTyMat3qjwosfPjsEBfNx",
+      "value_usd": 6678297.02
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "DxqXs26CLNiFd7Dm2WG7J28RPmbrzRXYfM5tfb84dkkx",
+      "value_usd": 6554388.65
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "HmU2GUjRjWxFJ7PLZWC4ULKco5qN4NCUhx6hsRo6WgG3",
+      "value_usd": 6358384.72
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "5JA6jjjTKSEMDUKRcNgVmVtn7QcpWWkL7svTNVjgksEq",
+      "value_usd": 6358384.63
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "HZVW75BkNM6JyFerRgrtkpAzDSoZj6Z8HSaf9RPWvydy",
+      "value_usd": 6358384.63
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "Ew6iUFb1dwu2fy1apprCJBa27mnpV6rZTe9XYeDnfQZc",
+      "value_usd": 6068746.53
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CBEADkb8TZAXHjVE3zwad4L995GZE7rJcacJ7asebkVG",
+      "value_usd": 5761697.85
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "E2RvJg2myWpKcbkhBuF81gfhYr6KvmNcDbSmr5qnatYy",
+      "value_usd": 5523195.49
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "AvKDhGaL9Qbf4QmGNbV3mEDPCLWhrQKL5Sos3W6MkDnb",
+      "value_usd": 5179270.75
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+      "value_usd": 4733929.39
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+      "value_usd": 4222390.3
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "2sAU9KAbwYnr1TbbMNSfjeFAbbJHqrwBu9TNCKHvauHQ",
+      "value_usd": 4107426.9
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "8MVABBMvKr8CNMnD7n5yNDMqZMfLDJ23Rjr3sZMCJweU",
+      "value_usd": 3717276.36
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "3ni7eujip6vuaGJEqtLRpZgX8orcs4qSqr58WYPMyRGZ",
+      "value_usd": 3712599.14
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "EFE3j1pcSP1paUzA86zW7989ZjsFP2J7ginyUqo4ewqR",
+      "value_usd": 3398619.86
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "HbhAbFA61eLUrdJEZ627L1t2tqf11yJ4vCR7Ye6zkk96",
+      "value_usd": 3193052.23
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "5e4c7wvH8jQbQ3WXeD9nEg2Wj1snPLVSMdknWvuCwfMY",
+      "value_usd": 3068470
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "4edXgtGgy7Ep4qREV9MCgf2kaJ2zABu1SKX8CJfwdciB",
+      "value_usd": 2946843.08
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "6LY1JzAFVZsP2a2xKrtU6znQMQ5h4i7tocWdgrkZzkzF",
+      "value_usd": 2828900.22
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "2ikhY2bMWCgfH7BdXkKz9GBoq7gfiF8g9axvqEhxJ17q",
+      "value_usd": 2722876.67
+    },
+    {
+      "kind": "holder",
+      "note": "bought on the market (18 buys)",
+      "address": "6QqVvibpcQpju2QCqR7pdD4dzFKdAEDrCFAFCscFmCy6",
+      "value_usd": 2693595.24
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "HrmxeVCPaDnfSA4Ki1s4HuQkKHUtY8gyTXbJLTd7s9Df",
+      "value_usd": 2589792.94
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "5BojE7oswEFdM4NNmdyaPzsia678J5m2wPrCUfoHWssF",
+      "value_usd": 2538490.29
+    },
+    {
+      "kind": "holder",
+      "note": "didn't buy on the market",
+      "address": "CMivUnnbDHxLq9ChV1bSuiQE5ycZf6JVvFFDePMHhHYK",
+      "value_usd": 2485039.17
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "2QrWsSWrGvoAqkDC5XSGqjS752RWLaopqAaGrbugSxBL",
+      "value_usd": 151897.18503618424
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
+      "value_usd": 1400.7832114976236
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "3xNGdc58axYtrJ64STQz5TrdQWVtWHLR888iRBbWZnEe",
+      "value_usd": 77910.46326116253
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "4Ui9QdDNuUaAGqCPcDSp191QrixLzQiLxJ1Gnqvz3szP",
+      "value_usd": 6585.188507003369
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "6cDtJkcJKFEsGDhptmgvy3XtbwyRqnW3GoGcmnwVzJ7U",
+      "value_usd": 80754.11086222778
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "6sT1fW2omQZxvUVnfrqSULdrauZ7tGDgdBcZcZF3Fu73",
+      "value_usd": 1853.2691816148495
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "9ZpFyuMaHjSbM8feuarrWf4VZN2gmLxtwEc3e471n1KN",
+      "value_usd": 7046.612792923235
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "AUgbdzNob9S8MiVHm4Qruqz3VsZGoqtMZnSzv45juDbL",
+      "value_usd": 16862.927916887013
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "BEsACCmWexHxALNXE66XWWm2U1BmK41p541uAPz8dKcA",
+      "value_usd": 21977.057370587943
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "BhQEFZCRnWKQ21LEt4DUby7fKynfmLVJcNjfHNqjEF61",
+      "value_usd": 513.2982989162148
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg",
+      "value_usd": 720487.048447388
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "EZVkeboWeXygtq8LMyENHyXdF5wpYrtExRNH9UwB1qYw",
+      "value_usd": 27038.87020467066
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "Eio6hAieGTAmKgfvbEfbnXke6o5kfEd74tqHm2Z9SFjf",
+      "value_usd": 12951.958867228568
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "EoFtFBgdBXzKeqZc5dtYGvnKicWEvfEZGTZQM9eFTJ6b",
+      "value_usd": 11270.273150046627
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "Et6HnPjetV8AzmxNAfzKJ6ax5VM82ZB7phY465Ns5iZW",
+      "value_usd": 25989.71687249427
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "HHMcXebyUakhxnZavV9LBspv8SgsphoEbfhCjz8xPGe1",
+      "value_usd": 4517.854136869249
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "HdsFGjjY46twFKjqHqUyT2bnRS4XCo1HaExts5CSNprU",
+      "value_usd": 100307.12304732918
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "HfgjZDmexhFVD28Vkb1NbQwWeXP3uDcVTLPjSGHmRHhL",
+      "value_usd": 52049.60444302177
+    },
+    {
+      "kind": "pool",
+      "note": "pool",
+      "address": "Hk25q7zys179Awoyaa15DVT8DmLECwyha1F8Drp3r9Bj",
+      "value_usd": 11466.980127767587
+    }
+  ],
+  "coverage": {
+    "pool": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "cached"
+    },
+    "pools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "live"
+    },
+    "removals": {
+      "status": "not_tracked",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "live"
+    },
+    "tokenPools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "cached"
+    },
+    "topHolders": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "live"
+    },
+    "holdersChart": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T02:13:03.654Z",
+      "freshness": "live"
+    }
+  },
+  "context": {
+    "depth": {
+      "usd": 1576365.4190100457,
+      "pools": 20,
+      "capped": 2,
+      "estimatedShare": 0
+    }
+  },
+  "methodologyVersion": "2026-12-09.1",
+  "current": true,
+  "fresh": true
+}

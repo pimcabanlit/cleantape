@@ -2,6 +2,7 @@
 // stored answer served without a call, the visitor cookie, each cap and pause refusing with its words
 // (and the stored answer when there is one), a token that isn't found, CoinGecko unreachable, and the
 // time limit leaving a partial answer that is never served as fresh.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CheckView } from '../shared/check';
 import { REFUSAL_MESSAGE } from '../server/caps';
@@ -98,7 +99,16 @@ describe('every validation recording through the route', () => {
         expect(body.lines).toEqual(expected.lines);
         expect(body.evidence).toEqual(expected.evidence);
         expect(body.madeAt).toBe(now.toISOString());
+        expect(JSON.stringify(body.coverage), 'no cache key leaves the server').not.toMatch(/cacheKey|[0-9a-f]{64}/);
+        expect(Object.keys(body.coverage).sort()).toEqual(Object.keys(expected.coverage).sort());
         expect(body.pool).toBe(expected.answer === 'activity' ? expected.mainPool : expected.exitPool);
+        // The page's tests and screenshots read these views; WRITE_VIEW_FIXTURES=1 writes them again.
+        const file = new URL(`./fixtures/views/${folder}-${answer}.json`, import.meta.url);
+        if (process.env.WRITE_VIEW_FIXTURES === '1') {
+          mkdirSync(new URL('./fixtures/views/', import.meta.url), { recursive: true });
+          writeFileSync(file, `${JSON.stringify(body, null, 2)}\n`);
+        }
+        expect(JSON.parse(readFileSync(file, 'utf8')), `${answer} view fixture`).toEqual(body);
       }
       const stored = await t.client.query(`select answer from checks where mint = $1 order by answer`, [rec.mint]);
       expect(stored.rows.map((r) => (r as { answer: string }).answer)).toEqual(['activity', 'exit']);

@@ -320,6 +320,11 @@ The rules for every phase:
    the caps, gathers the inputs within `ROUTE_BUDGET_MS`, stores the answer with its gaps and context (a
    second migration) and returns it; a refusal returns the latest stored answer with its words.
    `test/check.test.ts` runs it on every validation recording.
+   Status (Dec 9, later): **the page is in code** (`src/pages/TokenPage.tsx`, `src/components/check/`,
+   `src/check/`), written from each validation token's real answer as the route returns it
+   (`test/fixtures/views/`). Checked in Chromium at 375px and 1280px against those answers: one h1, no
+   sideways scroll, no console error. What is left of "Done when" is the same check on a preview, which
+   needs `COINGECKO_API_KEY` and `DATABASE_URL` on Vercel (Pim's go-ahead).
 2. **Today's tape.** A once-a-day Vercel cron job (Hobby: once a day, within the hour) checks the day's
    trending Solana pools (20, from `trending_pools` over 24 hours) and stores the results; the page reads
    only the database, ranks the tokens by how concentrated their activity is, and links each to its
