@@ -1,7 +1,7 @@
 // The main pool, a pool's depth, the market's depth, the token's age and whether it is an established market
 // (docs/methodology.md, Conventions and Context).
 import type { Pool, TokenInfo, TokenPools } from '../coingecko.js';
-import { T_established_age, T_established_depth, T_mainpool_depth } from '../thresholds.js';
+import { T_established_age, T_established_depth, T_event_sanity, T_mainpool_depth } from '../thresholds.js';
 import { num, tokenId } from './common.js';
 
 type PoolItem = TokenPools['data'][number];
@@ -34,19 +34,30 @@ export function pickMainPool(pools: TokenPools['data']): MainPool | null {
 
 export interface Depth {
   usd: number | null;
-  /** `composition`: the other side's liquidity; `half_reserve`: composition missing (confidence drops). */
-  from: 'composition' | 'half_reserve' | null;
+  /**
+   * `composition`: the other side's liquidity. `smaller_side`: the two sides differ by more than
+   * T_event_sanity times, so the smaller is used (a sanity limit; confidence drops). `half_reserve`:
+   * composition missing (confidence drops).
+   */
+  from: 'composition' | 'smaller_side' | 'half_reserve' | null;
 }
 
 /**
  * What absorbs a sell of `mint`: the liquidity on the pool's other side (SOL, USDC), from the pool data's
- * composition, or half of `reserve_in_usd` where composition is missing.
+ * composition, or half of `reserve_in_usd` where composition is missing. When the two sides differ by
+ * more than T_event_sanity times, one of them is mispriced (on Dec 8 SOL had "MONERO / SOL" pools reading
+ * $1.89 billion against $179k of SOL), so the smaller side is used: it never overstates the depth.
  */
 export function depthOf(pool: PoolData, mint: string): Depth {
   const a = pool.attributes as unknown as Record<string, unknown>;
   const baseIsToken = pool.relationships?.base_token?.data?.id === tokenId(mint);
   const otherSide = num(baseIsToken ? a.quote_token_liquidity_usd : a.base_token_liquidity_usd);
-  if (otherSide !== null && otherSide >= 0) return { usd: otherSide, from: 'composition' };
+  const tokenSide = num(baseIsToken ? a.base_token_liquidity_usd : a.quote_token_liquidity_usd);
+  if (otherSide !== null && otherSide >= 0) {
+    if (tokenSide !== null && tokenSide >= 0 && Math.max(otherSide, tokenSide) > T_event_sanity * Math.min(otherSide, tokenSide))
+      return { usd: Math.min(otherSide, tokenSide), from: 'smaller_side' };
+    return { usd: otherSide, from: 'composition' };
+  }
   const reserve = num(a.reserve_in_usd);
   if (reserve !== null && reserve >= 0) return { usd: reserve / 2, from: 'half_reserve' };
   return { usd: null, from: null };

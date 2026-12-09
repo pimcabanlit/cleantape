@@ -140,6 +140,14 @@ describe('depth', () => {
     expect(depthOf(tokenIsQuote.data, MINT)).toEqual({ usd: 300_000, from: 'composition' });
   });
 
+  it('counts the smaller side when the two sides differ over 10 times (a mispriced side)', () => {
+    const p = poolData({ quoteLiquidity: 1_893_000_000 });
+    (p.data.attributes as unknown as Record<string, unknown>).base_token_liquidity_usd = '179000';
+    expect(depthOf(p.data, MINT)).toEqual({ usd: 179_000, from: 'smaller_side' });
+    (p.data.attributes as unknown as Record<string, unknown>).quote_token_liquidity_usd = '1790000';
+    expect(depthOf(p.data, MINT)).toEqual({ usd: 1_790_000, from: 'composition' }); // exactly 10×: kept
+  });
+
   it('falls back to half the reserve when composition is missing', () => {
     expect(depthOf(poolData({ quoteLiquidity: null, reserve: 80_000 }).data, MINT)).toEqual({ usd: 40_000, from: 'half_reserve' });
   });

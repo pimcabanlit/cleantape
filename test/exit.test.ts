@@ -110,11 +110,11 @@ describe('the exit pool', () => {
 describe('the depth of all pools', () => {
   it("adds each pool's other side, or half its reserve where composition is missing", () => {
     const d = allPoolsDepth(pools(poolData('a', 200_000), poolData('b', null, { reserve: 60_000 })), MINT);
-    expect(d).toEqual({ usd: 230_000, estimatedShare: 30_000 / 230_000, pools: 2 });
+    expect(d).toEqual({ usd: 230_000, estimatedShare: 30_000 / 230_000, pools: 2, capped: 0 });
   });
 
   it('is null with no pool data, never 0', () => {
-    expect(allPoolsDepth(null, MINT)).toEqual({ usd: null, estimatedShare: null, pools: 0 });
+    expect(allPoolsDepth(null, MINT)).toEqual({ usd: null, estimatedShare: null, pools: 0, capped: 0 });
   });
 });
 
@@ -373,6 +373,13 @@ describe('the validation recordings', () => {
     const a = await answer('ZEREBRO-8x5V');
     expect(a.lines.map((l) => l.code)).toContain('outside_market');
     expect(a.confidence).toBe('low');
+  });
+
+  it("counts SOL's mispriced pools at their smaller side, and says so", async () => {
+    const a = await answer('SOL-So11');
+    expect(a.depth.usd).toBeLessThan(20_000_000); // $9.4 billion before the sanity limit
+    expect(a.depth.capped).toBeGreaterThan(5);
+    expect(a.gaps.map((g) => g.code)).toContain('value_dropped');
   });
 
   it("removes SOL's pool accounts from its holders", async () => {

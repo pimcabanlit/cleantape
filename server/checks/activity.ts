@@ -373,7 +373,10 @@ export function activityAnswer(input: ActivityInput): ActivityAnswer {
     gaps.push({ code: 'main_pool_shallow', note: `No pool has $${T_mainpool_depth.toLocaleString('en-US')} of depth; the busiest pool was read` });
   if (main && main.volumeShare !== null && main.volumeShare < 0.5)
     gaps.push({ code: 'main_pool_minor', note: "The main pool holds under half the token's 24-hour volume" });
-  if (sample.dropped > 0) gaps.push({ code: 'value_dropped', note: `${sample.dropped} trades dropped by a sanity limit` });
+  const sanity: string[] = [];
+  if (sample.dropped > 0) sanity.push(`${sample.dropped} trades dropped by a sanity limit`);
+  if (depth.from === 'smaller_side') sanity.push("the main pool's two sides differed over 10 times, so its smaller side was counted as depth");
+  if (sanity.length) gaps.push({ code: 'value_dropped', note: sanity.join('; ') });
   const inputs = { tokenPools: input.tokenPools, tokenInfo: input.tokenInfo, pool: input.pool, trades: input.trades, topTraders: input.topTraders };
   gaps.push(...missingInputs(inputs, new Set(['topTraders'])));
   if (Object.values(inputs).some(isStale))
