@@ -31,6 +31,7 @@ The docs in `docs/` are the source of truth, and code follows them. If code and 
 - `docs/concept.md`: the problem, the user, what CleanTape does and doesn't do, positioning against the recipes, the demo moment. **Exists (Dec 6).**
 - `docs/methodology.md`: every metric's formula, the Coingecko fields it reads, its sample window, its known false positives, and how confidence drops when Beta data is missing. **Exists (thresholds set on the validation set, Dec 9).**
 - `docs/validation.md`: about 10 known tokens (rugged, wash-traded, healthy), what CleanTape says about each and whether it was right. **Exists (scored Dec 9: 14 of 17 right, with JUP live added).**
+- `docs/forward-test.md`: the forward test's rules, written before any grade: each day's production tape locked in `forward-test/`, graded 72 hours later. **Exists (Dec 9; Dec 9 locked).**
 - `docs/build-plan.md`: decisions made and open, phases by day with a "Done when" test per task, the budget, risks, the judge's walkthrough, the submission checklist, the spike log. **Exists (Dec 6).**
 - `docs/architecture.md`: the request flow, the one Coingecko module, cache rules per endpoint, caps, privacy, deployment. **Exists (Dec 6, before code).**
 - `docs/data-dictionary.md`: tables, settings, limits, every endpoint with its cache time. **Exists (Dec 6, before code).**

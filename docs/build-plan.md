@@ -393,6 +393,14 @@ The rules for every phase:
    Done when: an automated page check (Playwright, every page, both widths, reduced motion on and off)
    passes, and the checklist's findings are fixed or written down.
 
+4. **The forward test** (added Dec 9, replacing growing the hand-picked validation set toward 30 tokens).
+   Each day's production tape is copied into `forward-test/` before any outcome exists, and the tapes of
+   Dec 9, 10 and 11 are graded 72 hours later against CoinGecko's pool OHLCV, by the rules written first
+   in `docs/forward-test.md`. The result goes on the Method page and the front page, whatever it shows.
+   Done when: three days are locked (SHA-256 pinned in the doc and `test/forward-test.test.ts`), graded by
+   a tested script through `server/coingecko.ts`, and the result is shown with its numbers and its limits.
+   Status (Dec 9): **Dec 9 locked** (19 tokens, made 11:27 UTC, gradable from Dec 12, 11:28 UTC).
+
 **Feature freeze: end of Mon Dec 14.** After this, only bug fixes and submission material.
 
 ### Phase 6: Stretch goals (only if Phases 1 to 5 are done before the feature freeze)
