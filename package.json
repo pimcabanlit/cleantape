@@ -27,13 +27,15 @@
     "@fontsource/outfit": "^5.3.1",
     "@mui/material": "^9.6.0",
     "@neondatabase/serverless": "^1.2.2",
+    "@resvg/resvg-js": "^2.6.2",
     "@solana/kit": "^8.6.0",
     "@solana/kit-plugin-wallet": "^0.23.0",
     "@solana/react": "^8.6.0",
     "drizzle-orm": "^0.45.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^7.18.7"
+    "react-router": "^7.18.7",
+    "satori": "^0.64.3"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.2",

@@ -3,8 +3,8 @@
 // token reads the same on the tape and on its check. Labels describe the trading, never the people.
 import type { CheckView } from '../../shared/check';
 import type { TapeAnswer, TapeRow, TapeView } from '../../shared/tape';
-import { shortAddress } from '../../shared/validate';
-import { activityFinding, exitFinding, LABELS, type Phrase } from '../check/words';
+import { shortAddress } from '../../shared/validate.js';
+import { activityFinding, exitFinding, LABELS, type Phrase } from '../check/words.js';
 
 /** What the tape calls a token: its symbol, its name, or its short mint. Untrusted text, shown as text. */
 export function rowTitle(row: TapeRow): string {

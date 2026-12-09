@@ -13,7 +13,9 @@ import { Panel } from '../components/Panel';
 import { Bubbles } from '../components/tape/Bubbles';
 import { TapeRows } from '../components/tape/TapeRows';
 import { useTape } from '../tape/useTape';
-import { dayWords, manilaTime, tapeFinding, totalVolume } from '../tape/words';
+import { dayWords, findingText, manilaTime, tapeFinding, totalVolume } from '../tape/words';
+import { ShareBar } from '../components/ShareBar';
+import { tapeSharePath } from '../../shared/share';
 import { colour } from '../theme/tokens';
 import { page } from '../theme/theme';
 import { usePageTitle } from '../usePageTitle';
@@ -130,6 +132,11 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
         }
         chart={<Bubbles rows={tape.rows} />}
       />
+      {tape.state !== 'running' && (
+        <Box sx={{ mb: 4 }}>
+          <ShareBar path={tapeSharePath(tape.day)} finding={findingText(finding)} label="Share this tape" />
+        </Box>
+      )}
       <Box component="section" aria-labelledby="tape-list" sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 4 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 1 }}>
           <Typography variant="h2" id="tape-list">

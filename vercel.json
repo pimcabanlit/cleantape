@@ -9,10 +9,11 @@
     { "path": "/api/cron/tape", "schedule": "0 1 * * *" }
   ],
   "functions": {
-    "api/index.ts": { "maxDuration": 300 }
+    "api/index.ts": { "maxDuration": 300, "includeFiles": "server/fonts/**" }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/s/(.*)", "destination": "/api" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

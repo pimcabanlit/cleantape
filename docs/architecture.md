@@ -144,7 +144,8 @@ answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the
 | The checks | `server/checks/` (`activity.ts`, `exit.ts`, `confidence.ts`, `context.ts`) | Pure functions over the module's typed results; tested on recorded fixtures; formulas word for word from `methodology.md` |
 | The store | `server/db/` (Drizzle schema, queries); migrations in `db/migrations/` | Postgres on Neon through its serverless driver |
 | The tape job | `/api/cron/tape`, a route of the same function (`server/routes/`) | Today's tape, once a day |
-| Share cards | `/api/card/...`, routes of the same function | PNG images of a check or a tape, made from stored rows only, cached at the CDN |
+| Share cards | `/api/card/token/:mint`, `/api/card/tape/:date` (`server/routes/share.ts`, drawn by `server/card.ts`) | 1200 × 630 PNGs of a check or a tape, drawn with satori and resvg from stored rows only: no CoinGecko call, no cap claimed, nothing written. The words are the page's own (`src/check/words.ts`, `src/tape/words.ts`). A card is drawn only at its one versioned URL (`?v=<made at>`): any other query is sent there with a `307`, so varying the query can't make the function draw a card again. The CDN keeps a check's card and today's tape card 15 minutes (`s-maxage=900`) and a finished past day's a day |
+| Share links | `/s/token/:mint`, `/s/tape/:date`, rewritten to the same function | A small HTML page with the card's Open Graph and X tags (every value escaped), the card's URL carrying `?v=<made at>` so a new check gets a new image, and a `<meta http-equiv="refresh">` sending a visitor to the page; no script. The CDN keeps it 5 minutes (`s-maxage=300`), or 30 seconds while there is nothing to draw yet, so a check made just after a first visit gets its card. The pages' "Copy share link" and "Post on X" use it; "Post on X" opens X's post intent with the finding, the attribution and the disclaimer filled in, and nothing is posted unless the visitor posts it |
 | Thresholds | `server/thresholds.ts` | The `T_*` values from `methodology.md`, with `METHODOLOGY_VERSION` |
 
 ### Pages and their paths
@@ -155,7 +156,8 @@ answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the
 | `/tape/:date` | A past day's tape | `/api/tape/:date` |
 | `/token/:mint` | A token check | `/api/check/:mint/activity`, `/api/check/:mint/exit` |
 | `/wallet` | The wallet check (paste or connect, or the sample wallet) | `POST /api/wallet` |
-| `/method` | The methodology and the validation results | Static, built from the docs |
+| `/method` | The methodology and the validation results | Static, built from the docs (`shared/scorecard.ts`) |
+| `/s/token/:mint`, `/s/tape/:date` | A share link: Open Graph tags, then the check or the tape | The function (`server/routes/share.ts`) |
 | anything else | Not found | — |
 
 ## The CoinGecko module

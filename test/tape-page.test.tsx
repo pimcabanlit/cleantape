@@ -15,6 +15,7 @@ import { routes } from '../src/App';
 import { bounds, pack } from '../src/tape/pack';
 import { dayWords, findingText, manilaTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
 import { theme } from '../src/theme/theme';
+import { postText, xPostUrl } from '../shared/share';
 
 const fixture = (name: string): TapeView => JSON.parse(readFileSync(join('test', 'fixtures', 'views', `${name}.json`), 'utf8'));
 const DONE = fixture('tape-done');
@@ -70,6 +71,20 @@ describe('the tape page', () => {
     expect(screen.getByText(/^Today's tape · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time$/)).toBeTruthy();
     expect(screen.getByText(/traded in their trending pools in 24 hours/).textContent).toContain(`$3.44M`);
     expect(document.title).toMatch(/Today's tape/);
+  });
+
+  it('offers the tape’s share link and an X post of its finding, but not while it is being checked', async () => {
+    serve({ status: 200, body: DONE });
+    show('/');
+    await h1(/thin exit/);
+    const share = screen.getByRole('region', { name: 'Share this tape' });
+    const url = `${window.location.origin}/s/tape/${DONE.day}`;
+    expect(within(share).getByRole('link', { name: 'Post on X' }).getAttribute('href')).toBe(xPostUrl(postText(findingText(tapeFinding(DONE))), url));
+    cleanup();
+    serve({ status: 200, body: RUNNING });
+    show('/');
+    await h1(/./);
+    expect(screen.queryByRole('region', { name: 'Share this tape' })).toBeNull();
   });
 
   it('lists every token, few wallets first, each linked to its check with both pills, lines and its figure', async () => {

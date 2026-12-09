@@ -5,7 +5,7 @@ import type { ActivityContext, CheckView, ExitContext } from '../../shared/check
 import type { ActivitySignals } from '../../server/checks/activity';
 import type { Evidence, Line } from '../../server/checks/common';
 import type { ExitSignals } from '../../server/checks/exit';
-import { shortAddress } from '../../shared/validate';
+import { shortAddress } from '../../shared/validate.js';
 import type { Answer } from '../theme/theme';
 
 /** Each label's words and its colour (look-and-feel.md, Rules 3). */
@@ -140,6 +140,17 @@ export function tokenTitle(views: (CheckView | undefined)[], mint: string): stri
   for (const v of views) if (v?.token.symbol) return v.token.symbol;
   for (const v of views) if (v?.token.name) return v.token.name;
   return shortAddress(mint);
+}
+
+/** A phrase as plain text. */
+export function phraseText(p: Phrase): string {
+  return `${p.before ?? ''}${p.key}${p.after ?? ''}`;
+}
+
+/** The check's title as one string (the page's h1, word for word), for the share card and the X post. */
+export function checkFindingText(activity: CheckView | undefined, exit: CheckView | undefined, mint: string): string {
+  const parts = [activity && phraseText(activityFinding(activity)), exit && phraseText(exitFinding(exit))].filter(Boolean);
+  return `${tokenTitle([activity, exit], mint)}: ${parts.length ? parts.join(', and ') : 'checking who is trading it and whether its holders could get out'}`;
 }
 
 /** One sentence per extra line (data dictionary, `checks.lines`). */

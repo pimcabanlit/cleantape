@@ -4,15 +4,18 @@
 // evidence linked to Solscan only, untrusted names shown as text, and each state (loading, not found,
 // a refusal with its stored answer, a failure). Plus the words and numbers it uses.
 import { ThemeProvider } from '@mui/material/styles';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ExitSignals } from '../server/checks/exit';
 import type { CheckView } from '../shared/check';
+import { postText, xPostUrl } from '../shared/share';
 import { routes } from '../src/App';
 import {
   activityFinding,
+  checkFindingText,
   evidenceUrl,
   exitFinding,
   lineSentence,
@@ -70,9 +73,49 @@ describe('the token check page', () => {
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
       expect(h1.textContent, folder).toContain(activityFinding(a).key);
       expect(h1.textContent, folder).toContain(exitFinding(e).key);
+      expect(h1.textContent, folder).toBe(checkFindingText(a, e, a.mint));
       expect(calls.sort()).toEqual([`/api/check/${a.mint}/activity`, `/api/check/${a.mint}/exit`]);
+      // One market buyer is "the one top holder ... owns", several are "the N top holders ... own".
+      const buyers = (e.signals as ExitSignals).E2.value?.count ?? 0;
+      if (folder === 'JUP-JUPy' || folder === 'ZEREBRO-8x5V') {
+        const said = buyers === 1 ? /The one top holder who bought on the market owns \$/ : new RegExp(`The ${buyers} top holders who bought on the market own \\$`);
+        expect(document.body.textContent, folder).toMatch(said);
+      }
       cleanup();
     }
+  });
+
+  it('offers the share link and an X post of the finding once both answers are in', async () => {
+    const a = view('JUP-live-JUPy', 'activity');
+    const e = view('JUP-live-JUPy', 'exit');
+    serve({ activity: ok(a), exit: ok(e) });
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    show(`/token/${a.mint}`);
+    const share = await screen.findByRole('region', { name: 'Share this check' });
+    const url = `${window.location.origin}/s/token/${a.mint}`;
+    const x = within(share).getByRole('link', { name: 'Post on X' });
+    expect(x.getAttribute('href')).toBe(xPostUrl(postText(checkFindingText(a, e, a.mint)), url));
+    expect(x.getAttribute('rel')).toBe('noopener noreferrer');
+    fireEvent.click(within(share).getByRole('button', { name: 'Copy share link' }));
+    await within(share).findByRole('button', { name: 'Link copied' });
+    expect(writeText).toHaveBeenCalledWith(url);
+  });
+
+  it('shows the link to copy by hand when the clipboard refuses, and no share bar before both answers', async () => {
+    const a = view('JUP-JUPy', 'activity');
+    const e = view('JUP-JUPy', 'exit');
+    serve({ activity: ok(a), exit: 'hang' });
+    show(`/token/${a.mint}`);
+    await screen.findByRole('heading', { level: 2, name: 'Who is trading it' });
+    expect(screen.queryByRole('region', { name: 'Share this check' })).toBeNull();
+    cleanup();
+    serve({ activity: ok(a), exit: ok(e) });
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: async () => Promise.reject(new Error('denied')) } });
+    show(`/token/${a.mint}`);
+    const share = await screen.findByRole('region', { name: 'Share this check' });
+    fireEvent.click(within(share).getByRole('button', { name: 'Copy share link' }));
+    await within(share).findByText(`Couldn't copy. The link: ${window.location.origin}/s/token/${a.mint}`);
   });
 
   it('links every evidence item to Solscan and nothing else', async () => {
