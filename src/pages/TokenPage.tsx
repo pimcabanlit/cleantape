@@ -8,7 +8,9 @@ import { useState } from 'react';
 import { Link as RouterLink, useParams } from 'react-router';
 import type { ActivityContext, CheckView } from '../../shared/check';
 import { isAddress, shortAddress } from '../../shared/validate';
-import { activityFinding, checkedAt, count, exitFinding, poolUrl, tokenTitle, type Phrase } from '../check/words';
+import { activityFinding, checkedAt, checkFindingText, count, exitFinding, poolUrl, tokenTitle, type Phrase } from '../check/words';
+import { ShareBar } from '../components/ShareBar';
+import { tokenSharePath } from '../../shared/share';
 import { useCheck, type CheckState } from '../check/useCheck';
 import { CheckForm } from '../components/CheckForm';
 import { ActivityCard, ExitCard, PendingCard } from '../components/check/AnswerCards';
@@ -144,6 +146,12 @@ export function TokenPage() {
         {a ? <ActivityCard view={a} onEvidence={() => setEvidenceOpen(true)} /> : <PendingCard answer="activity" state={activity as Pending} />}
         {e ? <ExitCard view={e} onEvidence={() => setEvidenceOpen(true)} /> : <PendingCard answer="exit" state={exit as Pending} />}
       </Box>
+
+      {a && e && (
+        <Box sx={{ mb: 3 }}>
+          <ShareBar path={tokenSharePath(mint)} finding={checkFindingText(a, e, mint)} label="Share this check" />
+        </Box>
+      )}
 
       <Box sx={{ mb: 2 }}>
         <FactTiles activity={a} exit={e} />

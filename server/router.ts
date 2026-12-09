@@ -6,6 +6,7 @@ import { getDb, type Db } from './db/client.js';
 import { problem } from './http.js';
 import { checkRoute, MESSAGES } from './routes/check.js';
 import { health } from './routes/health.js';
+import { tapeCardRoute, tapeShareRoute, tokenCardRoute, tokenShareRoute } from './routes/share.js';
 import { cronAuthorized, cronSecret, cronTapeRoute, TAPE_MESSAGES, tapeRoute } from './routes/tape.js';
 import { WALLET_MESSAGES, walletRoute } from './routes/wallet.js';
 import { SAMPLE_WALLET } from '../shared/wallet.js';
@@ -36,6 +37,8 @@ const live: Deps = {
 
 const CHECK_PATH = /^\/api\/check\/([^/]+)\/([^/]+)$/;
 const TAPE_PATH = /^\/api\/tape\/([^/]+)$/;
+/** Share cards (`/api/card/...`) and share links (`/s/...`, rewritten here by vercel.json). */
+const SHARE_PATH = /^\/(api\/card|s)\/(token|tape)\/([^/]+)$/;
 
 export async function route(request: Request, deps: Deps = live): Promise<Response> {
   const { pathname } = new URL(request.url);
@@ -92,6 +95,16 @@ export async function route(request: Request, deps: Deps = live): Promise<Respon
     const db = deps.db();
     if (!db) return problem(503, 'unavailable', TAPE_MESSAGES.unavailable);
     return tapeRoute(request, tape[1]!, { db, now: deps.now ?? live.now! });
+  }
+
+  const share = SHARE_PATH.exec(path);
+  if (share) {
+    const db = deps.db();
+    if (!db) return problem(503, 'unavailable', TAPE_MESSAGES.unavailable);
+    const [, kind, what, id] = share as unknown as [string, 'api/card' | 's', 'token' | 'tape', string];
+    const now = deps.now ?? live.now!;
+    if (kind === 'api/card') return what === 'token' ? tokenCardRoute(request, id, { db }) : tapeCardRoute(request, id, { db, now });
+    return what === 'token' ? tokenShareRoute(request, id, { db }) : tapeShareRoute(request, id, { db, now });
   }
 
   return problem(404, 'not_found', 'There is no such API route.');

@@ -247,6 +247,14 @@ colour, one supporting line, the two pills, the units chart and the nested circl
 the mark, "Data by CoinGecko API" and "Labels are CleanTape's own. Not financial advice." No price, no
 call to action.
 
+Built Dec 9 (`server/card.ts`): the kicker ("Token check · Wed, Dec 9, 12:17 PM UTC", or "Trending Solana
+tokens · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time"), the finding as the page states it with its
+key phrases in their colours (Outfit 600, 46 to 60px by length), then each question with its pills: a
+check's answer and its confidence, or the tape's count of each label as its own pill, so a colour keeps
+one meaning. A stranger's name is cut to 24 characters. The units chart and the circles are not drawn
+yet. On the pages, "Copy share link" and "Post on X" (outlined buttons, `--ink` on `--guide`) sit under
+the answer cards of a check and under the tape's title once the day's check is done.
+
 ## Every page's own states
 
 Loading (a dashed panel holding each answer's space with "Checking the trades…" or "Reading the

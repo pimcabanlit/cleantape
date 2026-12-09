@@ -377,6 +377,13 @@ The rules for every phase:
    answers, the date and "Data by Coingecko API") so it unfurls on X and in chats.
    Done when: a token check's link shows its card in a link-preview checker, with the attribution, and
    the card's numbers match the page's.
+   Status (Dec 9, night): **in code.** `/s/token/:mint` and `/s/tape/:date` carry the Open Graph and X
+   tags and send a visitor on; `/api/card/...` draws the 1200 × 630 card from stored answers with satori
+   and resvg (new dependencies, MPL-2.0, `npm audit` clean), with the page's own words; the pages offer
+   "Copy share link" and "Post on X" (X's post intent, with the finding, "Data by CoinGecko API" and "not
+   financial advice"). `test/share.test.ts` checks the card's words against the page's, a hostile name
+   cut and escaped, the tags, the versions, each refusal and that no route calls CoinGecko. What is left
+   of "Done when": a link-preview check on a preview or production.
 
 ### Phase 5: Guardrails and polish (Sun Dec 13 to Mon Dec 14)
 

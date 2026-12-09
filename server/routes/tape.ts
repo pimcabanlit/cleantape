@@ -50,7 +50,7 @@ export async function cronTapeRoute(request: Request, deps: TapeDeps & { secret:
 }
 
 /** A real calendar day: 2026-02-30 is not one. */
-function isDay(text: string): boolean {
+export function isDay(text: string): boolean {
   if (!DATE_RE.test(text)) return false;
   const parsed = new Date(`${text}T00:00:00Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === text;
