@@ -18,7 +18,9 @@ a stored `checks.state` is only `complete` or `partial`; and `jsonb` columns def
 object, never `null`. A test compares every table and column with this page.
 
 **Dec 9:** the second migration (`0001_check_gaps_context.sql`, Phase 4, task 1) adds `checks.gaps` and
-`checks.context`, so a stored answer holds everything the token check page shows.
+`checks.context`, so a stored answer holds everything the token check page shows. The third
+(`0002_tape_entry_pool_figures.sql`, Phase 4, task 2) adds the trending pool's DEX, 24-hour volume and
+trades to `tape_entries`, which the tape's bubbles and rows show.
 
 ## Conventions
 
@@ -126,6 +128,9 @@ One answer about one token, as computed. A token check is two rows, one per answ
 | `mint` | `text` | Part of the primary key |
 | `trending_rank` | `integer` | Its place in CoinGecko's trending pools that day |
 | `pool` | `text` | The trending pool's address |
+| `dex` | `text`, nullable | The trending pool's DEX, by the name CoinGecko gives it (cut to 32 characters; untrusted). Added Dec 9 (`0002_tape_entry_pool_figures.sql`) |
+| `volume_24h_usd` | `double precision`, nullable | The trending pool's 24-hour volume that day, as listed; `null` when not a number. Added Dec 9 |
+| `trades_24h` | `integer`, nullable | The trending pool's buys and sells in 24 hours that day, as listed. Added Dec 9 |
 | `activity_check`, `exit_check` | `uuid`, nullable | References `checks`; `null` while pending |
 | `state` | `text` | `pending`, `checked`, `skipped` (CoinGecko has no Solana token at that address). A token with no pool deep enough is `checked`, with no label, and ranks last |
 

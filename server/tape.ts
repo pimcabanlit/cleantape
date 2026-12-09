@@ -12,7 +12,8 @@ import type { Db } from './db/client.js';
 import { checks, tapeDays, tapeEntries, usageCounters } from './db/schema.js';
 import { CG_CONCURRENCY, TAPE_BUDGET_MS } from './limits.js';
 import type { Settings } from './settings.js';
-import { isFresh, latestRow, runAnswer, type Row } from './store.js';
+import type { TapeAnswer, TapeRow, TapeView } from '../shared/tape.js';
+import { cleanText, isFresh, latestRow, runAnswer, view, type Row } from './store.js';
 
 /** Quote tokens: when a trending pool's base is one of these and its quote isn't, the quote is the token. */
 export const QUOTE_MINTS: ReadonlySet<string> = new Set([
@@ -30,13 +31,35 @@ const mintOf = (id: unknown): string | null => {
   return isAddress(mint) ? mint : null;
 };
 
+/** A trending pool's token and its own figures that day. */
+export interface TapePick {
+  mint: string;
+  pool: string;
+  rank: number;
+  dex: string | null;
+  volume24hUsd: number | null;
+  trades24h: number | null;
+}
+
+const figure = (value: unknown): number | null => {
+  const n = typeof value === 'string' ? Number(value) : value;
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null;
+};
+
+/** Longest DEX name kept; it is untrusted text from CoinGecko. */
+const DEX_MAX_CHARS = 32;
+
 /**
  * The day's tokens in trending order: each pool's token (its base, unless the base is a quote token),
  * distinct, leaving out pools of two quote tokens.
  */
-export function tapeEntriesFrom(trending: TrendingPools, size: number): { mint: string; pool: string; rank: number }[] {
-  const out: { mint: string; pool: string; rank: number }[] = [];
+export function tapeEntriesFrom(trending: TrendingPools, size: number): TapePick[] {
+  const out: TapePick[] = [];
   const seen = new Set<string>();
+  const dexNames = new Map<string, unknown>();
+  for (const item of (trending as { included?: { id?: unknown; type?: unknown; attributes?: { name?: unknown } }[] }).included ?? []) {
+    if (item?.type === 'dex' && typeof item.id === 'string') dexNames.set(item.id, item.attributes?.name);
+  }
   for (const pool of trending.data ?? []) {
     if (out.length >= size) break;
     const rel = (pool as unknown as { relationships?: Record<string, { data?: { id?: string } }> }).relationships;
@@ -45,10 +68,23 @@ export function tapeEntriesFrom(trending: TrendingPools, size: number): { mint: 
     // A pool of two quote tokens (SOL/USDC) has no token for the tape.
     if (base && quote && QUOTE_MINTS.has(base) && QUOTE_MINTS.has(quote)) continue;
     const mint = base && QUOTE_MINTS.has(base) && quote ? quote : base;
-    const address = (pool.attributes as { address?: unknown } | undefined)?.address;
+    const attrs = pool.attributes as
+      | { address?: unknown; volume_usd?: { h24?: unknown }; transactions?: { h24?: { buys?: unknown; sells?: unknown } } }
+      | undefined;
+    const address = attrs?.address;
     if (!mint || typeof address !== 'string' || !isAddress(address) || seen.has(mint)) continue;
     seen.add(mint);
-    out.push({ mint, pool: address, rank: out.length + 1 });
+    const dexId = rel?.dex?.data?.id;
+    const buys = figure(attrs?.transactions?.h24?.buys);
+    const sells = figure(attrs?.transactions?.h24?.sells);
+    out.push({
+      mint,
+      pool: address,
+      rank: out.length + 1,
+      dex: cleanText(dexNames.get(dexId ?? '') ?? dexId, DEX_MAX_CHARS),
+      volume24hUsd: figure(attrs?.volume_usd?.h24),
+      trades24h: buys !== null && sells !== null ? Math.round(buys + sells) : null,
+    });
   }
   return out;
 }
@@ -120,7 +156,18 @@ export async function runTape(deps: TapeDeps): Promise<TapeRun> {
     }
     await db
       .insert(tapeEntries)
-      .values(picked.map((p) => ({ day, mint: p.mint, pool: p.pool, trendingRank: p.rank, state: 'pending' })))
+      .values(
+        picked.map((p) => ({
+          day,
+          mint: p.mint,
+          pool: p.pool,
+          trendingRank: p.rank,
+          dex: p.dex,
+          volume24hUsd: p.volume24hUsd,
+          trades24h: p.trades24h,
+          state: 'pending',
+        })),
+      )
       .onConflictDoNothing();
     await db.update(tapeDays).set({ entries: picked.length }).where(eq(tapeDays.day, day));
     entries = await db.select().from(tapeEntries).where(eq(tapeEntries.day, day)).orderBy(asc(tapeEntries.trendingRank));
@@ -182,47 +229,32 @@ export async function runTape(deps: TapeDeps): Promise<TapeRun> {
 
 // ---------------------------------------------------------------------------------------------- reading
 
-export interface TapeRow {
-  mint: string;
-  rank: number;
-  pool: string;
-  state: 'pending' | 'checked' | 'skipped';
-  token: { name: string | null; symbol: string | null };
-  activity: { label: string | null; confidence: string; topFive: number | null; madeAt: string } | null;
-  exit: { label: string | null; confidence: string; ratio: number | null; madeAt: string } | null;
-}
-
-export interface TapeView {
-  day: string;
-  state: 'running' | 'done' | 'partial' | 'failed';
-  startedAt: string;
-  finishedAt: string | null;
-  entries: number;
-  checked: number;
-  /** Ranked by how concentrated the trading is: few wallets first, then mixed, spread, no answer; then the top-5 share. */
-  rows: TapeRow[];
-  /** Every day with a tape, newest first, for the links to past tapes. */
-  days: string[];
-}
-
 const ORDER: Record<string, number> = { few_wallets: 0, mixed: 1, spread: 2 };
+
+/** The top-5 share (A5) of an activity answer, or null. */
+function topFive(answer: TapeAnswer | null): number | null {
+  const value = (answer?.signals as Record<string, { value?: unknown }> | undefined)?.A5?.value;
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
 
 export function rankRows(rows: TapeRow[]): TapeRow[] {
   return [...rows].sort((a, b) => {
     const la = ORDER[a.activity?.label ?? ''] ?? 3;
     const lb = ORDER[b.activity?.label ?? ''] ?? 3;
     if (la !== lb) return la - lb;
-    const sa = a.activity?.topFive ?? -1;
-    const sb = b.activity?.topFive ?? -1;
+    const sa = topFive(a.activity) ?? -1;
+    const sb = topFive(b.activity) ?? -1;
     if (sa !== sb) return sb - sa;
     return a.rank - b.rank;
   });
 }
 
-const signal = (row: Row | undefined, key: string): number | null => {
-  const value = (row?.signals as Record<string, { value?: unknown }> | undefined)?.[key]?.value;
-  return typeof value === 'number' && Number.isFinite(value) ? value : null;
-};
+/** A stored answer as the tape shows it: its view without evidence and coverage. */
+function tapeAnswer(row: Row | undefined): TapeAnswer | null {
+  if (!row) return null;
+  const { answer, label, lines, confidence, gaps, signals, context, state, madeAt, methodologyVersion, pool } = view(row, false);
+  return { answer, label, lines, confidence, gaps, signals, context, state, madeAt, methodologyVersion, pool };
+}
 
 /**
  * A stored day's tape, or null when there is none. `day` is a UTC date, or 'latest'. A past day left
@@ -257,10 +289,13 @@ export async function readTape(db: Db, day: string | 'latest', now: Date): Promi
           mint: e.mint,
           rank: e.trendingRank,
           pool: e.pool,
+          dex: e.dex,
+          volume24hUsd: e.volume24hUsd,
+          trades24h: e.trades24h,
           state: e.state as TapeRow['state'],
           token: { name: a?.tokenName ?? x?.tokenName ?? null, symbol: a?.tokenSymbol ?? x?.tokenSymbol ?? null },
-          activity: a ? { label: a.label, confidence: a.confidence, topFive: signal(a, 'A5'), madeAt: a.madeAt.toISOString() } : null,
-          exit: x ? { label: x.label, confidence: x.confidence, ratio: signal(x, 'E4'), madeAt: x.madeAt.toISOString() } : null,
+          activity: tapeAnswer(a),
+          exit: tapeAnswer(x),
         };
       }),
     ),

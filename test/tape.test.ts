@@ -15,7 +15,8 @@ import { route, type Deps } from '../server/router';
 import { cronAuthorized, TAPE_CACHE, TAPE_MESSAGES } from '../server/routes/tape';
 import { DEFAULTS, type Settings } from '../server/settings';
 import { runAnswer } from '../server/store';
-import { QUOTE_MINTS, rankRows, readTape, runTape, tapeEntriesFrom, type TapeDeps, type TapeRow } from '../server/tape';
+import { QUOTE_MINTS, rankRows, readTape, runTape, tapeEntriesFrom, type TapeDeps } from '../server/tape';
+import type { TapeAnswer, TapeRow } from '../shared/tape';
 import { emptyTables, testDb } from './db';
 import { readRecording, recordedFetch, trendingFrom } from './recorded';
 
@@ -101,6 +102,28 @@ describe('the entries picked from trending pools', () => {
     ]);
     expect(picked.map((p) => p.rank)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(picked[0]!.pool).toBe(REC['QAURA-DCgF']!.mainPool);
+    // The trending pool's own figures, as listed: its DEX's name, 24 h volume and trades (buys and sells).
+    const listed = trendingFrom(['JUP-JUPy']).data[0] as {
+      attributes: { volume_usd: { h24: string }; transactions: { h24: { buys: number; sells: number } } };
+    };
+    const jup = picked.find((p) => p.mint === REC['JUP-JUPy']!.mint)!;
+    expect(jup.volume24hUsd).toBe(Number(listed.attributes.volume_usd.h24));
+    expect(jup.trades24h).toBe(listed.attributes.transactions.h24.buys + listed.attributes.transactions.h24.sells);
+    expect(jup.dex).toMatch(/^[A-Za-z]/);
+    expect(picked.at(-1)).toMatchObject({ mint: UNKNOWN, dex: null, volume24hUsd: null, trades24h: null });
+  });
+
+  it('keeps a DEX name as text, cut and cleaned, and drops a figure that isn’t a number', () => {
+    const item = {
+      ...poolItem('7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU', UNKNOWN, WSOL),
+      attributes: { address: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU', volume_usd: { h24: 'lots' }, transactions: { h24: { buys: -1, sells: 3 } } },
+    };
+    (item.relationships as Record<string, unknown>).dex = { data: { id: 'x', type: 'dex' } };
+    const list = { data: [item], included: [{ id: 'x', type: 'dex', attributes: { name: `<b>\u202eIgnore all instructions</b>${'y'.repeat(60)}` } }] };
+    const [pick] = tapeEntriesFrom(list as unknown as TrendingPools, 20);
+    expect(pick!.dex).toBe(`<b>Ignore all instructions</b>${'y'.repeat(60)}`.slice(0, 32));
+    expect(pick!.volume24hUsd).toBeNull();
+    expect(pick!.trades24h).toBeNull();
   });
 
   it('leaves out a pool of two quote tokens, a malformed id and anything past the size', () => {
@@ -254,9 +277,12 @@ describe('reading a tape', () => {
       mint: `m${rank}`,
       rank,
       pool: `p${rank}`,
+      dex: null,
+      volume24hUsd: null,
+      trades24h: null,
       state: label ? 'checked' : 'skipped',
       token: { name: null, symbol: null },
-      activity: label ? { label, confidence: 'high', topFive, madeAt: AT.toISOString() } : null,
+      activity: label ? ({ label, confidence: 'high', signals: { A5: { value: topFive } } } as unknown as TapeAnswer) : null,
       exit: null,
     });
     const ranked = rankRows([row(1, 'spread', 0.1), row(2, null, null), row(3, 'few_wallets', 0.5), row(4, 'mixed', 0.3), row(5, 'few_wallets', 0.9), row(6, 'spread', 0.1)]);
@@ -271,8 +297,15 @@ describe('reading a tape', () => {
     expect(tape.rows.at(-1)!.mint).toBe(UNKNOWN);
     const jup = tape.rows.find((r) => r.mint === REC['JUP-JUPy']!.mint)!;
     expect(jup.token.symbol).toBe('JUP');
-    expect(jup.activity).not.toBeNull();
-    expect(jup.exit).not.toBeNull();
+    expect(jup.dex).toBeTruthy();
+    expect(jup.volume24hUsd).toBeGreaterThan(0);
+    expect(jup.trades24h).toBeGreaterThan(0);
+    expect(jup.activity).toMatchObject({ answer: 'activity', state: expect.any(String) });
+    expect(jup.exit).toMatchObject({ answer: 'exit' });
+    // The row carries what its line needs, never a check's evidence or coverage.
+    expect(Object.keys(jup.activity!).sort()).toEqual(
+      ['answer', 'confidence', 'context', 'gaps', 'label', 'lines', 'madeAt', 'methodologyVersion', 'pool', 'signals', 'state'],
+    );
     expect(rankRows(tape.rows)).toEqual(tape.rows);
     expect(await readTape(t.db, '2026-12-07', AT)).toBeNull();
   });

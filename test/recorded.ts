@@ -129,10 +129,15 @@ export function recordedModule(folder: string, db: Db, now: () => Date, settings
  * token's pools, in the order given.
  */
 export function trendingFrom(folders: string[]): { data: unknown[]; included: unknown[] } {
+  const included = new Map<string, unknown>();
   const data = folders.map((folder) => {
     const rec = readRecording(folder);
-    const listed = (body(folder, 'tokenPools.json')?.body as { data: { attributes: { address: string } }[] }).data;
-    return listed.find((p) => p.attributes.address === rec.mainPool) ?? listed[0]!;
+    const listed = body(folder, 'tokenPools.json')?.body as {
+      data: { attributes: { address: string } }[];
+      included?: { id: string; type: string }[];
+    };
+    for (const item of listed.included ?? []) if (item.type === 'dex') included.set(item.id, item);
+    return listed.data.find((p) => p.attributes.address === rec.mainPool) ?? listed.data[0]!;
   });
-  return { data, included: [] };
+  return { data, included: [...included.values()] };
 }

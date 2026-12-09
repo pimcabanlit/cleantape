@@ -4,6 +4,7 @@ import { sql } from 'drizzle-orm';
 import {
   check,
   date,
+  doublePrecision,
   index,
   integer,
   jsonb,
@@ -114,6 +115,10 @@ export const tapeEntries = pgTable(
     mint: text('mint').notNull(),
     trendingRank: integer('trending_rank').notNull(),
     pool: text('pool').notNull(),
+    /** The trending pool's own figures that day, as CoinGecko listed them. Added Dec 9. */
+    dex: text('dex'),
+    volume24hUsd: doublePrecision('volume_24h_usd'),
+    trades24h: integer('trades_24h'),
     activityCheck: uuid('activity_check').references(() => checks.id),
     exitCheck: uuid('exit_check').references(() => checks.id),
     state: text('state').notNull().default('pending'),
