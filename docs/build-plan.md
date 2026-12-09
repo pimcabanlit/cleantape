@@ -448,6 +448,12 @@ order if time runs short.
    public. README complete: setup steps, `env.example`, "How Coingecko API is used", "How Solana is
    used", two to four screenshots, built from scratch and not on a recipe, and the validation results.
    Done when: the scan is clean, the repo opens logged out, and a fresh clone runs from the README.
+   Status (Dec 9): **public since Dec 9, 9:06 PM Manila** (Pim), after a search of the whole history for
+   anything shaped like a CoinGecko key, a database URL or the cron secret found none (CI's gitleaks scans
+   each push). **README written for judges** (what it does, the pages to try, the two answers, accuracy
+   with the validation set and the forward test, every CoinGecko endpoint with its cache, how Solana is
+   used, privacy, how it differs, how to run it, how it's built, four screenshots in `docs/screenshots/`).
+   Left: a full-history gitleaks run, and a fresh clone run from the README.
 3. **Production deploy and the video.** With Pim's go-ahead, the production deploy, then one run of
    the day's job on it. Then the video, at most 3 minutes (Judge's walkthrough), uploaded where anyone
    with the link can watch it.
@@ -514,9 +520,9 @@ From [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA) and th
 - [ ] Link to the live app, public and working without sign-in
 - [ ] Public GitHub repo, full-history gitleaks scan clean
 - [ ] Demo video of at most 3 minutes (YouTube, Loom or X), viewable by anyone with the link
-- [ ] README: setup steps and `env.example` (no real keys), "How Coingecko API is used", "How Solana is
+- [x] README: setup steps and `env.example` (no real keys), "How Coingecko API is used", "How Solana is
       used", two to four screenshots or GIFs
-- [ ] README says it was built during the hackathon (from Dec 1) and not on a Builder Kit recipe, with
+- [x] README says it was built during the hackathon (from Dec 1) and not on a Builder Kit recipe, with
       commit history to show it
 - [ ] "Data by Coingecko API" wherever Coingecko data is shown (pages, share cards, embeds), following
       the attribution guide
