@@ -1,0 +1,83 @@
+// The words and numbers of the tape page, from a TapeView (shared/tape.ts). Pure functions, so every
+// sentence is tested. Each row's lines are the token check's own findings (src/check/words.ts), so a
+// token reads the same on the tape and on its check. Labels describe the trading, never the people.
+import type { CheckView } from '../../shared/check';
+import type { TapeAnswer, TapeRow, TapeView } from '../../shared/tape';
+import { shortAddress } from '../../shared/validate';
+import { activityFinding, exitFinding, LABELS, type Phrase } from '../check/words';
+
+/** What the tape calls a token: its symbol, its name, or its short mint. Untrusted text, shown as text. */
+export function rowTitle(row: TapeRow): string {
+  return row.token.symbol ?? row.token.name ?? shortAddress(row.mint);
+}
+
+const asView = (answer: TapeAnswer) => answer as unknown as CheckView;
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const phraseText = (p: Phrase) => sentence(`${p.before ?? ''}${p.key}${p.after ?? ''}`);
+
+/** A row's line under each pill: the check's finding, or why there is no answer. */
+export function rowLine(row: TapeRow, answer: 'activity' | 'exit'): string {
+  if (row.state === 'skipped') return 'CoinGecko has no Solana token at this address.';
+  const a = row[answer];
+  if (!a) return "The day's check didn't reach it.";
+  return phraseText(answer === 'activity' ? activityFinding(asView(a)) : exitFinding(asView(a)));
+}
+
+/** The pill for one answer: its label's words and colour, or a dashed "no answer". */
+export function rowPill(row: TapeRow, answer: 'activity' | 'exit') {
+  const a = row[answer];
+  if (row.state === 'skipped') return { kind: 'none' as const, words: 'Not found' };
+  if (!a) return { kind: 'none' as const, words: 'Not checked' };
+  const label = a.label ? LABELS[a.label] : undefined;
+  if (!label) return { kind: 'none' as const, words: 'No answer' };
+  return { kind: 'answer' as const, words: label.words, answer: label.answer };
+}
+
+/** Rows with an answer of each activity label, in the tape's order. */
+function byLabel(tape: TapeView, label: string) {
+  return tape.rows.filter((r) => r.activity?.label === label);
+}
+
+/**
+ * The finding as the title (look-and-feel.md, Rules 4): how many of the day's tokens are traded mostly
+ * by a few wallets, else how many are spread across many traders.
+ */
+export function tapeFinding(tape: TapeView): Phrase & { lead: string } {
+  const answered = tape.rows.filter((r) => r.activity?.label);
+  const lead = `Of ${tape.entries} trending token${tape.entries === 1 ? '' : 's'}, `;
+  if (answered.length === 0) {
+    return tape.state === 'running'
+      ? { lead: '', key: "Today's trending tokens are being checked", answer: null }
+      : { lead, key: 'none had enough trading data to say who is trading it', answer: null };
+  }
+  const few = byLabel(tape, 'few_wallets');
+  if (few.length > 0) {
+    return { lead, key: few.length === 1 ? `${rowTitle(few[0]!)} is traded mostly by a few wallets` : `${few.length} are traded mostly by a few wallets`, answer: 'few' };
+  }
+  const spread = byLabel(tape, 'spread');
+  if (spread.length === 1) return { lead, key: `only ${rowTitle(spread[0]!)} is traded by many people`, answer: 'spread' };
+  if (spread.length > 1) return { lead, key: `${spread.length} are traded by many people`, answer: 'spread' };
+  return { lead, key: 'none is traded by many people', answer: 'mixed' };
+}
+
+/** The 24-hour volume of the day's trending pools, summed; null when none was listed. */
+export function totalVolume(tape: TapeView): number | null {
+  const values = tape.rows.map((r) => r.volume24hUsd).filter((v): v is number => v !== null);
+  return values.length ? values.reduce((a, b) => a + b, 0) : null;
+}
+
+/** "Tue, Dec 8, 2026" for a UTC day, read as that calendar day. */
+export function dayWords(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+/** "9:10 AM" in Manila, where the tape is made each morning. */
+export function manilaTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' });
+}

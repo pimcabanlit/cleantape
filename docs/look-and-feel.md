@@ -178,6 +178,11 @@ underneath. At 375px the nav wraps under the mark.
 - The bubble chart beside the title (under it at 375px), with its caption.
 - "Ranked by how concentrated the trading is", then one tape row per token, few wallets first.
 - Under the list: the disclaimer, a link to Method, past tapes by date.
+- Built Dec 9 (`src/pages/TapePage.tsx`): each row's line under a pill is the token check's own finding,
+  so a token reads the same in both places; a row with no answer has a dashed "No answer" pill, and a low
+  confidence adds the amber outline pill. The bubbles draw only tokens whose trending pool lists 24-hour
+  volume, and the caption says how many are left out. The symbol is the row's link, stretched over the
+  card, and the card shows the focus ring. Search by name is not built yet: the input takes a mint.
 
 ### A token check (`/token/:mint`)
 
