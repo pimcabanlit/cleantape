@@ -45,10 +45,11 @@ function poolsOf(folder: string): string[] {
 }
 
 /**
- * A fetch serving several recordings at once, each call routed to the recording of its mint or pool, and
- * `/trending_pools` answered by `trending` (404 when not given). A call no recording made gets a 404.
+ * A fetch serving several recordings at once, each call routed to the recording of its mint or pool,
+ * `/trending_pools` answered by `trending` and a wallet's `/balances` by `wallet` (404 when not given).
+ * A call no recording made gets a 404.
  */
-export function recordedFetch(folders: string[], trending?: () => Reply) {
+export function recordedFetch(folders: string[], trending?: () => Reply, wallet?: (address: string) => Reply) {
   const recs = folders.map((folder) => ({ folder, rec: readRecording(folder), pools: poolsOf(folder) }));
   const byMint = new Map(recs.map((r) => [r.rec.mint, r]));
   const byMainPool = new Map(recs.map((r) => [r.rec.mainPool, r]));
@@ -65,6 +66,7 @@ export function recordedFetch(folders: string[], trending?: () => Reply) {
   };
   const routes: [RegExp, (url: URL, m: RegExpMatchArray) => Reply][] = [
     [/\/trending_pools$/, () => (trending ? trending() : null)],
+    [/\/wallets\/([^/]+)\/balances$/, (_u, m) => (wallet ? wallet(m[1]!) : null)],
     [/\/tokens\/([^/]+)\/info$/, forMint('tokenInfo.json')],
     [/\/tokens\/([^/]+)\/pools$/, forMint('tokenPools.json')],
     [/\/tokens\/([^/]+)\/top_traders$/, forMint('topTraders.json')],

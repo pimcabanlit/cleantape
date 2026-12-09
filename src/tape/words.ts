@@ -16,10 +16,10 @@ const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const phraseText = (p: Phrase) => sentence(`${p.before ?? ''}${p.key}${p.after ?? ''}`);
 
 /** A row's line under each pill: the check's finding, or why there is no answer. */
-export function rowLine(row: TapeRow, answer: 'activity' | 'exit'): string {
+export function rowLine(row: TapeRow, answer: 'activity' | 'exit', notReached = "The day's check didn't reach it."): string {
   if (row.state === 'skipped') return 'CoinGecko has no Solana token at this address.';
   const a = row[answer];
-  if (!a) return "The day's check didn't reach it.";
+  if (!a) return notReached;
   return phraseText(answer === 'activity' ? activityFinding(asView(a)) : exitFinding(asView(a)));
 }
 

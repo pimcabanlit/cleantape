@@ -5,6 +5,7 @@
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
+import type { ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import type { TapeRow } from '../../../shared/tape';
 import { shortAddress } from '../../../shared/validate';
@@ -15,7 +16,7 @@ import { AnswerPill } from '../AnswerPill';
 
 const QUESTION = { activity: 'Who is trading it', exit: 'Could the big holders get out' } as const;
 
-function AnswerColumn({ row, answer }: { row: TapeRow; answer: 'activity' | 'exit' }) {
+function AnswerColumn({ row, answer, notReached }: { row: TapeRow; answer: 'activity' | 'exit'; notReached?: string }) {
   const pill = rowPill(row, answer);
   const low = row[answer]?.confidence === 'low' && pill.kind === 'answer';
   return (
@@ -32,7 +33,7 @@ function AnswerColumn({ row, answer }: { row: TapeRow; answer: 'activity' | 'exi
         {low && <AnswerPill kind="confidence">{CONFIDENCE_WORDS.low}</AnswerPill>}
       </Box>
       <Typography variant="body2" sx={{ color: colour.soft, overflowWrap: 'anywhere' }}>
-        {rowLine(row, answer)}
+        {rowLine(row, answer, notReached)}
       </Typography>
     </Box>
   );
@@ -56,7 +57,11 @@ function Figure({ row }: { row: TapeRow }) {
   ) : null;
 }
 
-export function TapeRows({ rows }: { rows: TapeRow[] }) {
+/**
+ * `figure` replaces the trending pool's figure (the wallet check shows the holding's value instead), and
+ * `notReached` the line for an answer not made yet.
+ */
+export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure?: (row: TapeRow) => ReactNode; notReached?: string }) {
   return (
     <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
       {rows.map((row) => (
@@ -98,10 +103,10 @@ export function TapeRows({ rows }: { rows: TapeRow[] }) {
               {row.dex ? ` · ${row.dex}` : ''}
             </Typography>
           </Box>
-          <AnswerColumn row={row} answer="activity" />
-          <AnswerColumn row={row} answer="exit" />
+          <AnswerColumn row={row} answer="activity" notReached={notReached} />
+          <AnswerColumn row={row} answer="exit" notReached={notReached} />
           <Box sx={{ flex: '0 1 170px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.5 }}>
-            <Figure row={row} />
+            {figure ? figure(row) : <Figure row={row} />}
           </Box>
         </Box>
       ))}
