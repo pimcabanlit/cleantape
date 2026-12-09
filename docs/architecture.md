@@ -83,7 +83,7 @@ timeout page. Such an answer is `partial` and is checked again on the next visit
 and fills the cache for that visit (`server/checks/gather.ts`, `withDeadline`).
 
 The route is `server/routes/check.ts` (Dec 9). It answers `200` with the answer (`shared/check.ts`,
-`CheckView`: the label, lines, confidence, gaps, signals, evidence, coverage, context, its time and
+`CheckView`: the label, lines, confidence, gaps, signals, evidence, coverage (without the cache keys, which stay stored), context, its time and
 whether it is fresh), or with the latest stored answer and a `notice` when refused; without a stored
 answer, `400` for a bad mint, `404` for a token not found, `429` at a cap or the per-minute budget, and
 `503` when paused or CoinGecko can't be reached, each as `{ error, message }`.

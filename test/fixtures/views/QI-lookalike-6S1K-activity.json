@@ -1,0 +1,121 @@
+{
+  "answer": "activity",
+  "mint": "6S1K9drmangp1ZQ3y4dUvNRR9M21TE2diamUSWkgxq1X",
+  "madeAt": "2026-12-08T00:35:38.871Z",
+  "state": "complete",
+  "token": {
+    "name": "Quantum Inu",
+    "symbol": "QI"
+  },
+  "pool": null,
+  "label": null,
+  "lines": [],
+  "confidence": "low",
+  "gaps": [
+    {
+      "code": "no_main_pool",
+      "note": "No pool of the token holds anything and traded in the last 24 hours"
+    }
+  ],
+  "signals": {
+    "A1": {
+      "value": null,
+      "window": "pool data, 1 h and 24 h",
+      "missing": "pool data"
+    },
+    "A2": {
+      "value": null,
+      "window": "pool data, 1 h and 24 h",
+      "missing": "pool data"
+    },
+    "A3": {
+      "value": null,
+      "window": "pool data, 24 h",
+      "missing": "depth"
+    },
+    "A4": {
+      "value": null,
+      "window": "pool data, 1 h and 24 h",
+      "missing": "pool data"
+    },
+    "A5": {
+      "value": null,
+      "window": "trade sample: no trades",
+      "missing": "no trades in the sample"
+    },
+    "A6": {
+      "value": null,
+      "window": "trade sample: no trades",
+      "missing": "no trades in the sample"
+    },
+    "A7": {
+      "value": {
+        "share": null,
+        "sources": [
+          "top_traders",
+          "sample"
+        ],
+        "wallets": 0
+      },
+      "window": "top traders: all time; trade sample: no trades"
+    },
+    "A8": {
+      "value": null,
+      "window": "trade sample: no trades",
+      "missing": "no trades in the sample"
+    }
+  },
+  "evidence": [],
+  "coverage": {
+    "pool": {
+      "status": "not_fetched",
+      "fetchedAt": null,
+      "freshness": null
+    },
+    "trades": {
+      "status": "not_fetched",
+      "fetchedAt": null,
+      "freshness": null
+    },
+    "tokenInfo": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T00:35:38.871Z",
+      "freshness": "live"
+    },
+    "tokenPools": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T00:35:38.871Z",
+      "freshness": "live"
+    },
+    "topTraders": {
+      "status": "ok",
+      "fetchedAt": "2026-12-08T00:35:38.871Z",
+      "freshness": "live"
+    }
+  },
+  "context": {
+    "age": {
+      "days": 2.459142025462963,
+      "from": "earliest_pool"
+    },
+    "depth": {
+      "usd": null,
+      "from": null
+    },
+    "sample": {
+      "to": null,
+      "from": null,
+      "size": 0,
+      "pages": 0,
+      "dropped": 0,
+      "complete": false,
+      "spanMinutes": null
+    },
+    "established": false,
+    "marketDepth": 9.0658709e-8,
+    "uniqueTraders24h": null
+  },
+  "methodologyVersion": "2026-12-09.1",
+  "current": true,
+  "fresh": true
+}

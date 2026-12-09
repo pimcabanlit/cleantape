@@ -144,7 +144,7 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 | Chart | Shows | Where | From the references |
 | --- | --- | --- | --- |
 | Units | 100 dots for a trade sample; the share made by the busiest 5 wallets in the answer's colour, the rest white at 28% | Token check, activity; share card | The fish pictograms |
-| Nested circles | Area-true: the top holders' value outside, what the pools could absorb inside, resting on the base, with both values on the circles | Token check, exit; share card; wallet shares | "Children and pneumonia", "Breast cancer deaths" |
+| Nested circles | Area-true: the market buyers' value and what the pools could absorb, the larger behind, both resting on the base, with both values on the circles. The buyers' circle is in the answer's colour; the pools' circle is `--soft`, not an answer colour (the mockup's mint pool was a shortcut: mint means "deep") | Token check, exit; share card; wallet shares | "Children and pneumonia", "Breast cancer deaths" |
 | Rings | Turnover: one filled ring is the pool's value, each open ring one more pool's worth traded in 24 h | Token check, activity | The solar circles |
 | Bubbles | Today's tape: circle area is 24 h volume, colour is the activity answer, a dashed ring has no answer | Today's tape | The solar circles |
 | Hanging bars | Values hanging from a baseline, fading into the field | Spare form for comparisons | "US crime down" |
@@ -185,14 +185,24 @@ underneath. At 375px the nav wraps under the mark.
   half the trades, and its holders own 5× what the pool could absorb"); the full mint in mono; the main
   pool, its DEX and age.
 - Share and "Check another token" buttons.
-- Two answer cards side by side (stacked at 375px). Activity: the units chart and the sample's share,
-  the last hour's sentence, trades, traders and volume in 24 h, the turnover rings, the link to the
-  wallets. Exit: the nested circles and the multiple, the sentence, the extra lines (wallets that didn't
-  buy on the market, locked liquidity, removals), the link to the holders and pools.
-- Three fact tiles: confidence with what lowered it, the token's facts from CoinGecko, the anomalous
-  count.
-- "Evidence and how this is computed", a disclosure: the wallets, trades, holders and pools behind each
-  answer, each linked, then the endpoints and a link to the formulas.
+- Two answer cards side by side (stacked at 375px), each with its pill and its confidence (an amber
+  outline pill when medium or low, plain words when high), and "What lowered the confidence" with each
+  gap's sentence. Activity: the units chart and the sample's share, the sample's span, the last hour's
+  sentence, the extra lines, traders, trades per trader and the average trade in 24 h, the turnover rings
+  (from 1.5 times the pool, at most 100 drawn), the link to the wallets. Exit: the nested circles and
+  the multiple, the sentence, the extra lines (wallets that didn't buy on the market, removals, an emptied
+  pool), the top 10 and the largest buyer against the pools, the holders counted, the link to the
+  holders and pools.
+- Three fact tiles: the token's age and whether it is an established market, the anomalous share, and
+  the exit pool's locked liquidity with holder growth. Confidence sits on each card instead of a tile,
+  because each answer has its own.
+- "Evidence and how this is computed", a disclosure that a card's evidence link opens: the wallets,
+  trades, holders, pools and removals behind each answer, each linked to Solscan, then what was read from
+  CoinGecko (each input, its status and when it was fetched), what CleanTape can't see, and a link to the
+  formulas.
+- A stored answer shown because of a cap or a pause says so in amber on its card: "Checked on <date>"
+  and the cap's sentence. While an answer is on the way its space is a dashed panel ("Checking the
+  trades…", "Reading the holders…"); the title is written from whichever answers have arrived.
 
 ### The wallet check (`/wallet`)
 

@@ -1,24 +1,70 @@
+// A token check (`/token/:mint`, look-and-feel.md, A token check): the finding as the title, the two
+// answers side by side as each arrives, the fact tiles, and the evidence with how it is computed.
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { useParams } from 'react-router';
-import { isAddress } from '../../shared/validate';
-import { AnswerPill } from '../components/AnswerPill';
+import { useState } from 'react';
+import { Link as RouterLink, useParams } from 'react-router';
+import type { ActivityContext, CheckView } from '../../shared/check';
+import { isAddress, shortAddress } from '../../shared/validate';
+import { activityFinding, checkedAt, count, exitFinding, poolUrl, tokenTitle, type Phrase } from '../check/words';
+import { useCheck, type CheckState } from '../check/useCheck';
 import { CheckForm } from '../components/CheckForm';
-import { Notice } from '../components/Notice';
-import { Panel } from '../components/Panel';
-import { usePageTitle } from '../usePageTitle';
+import { ActivityCard, ExitCard, PendingCard } from '../components/check/AnswerCards';
+import { EvidenceDrawer } from '../components/check/Evidence';
+import { FactTiles } from '../components/check/FactTiles';
+import { colour, font } from '../theme/tokens';
 import { page } from '../theme/theme';
+import { usePageTitle } from '../usePageTitle';
 
-const questions = [
-  { id: 'activity', title: 'Who is trading it?', holding: 'The trade sample and the pool’s counts go here.' },
-  { id: 'exit', title: 'Could the big holders get out?', holding: 'The top holders against the pools’ depth go here.' },
-];
+type Pending = Exclude<CheckState, { status: 'ok' }>;
 
-/** A token check (`/token/:mint`). Placeholder until Phase 4, task 1. */
+function Key({ phrase }: { phrase: Phrase }) {
+  return (
+    <>
+      {phrase.before}
+      <Box component="span" sx={{ color: phrase.answer ? colour[phrase.answer] : 'inherit' }}>
+        {phrase.key}
+      </Box>
+      {phrase.after}
+    </>
+  );
+}
+
+/** The finding as the title (look-and-feel.md, Rules 4), from whichever answers have arrived. */
+function Finding({ title, activity, exit }: { title: string; activity?: CheckView; exit?: CheckView }) {
+  const a = activity ? activityFinding(activity) : null;
+  const e = exit ? exitFinding(exit) : null;
+  return (
+    <Typography variant="h1" sx={{ maxWidth: 900, mb: 2, overflowWrap: 'anywhere' }}>
+      {title}:{' '}
+      {a && <Key phrase={a} />}
+      {a && e && ', and '}
+      {e && <Key phrase={e} />}
+      {!a && !e && 'checking who is trading it and whether its holders could get out'}
+    </Typography>
+  );
+}
+
+function CheckAnother() {
+  return (
+    <Button component={RouterLink} to="/token" variant="contained" color="primary">
+      Check another token
+    </Button>
+  );
+}
+
 export function TokenPage() {
   const { mint } = useParams();
-  usePageTitle('Token check');
   const valid = mint !== undefined && isAddress(mint);
+  const activity = useCheck(valid ? mint! : null, 'activity');
+  const exit = useCheck(valid ? mint! : null, 'exit');
+  const [evidenceOpen, setEvidenceOpen] = useState(false);
+  const a = activity.status === 'ok' ? activity.view : undefined;
+  const e = exit.status === 'ok' ? exit.view : undefined;
+  const title = valid ? tokenTitle([a, e], mint!) : '';
+  usePageTitle(valid ? `${title}: token check` : 'Token check');
 
   if (!mint) {
     return (
@@ -33,45 +79,85 @@ export function TokenPage() {
     );
   }
 
-  return (
-    <>
-      <Notice>Placeholder: the token check is built in Phase 4. CleanTape has not read anything about this token.</Notice>
+  const notFound = [activity, exit].some((s) => s.status === 'problem' && s.httpStatus === 404 && s.problem.error === 'not_found');
+  if (!valid || notFound) {
+    return (
       <Box sx={{ ...page, pt: { xs: 4, md: 8 } }}>
         <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
           Token check
         </Typography>
-        {valid ? (
-          <>
-            <Typography variant="h1" sx={{ mb: 1.5 }}>
-              Two questions about this token
-            </Typography>
-            <Typography variant="mono" component="p" sx={{ wordBreak: 'break-all', mb: 4 }}>
-              {mint}
-            </Typography>
-            <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
-              {questions.map((q) => (
-                <Panel key={q.id}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap', mb: 2 }}>
-                    <Typography variant="h2">{q.title}</Typography>
-                    <AnswerPill kind="none">No answer yet</AnswerPill>
-                  </Box>
-                  <Typography>{q.holding}</Typography>
-                </Panel>
-              ))}
-            </Box>
-          </>
-        ) : (
-          <>
-            <Typography variant="h1" sx={{ mb: 2 }}>
-              That isn't a Solana mint address
-            </Typography>
-            <Typography sx={{ mb: 3 }}>A mint address is 32 to 44 letters and digits. Paste it again to check.</Typography>
-            <Box sx={{ maxWidth: 744 }}>
-              <CheckForm />
-            </Box>
-          </>
+        <Typography variant="h1" sx={{ mb: 2 }}>
+          {valid ? 'CoinGecko has no Solana token at this address' : "That isn't a Solana mint address"}
+        </Typography>
+        <Typography sx={{ mb: 3 }}>
+          {valid
+            ? 'Check the address: a look-alike token can share a name but never a mint.'
+            : 'A mint address is 32 to 44 letters and digits. Paste it again to check.'}
+        </Typography>
+        {valid && (
+          <Typography variant="mono" component="p" sx={{ wordBreak: 'break-all', mb: 3 }}>
+            {mint}
+          </Typography>
         )}
+        <Box sx={{ maxWidth: 744 }}>
+          <CheckForm />
+        </Box>
       </Box>
-    </>
+    );
+  }
+
+  const made = [a, e].filter((v): v is CheckView => !!v).map((v) => v.madeAt).sort()[0];
+  const pool = a?.pool ?? e?.pool ?? null;
+  const age = (a?.context as ActivityContext | undefined)?.age;
+  const views = [a, e].filter((v): v is CheckView => !!v);
+
+  return (
+    <Box sx={{ ...page, pt: { xs: 4, md: 7 } }}>
+      <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
+        Token check{made ? ` · checked ${checkedAt(made)}` : ''}
+      </Typography>
+      <Finding title={title} activity={a} exit={e} />
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography component="p" sx={{ fontFamily: font.mono, fontSize: 14, color: colour.ink, wordBreak: 'break-all', mb: 0.75 }}>
+            {mint}
+          </Typography>
+          {pool && (
+            <Typography variant="body2" component="p">
+              {a?.token.name && a.token.name !== title ? `${a.token.name} · ` : ''}
+              {a?.pool ? 'Main pool' : 'Pool'}{' '}
+              {poolUrl(pool) ? (
+                <Link href={poolUrl(pool)!} rel="noopener noreferrer" target="_blank" sx={{ fontFamily: font.mono, fontSize: 14 }}>
+                  {shortAddress(pool)}
+                </Link>
+              ) : (
+                <Typography variant="mono">{shortAddress(pool)}</Typography>
+              )}
+              {age?.days != null ? ` · at least ${count(Math.floor(age.days))} days old` : ''}
+            </Typography>
+          )}
+        </Box>
+        <CheckAnother />
+      </Box>
+
+      <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'start', mb: 2 }}>
+        {a ? <ActivityCard view={a} onEvidence={() => setEvidenceOpen(true)} /> : <PendingCard answer="activity" state={activity as Pending} />}
+        {e ? <ExitCard view={e} onEvidence={() => setEvidenceOpen(true)} /> : <PendingCard answer="exit" state={exit as Pending} />}
+      </Box>
+
+      <Box sx={{ mb: 2 }}>
+        <FactTiles activity={a} exit={e} />
+      </Box>
+
+      {views.length > 0 && <EvidenceDrawer views={views} open={evidenceOpen} onToggle={setEvidenceOpen} />}
+
+      <Typography variant="body2" sx={{ mt: 3 }}>
+        Labels, findings and confidence are CleanTape's own, computed from CoinGecko data by{' '}
+        <Link component={RouterLink} to="/method">
+          the published method
+        </Link>
+        . They describe the trading and the holders, not the people behind them.
+      </Typography>
+    </Box>
   );
 }
