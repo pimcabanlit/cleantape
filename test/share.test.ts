@@ -122,6 +122,7 @@ describe('the card', () => {
 describe('the share text', () => {
   it('ends with the attribution and the disclaimer, and opens X without posting', () => {
     expect(postText('JUP: its trading is spread across 1,288 traders a day.')).toBe(`JUP: its trading is spread across 1,288 traders a day. ${SHARE_FOOT}`);
+    expect(postText('Could its pools absorb them?')).toBe(`Could its pools absorb them? ${SHARE_FOOT}`);
     const u = new URL(xPostUrl(postText('A & B'), 'https://cleantape.vercel.app/s/token/x'));
     expect(u.origin + u.pathname).toBe('https://x.com/intent/post');
     expect(u.searchParams.get('text')).toBe(`A & B. ${SHARE_FOOT}`);
@@ -161,6 +162,7 @@ describe('GET /api/card/token/:mint and /s/token/:mint', () => {
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(html).toContain(`<meta http-equiv="refresh" content="0; url=/token/${JUP.mint}">`);
     expect(html).toContain(escapeHtml(SHARE_FOOT));
+    expect(html).toContain('could its pools absorb the big holders leaving? Data by CoinGecko API.');
     expect(html).not.toMatch(/<script/i);
   });
 
@@ -175,6 +177,8 @@ describe('GET /api/card/token/:mint and /s/token/:mint', () => {
   it('still sends a visitor on when the token was never checked, with no card', async () => {
     const r = await route(get(`/s/token/${QRL.mint}`), noCalls());
     expect(r.status).toBe(200);
+    // Kept only briefly, so a check made just after the first visit gets its card.
+    expect(r.headers.get('cache-control')).toBe(CARD_CACHE.empty);
     const html = await r.text();
     expect(html).not.toContain('og:image');
     expect(html).toContain(`url=/token/${QRL.mint}`);

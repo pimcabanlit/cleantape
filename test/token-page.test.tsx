@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { ExitSignals } from '../server/checks/exit';
 import type { CheckView } from '../shared/check';
 import { postText, xPostUrl } from '../shared/share';
 import { routes } from '../src/App';
@@ -74,6 +75,12 @@ describe('the token check page', () => {
       expect(h1.textContent, folder).toContain(exitFinding(e).key);
       expect(h1.textContent, folder).toBe(checkFindingText(a, e, a.mint));
       expect(calls.sort()).toEqual([`/api/check/${a.mint}/activity`, `/api/check/${a.mint}/exit`]);
+      // One market buyer is "the one top holder ... owns", several are "the N top holders ... own".
+      const buyers = (e.signals as ExitSignals).E2.value?.count ?? 0;
+      if (folder === 'JUP-JUPy' || folder === 'ZEREBRO-8x5V') {
+        const said = buyers === 1 ? /The one top holder who bought on the market owns \$/ : new RegExp(`The ${buyers} top holders who bought on the market own \\$`);
+        expect(document.body.textContent, folder).toMatch(said);
+      }
       cleanup();
     }
   });

@@ -27,6 +27,8 @@ export const CARD_CACHE = {
   current: 'public, max-age=300, s-maxage=900, stale-while-revalidate=3600',
   past: 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600',
   page: 'public, max-age=0, s-maxage=300, stale-while-revalidate=60',
+  /** A link with nothing to draw yet (no check, no tape): kept briefly, so a check made just after shows its card. */
+  empty: 'public, max-age=0, s-maxage=30',
 } as const;
 
 export const SHARE_MESSAGES = {
@@ -141,7 +143,8 @@ ${tags.join('\n')}
 </body>
 </html>
 `;
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': CARD_CACHE.page } });
+  const cache = image ? CARD_CACHE.page : CARD_CACHE.empty;
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
 }
 
 const versioned = (path: string, madeAt: string | undefined) => (madeAt ? `${path}?v=${Date.parse(madeAt)}` : path);
@@ -154,7 +157,7 @@ export async function tokenShareRoute(request: Request, mint: string, deps: { db
   const finding = checked ? checkFindingText(activity, exit, mint) : 'A CleanTape token check';
   return sharePage(new URL(request.url).origin, {
     title: finding,
-    description: checked ? postText('Is its trading real, and could its pools absorb the big holders leaving') : postText('Is this Solana token’s trading real'),
+    description: postText('Who is trading this Solana token, and could its pools absorb the big holders leaving?'),
     target: `/token/${mint}`,
     image: checked ? versioned(tokenCardPath(mint), lastMade(activity, exit)) : null,
   });

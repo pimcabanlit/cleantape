@@ -251,8 +251,10 @@ export function ExitCard({ view, onEvidence }: { view: CheckView; onEvidence: ()
       )}
       {chart && (
         <Typography>
-          The {count(f.buyersCount)} top holders who bought on the market{' '}
-          <Tinted answer={answer}>own {usd(f.buyers!)}.</Tinted> The token's pools could absorb about {usd(f.depth!)}.
+          {f.buyersCount === 1 ? 'The one top holder' : `The ${count(f.buyersCount)} top holders`} who bought on the market{' '}
+          <Tinted answer={answer}>
+            {f.buyersCount === 1 ? 'owns' : 'own'} {usd(f.buyers!)}.
+          </Tinted> The token's pools could absorb about {usd(f.depth!)}.
         </Typography>
       )}
       <Lines view={view} />
