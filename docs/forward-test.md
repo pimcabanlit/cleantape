@@ -27,6 +27,7 @@ version that made it, and when it may be graded.
 | Day | Tokens | Exit: thin / tight / deep | Activity: few wallets / mixed / spread | Methodology | SHA-256 of the lock |
 | --- | --- | --- | --- | --- | --- |
 | Dec 9 | 19 | 14 / 5 / 0 | 1 / 2 / 16 | 2026-12-09.1 | `4e011cfb4d88401bdad59efe291476171b28f453f1c36005698b55b790881495` |
+| Dec 10 | 20 | 15 / 5 / 0 | 0 / 2 / 18 | 2026-12-09.2 | `fe5df8a92f3cc4757b8e3e58b17e521ccc7955ed152fbb97fe9b8d2f5933c2af` |
 
 ## Which days count
 

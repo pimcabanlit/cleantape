@@ -416,6 +416,8 @@ The rules for every phase:
    Status (Dec 9, later): **the grading is in code** (`shared/forward-test.ts`, `shared/forward-files.ts`,
    `scripts/forward-result.ts`), tested on hand-made numbers; `forward-test/result.json` waits for the first
    recordings. The candles are read through the CoinGecko connector (the doc's Changes, Dec 9).
+   Status (Dec 10): **Dec 10 locked** (20 tokens, made 00:17 UTC with methodology 2026-12-09.2, gradable
+   from Dec 13, 00:18 UTC).
 
 **Feature freeze: end of Mon Dec 14.** After this, only bug fixes and submission material.
 
