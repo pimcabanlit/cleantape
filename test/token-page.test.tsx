@@ -177,6 +177,15 @@ describe('the token check page', () => {
     show(`/token/${view('JUP-JUPy', 'exit').mint}`);
     await waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
     expect(screen.getAllByRole('alert')[0]!.textContent).toBe("Couldn't check this token. Try again in a moment.");
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/: couldn't be checked just now$/);
+  });
+
+  it('says it is checking only while an answer is on its way', async () => {
+    const mint = view('JUP-JUPy', 'exit').mint;
+    serve({ activity: 'hang', exit: { status: 429, body: { error: 'per_minute', message: 'CleanTape is busy. Try again in a minute.' } } });
+    show(`/token/${mint}`);
+    await screen.findByText('CleanTape is busy. Try again in a minute.');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/: checking who is trading it and whether its holders could get out$/);
   });
 
   it('shows an untrusted name as text, never as markup', async () => {

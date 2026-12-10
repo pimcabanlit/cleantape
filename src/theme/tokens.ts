@@ -10,7 +10,7 @@ export const colour = {
   guide: 'rgba(255,255,255,.3)',
   ink: '#FFFFFF',
   soft: '#CBC8EC',
-  faint: '#A29DD6',
+  faint: '#AEAADD',
   few: '#FF6B81',
   mixed: '#FFBF73',
   spread: '#61FEC3',

@@ -1,0 +1,321 @@
+// The automated page check (build plan, Phase 5, tasks 2 and 3): every page in each of its states, at
+// 375px and 1280px, with reduced motion off and on, in Chromium.
+//
+//   npm run build
+//   npx tsx scripts/check-pages.ts [--shots <dir>]
+//
+// It serves the built site with `vite preview` and answers every /api request itself, from the route's own
+// views in test/fixtures/views/ and the route's own refusal words, so no request leaves the machine and no
+// CoinGecko call or key is involved. Playwright is not a dependency of this repo: the script loads the copy
+// installed on the machine and says so if there is none.
+//
+// Each page in each state must have exactly one h1, no sideways scroll and no console error. Every text
+// on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), measured
+// against the lightest colour of the page's gradient (--dawn), which is the worst case for light text.
+// Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
+// once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { REFUSAL_MESSAGE } from '../server/caps.js';
+import { MESSAGES } from '../server/routes/check.js';
+import { WALLET_MESSAGES } from '../server/routes/wallet.js';
+import { colour } from '../src/theme/tokens.js';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Page = any;
+type Answer = { status: number; body: unknown } | 'hold';
+type Api = (path: string, method: string) => Answer | undefined;
+interface Scenario {
+  name: string;
+  path: string;
+  api: Api;
+  /** Waits until the state is on the page. */
+  ready: (page: Page) => Promise<unknown>;
+  /** What a visitor does before the state shows (the wallet form). */
+  act?: (page: Page) => Promise<unknown>;
+}
+
+const PORT = 4183;
+const BASE = `http://localhost:${PORT}`;
+const VIEWS = join('test', 'fixtures', 'views');
+const shotsAt = process.argv.indexOf('--shots');
+const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : undefined;
+
+const view = (name: string) => JSON.parse(readFileSync(join(VIEWS, `${name}.json`), 'utf8'));
+const ok = (body: unknown): Answer => ({ status: 200, body });
+const problem = (status: number, error: string, message: string): Answer => ({ status, body: { error, message } });
+
+/** Answers a token check from a recording's views, or with the same answer for both. */
+function checks(folder: string | null, other?: Answer): Api {
+  return (path) => {
+    const m = path.match(/^\/api\/check\/[^/]+\/(activity|exit)$/);
+    if (!m) return undefined;
+    if (other) return other;
+    return ok(view(`${folder}-${m[1]}`));
+  };
+}
+
+const tape = (body: unknown): Api => (path) => (path.startsWith('/api/tape/') ? ok(body) : undefined);
+const tapeAnswer = (answer: Answer): Api => (path) => (path.startsWith('/api/tape/') ? answer : undefined);
+const wallet = (answer: Answer): Api => (path, method) => (path === '/api/wallet' && method === 'POST' ? answer : undefined);
+const nothing: Api = () => undefined;
+
+const JUP = view('JUP-JUPy-activity').mint as string;
+const QRL = view('QRL-7zob-activity').mint as string;
+const UNKNOWN = 'HXtBm8XZbxaTt41uqaKhwUAa6Z1aPyvJdsZVENiWsetg';
+const WALLET = UNKNOWN;
+const h1 = (text: string | RegExp) => (page: Page) => page.locator('h1', { hasText: text }).waitFor();
+const shown = (text: string) => (page: Page) => page.getByText(text, { exact: false }).first().waitFor();
+
+const failedTape = { ...view('tape-done'), state: 'failed', rows: [], checked: 0 };
+const storedWithNotice = (name: string, code: keyof typeof REFUSAL_MESSAGE) => ({
+  ...view(name),
+  current: false,
+  notice: { code, message: REFUSAL_MESSAGE[code] },
+});
+
+const enterWallet = async (page: Page) => {
+  await page.locator('input').first().fill(WALLET);
+  await page.locator('form button[type="submit"]').click();
+};
+
+const SCENARIOS: Scenario[] = [
+  { name: 'tape-done', path: '/', api: tape(view('tape-done')), ready: h1('trending tokens') },
+  { name: 'tape-running', path: '/', api: tape(view('tape-running')), ready: shown('checked so far') },
+  { name: 'tape-past', path: '/tape/2026-12-08', api: tape(view('tape-done')), ready: h1('trending tokens') },
+  { name: 'tape-failed', path: '/', api: tape(failedTape), ready: h1('There is no tape for this day') },
+  { name: 'tape-loading', path: '/', api: tapeAnswer('hold'), ready: shown('Reading the tape') },
+  { name: 'tape-first', path: '/', api: tapeAnswer(problem(404, 'no_tape', 'There is no tape yet.')), ready: h1('Is the trading') },
+  { name: 'tape-no-day', path: '/tape/2026-11-01', api: tapeAnswer(problem(404, 'no_tape', 'There is no tape for that day.')), ready: h1('There is no tape for that day') },
+  { name: 'tape-down', path: '/', api: tapeAnswer(problem(503, 'failed', "Couldn't read the tape. Try again in a moment.")), ready: h1("Couldn't read the tape") },
+
+  { name: 'token-form', path: '/token', api: nothing, ready: h1('Check a token') },
+  { name: 'token-JUP', path: `/token/${JUP}`, api: checks('JUP-JUPy'), ready: shown('Evidence and how this is computed') },
+  { name: 'token-QRL-drained', path: `/token/${QRL}`, api: checks('QRL-7zob'), ready: shown('Evidence and how this is computed') },
+  { name: 'token-loading', path: `/token/${JUP}`, api: checks(null, 'hold'), ready: h1('checking who is trading it') },
+  { name: 'token-not-found', path: `/token/${UNKNOWN}`, api: checks(null, problem(404, 'not_found', MESSAGES.not_found)), ready: h1('CoinGecko has no Solana token') },
+  { name: 'token-bad-address', path: '/token/not-a-mint', api: nothing, ready: h1("That isn't a Solana mint address") },
+  {
+    name: 'token-stored-capped',
+    path: `/token/${QRL}`,
+    api: (path) => {
+      const m = path.match(/\/(activity|exit)$/);
+      return m && path.startsWith('/api/check/') ? ok(storedWithNotice(`QRL-7zob-${m[1]}`, 'visitor_checks')) : undefined;
+    },
+    ready: shown(REFUSAL_MESSAGE.visitor_checks),
+  },
+  { name: 'token-visitor-cap', path: `/token/${JUP}`, api: checks(null, problem(429, 'visitor_checks', REFUSAL_MESSAGE.visitor_checks)), ready: shown(REFUSAL_MESSAGE.visitor_checks) },
+  { name: 'token-busy', path: `/token/${JUP}`, api: checks(null, problem(429, 'per_minute', REFUSAL_MESSAGE.per_minute)), ready: shown(REFUSAL_MESSAGE.per_minute) },
+  { name: 'token-paused-month', path: `/token/${JUP}`, api: checks(null, problem(503, 'per_month', REFUSAL_MESSAGE.per_month)), ready: shown(REFUSAL_MESSAGE.per_month) },
+  { name: 'token-coingecko-down', path: `/token/${JUP}`, api: checks(null, problem(503, 'unreachable', MESSAGES.unreachable)), ready: shown(MESSAGES.unreachable) },
+  {
+    name: 'token-one-answer',
+    path: `/token/${JUP}`,
+    api: (path) =>
+      path.endsWith('/activity') ? ok(view('JUP-JUPy-activity')) : path.endsWith('/exit') ? problem(503, 'unreachable', MESSAGES.unreachable) : undefined,
+    ready: shown(MESSAGES.unreachable),
+  },
+
+  { name: 'wallet-form', path: '/wallet', api: nothing, ready: h1(/wallet/i) },
+  { name: 'wallet-done', path: '/wallet', api: wallet(ok(view('wallet-done'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor() },
+  { name: 'wallet-partial', path: '/wallet', api: wallet(ok(view('wallet-partial'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor() },
+  { name: 'wallet-loading', path: '/wallet', api: wallet('hold'), act: enterWallet, ready: shown('Reading the holdings') },
+  { name: 'wallet-no-tokens', path: '/wallet', api: wallet(problem(404, 'not_found', WALLET_MESSAGES.not_found)), act: enterWallet, ready: shown(WALLET_MESSAGES.not_found) },
+  { name: 'wallet-cap', path: '/wallet', api: wallet(problem(429, 'visitor_wallets', REFUSAL_MESSAGE.visitor_wallets)), act: enterWallet, ready: shown("You've used today's wallet checks") },
+  { name: 'wallet-coingecko-down', path: '/wallet', api: wallet(problem(503, 'unreachable', WALLET_MESSAGES.unreachable)), act: enterWallet, ready: shown(WALLET_MESSAGES.unreachable) },
+
+  { name: 'method', path: '/method', api: nothing, ready: h1(/./) },
+  { name: 'not-found', path: '/no-such-page', api: nothing, ready: h1(/./) },
+];
+
+/** Runs in the page: every text below WCAG AA against what is behind it (see the top of this file). */
+function contrastFailures(worstBackground: string): { failures: string[]; checked: number; skipped: number } {
+  const parse = (c: string): number[] | null => {
+    const m = c.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1]!.split(/[ ,/]+/).filter(Boolean).map(Number);
+    return [p[0]!, p[1]!, p[2]!, p[3] ?? 1];
+  };
+  const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1);
+  const over = (top: number[], below: number[]) => {
+    const a = top[3]!;
+    return [0, 1, 2].map((i) => top[i]! * a + below[i]! * (1 - a)).concat(1);
+  };
+  const lum = (c: number[]) => {
+    const [r, g, b] = c.slice(0, 3).map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  };
+  const ratio = (a: number[], b: number[]) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x! + 0.05) / (y! + 0.05);
+  };
+
+  const failures: string[] = [];
+  let checked = 0;
+  let skipped = 0;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const seen = new Set<Element>();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!el || seen.has(el) || !node.textContent?.trim() || el.closest('svg')) continue;
+    seen.add(el);
+    const style = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0 || style.visibility === 'hidden' || style.opacity === '0') continue;
+    // Hidden from assistive technology, or a disabled control (WCAG 1.4.3 exempts inactive controls).
+    if (el.closest('[aria-hidden="true"], [disabled], [aria-disabled="true"]')) continue;
+
+    // The layers behind the text, from the element outwards, until one is opaque or a picture.
+    const layers: number[][] = [];
+    let base = hex(worstBackground);
+    let unknown = false;
+    for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
+      const s = getComputedStyle(at);
+      if (at !== document.body && s.backgroundImage !== 'none') {
+        unknown = true;
+        break;
+      }
+      const bg = parse(s.backgroundColor);
+      if (at === document.body) break;
+      if (bg && bg[3]! > 0) {
+        layers.push(bg);
+        if (bg[3] === 1) {
+          base = bg;
+          layers.pop();
+          break;
+        }
+      }
+    }
+    if (unknown) {
+      skipped++;
+      continue;
+    }
+    checked++;
+    const behind = layers.reverse().reduce((below, top) => over(top, below), base);
+    const fg = parse(style.color);
+    if (!fg) continue;
+    const ink = over(fg, behind);
+    const size = parseFloat(style.fontSize);
+    const bold = Number(style.fontWeight) >= 700;
+    const large = size >= 24 || (bold && size >= 18.66);
+    const need = large ? 3 : 4.5;
+    const got = ratio(ink, behind);
+    if (got < need) failures.push(`${got.toFixed(2)}:1 < ${need}:1 "${node.textContent.trim().slice(0, 40)}" (${style.color}, ${size}px)`);
+  }
+  return { failures, checked, skipped };
+}
+
+function focusVisible(): string | null {
+  const el = document.activeElement as HTMLElement | null;
+  if (!el || el === document.body) return 'nothing took the focus';
+  // The ring is on the control, or on the card it covers (TapeRows draws it with focus-within).
+  const ringed = (at: Element) => {
+    const s = getComputedStyle(at);
+    return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none';
+  };
+  let ring = false;
+  for (let at: Element | null = el, i = 0; at && i < 4 && !ring; at = at.parentElement, i++) ring = ringed(at);
+  return ring ? null : `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}" has no focus ring`;
+}
+
+async function waitForServer() {
+  for (let i = 0; i < 50; i++) {
+    try {
+      if ((await fetch(BASE)).ok) return;
+    } catch {
+      // not up yet
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`vite preview didn't start on ${BASE}. Run npm run build first.`);
+}
+
+async function main() {
+  let chromium: any;
+  try {
+    chromium = createRequire(import.meta.url)('playwright').chromium;
+  } catch {
+    console.error('check-pages: Playwright is not installed on this machine (npm i -g playwright, then npx playwright install chromium).');
+    process.exit(1);
+  }
+  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+  let failed = 0;
+  const texts = { checked: 0, skipped: 0 };
+  try {
+    await waitForServer();
+    if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+    const browser = await chromium.launch();
+    for (const scenario of SCENARIOS) {
+      for (const width of [375, 1280]) {
+        for (const reduced of [false, true]) {
+          const context = await browser.newContext({
+            viewport: { width, height: 900 },
+            reducedMotion: reduced ? 'reduce' : 'no-preference',
+          });
+          // tsx keeps function names with a helper the page doesn't have; give it one.
+          await context.addInitScript('globalThis.__name = (f) => f');
+          const page = await context.newPage();
+          const errors: string[] = [];
+          page.on('console', (m: any) => {
+            // A mocked refusal is a 4xx or 5xx answer, which Chromium logs as a failed load: expected here.
+            if (m.type() === 'error' && !/^Failed to load resource: the server responded with a status of (4|5)\d\d/.test(m.text())) errors.push(m.text());
+          });
+          page.on('pageerror', (e: Error) => errors.push(e.message));
+          await page.route('**/api/**', async (route: any) => {
+            const url = new URL(route.request().url());
+            const answer = scenario.api(url.pathname, route.request().method());
+            if (answer === 'hold') return; // never answered: the loading state
+            if (!answer) return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'not_mocked', message: url.pathname }) });
+            return route.fulfill({ status: answer.status, contentType: 'application/json', body: JSON.stringify(answer.body) });
+          });
+
+          const label = `${scenario.name} ${width}px${reduced ? ' reduced' : ''}`;
+          const problems: string[] = [];
+          try {
+            await page.goto(`${BASE}${scenario.path}`);
+            if (scenario.act) await scenario.act(page);
+            await scenario.ready(page);
+            await page.waitForTimeout(reduced ? 300 : 700);
+
+            const h1s = await page.locator('h1').count();
+            if (h1s !== 1) problems.push(`${h1s} h1`);
+            if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) problems.push('sideways scroll');
+            if (errors.length) problems.push(`console: ${errors[0]}`);
+            const contrast = (await page.evaluate(contrastFailures, colour.dawn)) as { failures: string[]; checked: number; skipped: number };
+            const low = contrast.failures;
+            texts.checked += contrast.checked;
+            texts.skipped += contrast.skipped;
+            if (low.length) problems.push(`contrast: ${low.slice(0, 3).join('; ')}${low.length > 3 ? ` (+${low.length - 3})` : ''}`);
+            if (reduced) {
+              const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+              if (moving) problems.push(`${moving} animations running with reduced motion`);
+            }
+            if (SHOTS && !reduced) await page.screenshot({ path: join(SHOTS, `${scenario.name}-${width}.png`), fullPage: true });
+            await page.keyboard.press('Tab');
+            const ring = await page.evaluate(focusVisible);
+            if (ring) problems.push(ring);
+          } catch (e) {
+            problems.push(`didn't reach its state: ${(e as Error).message.split('\n')[0]}`);
+          }
+          if (problems.length) failed++;
+          console.log(`${problems.length ? 'FAIL' : 'ok  '} ${label}${problems.length ? `: ${problems.join(' | ')}` : ''}`);
+          await context.close();
+        }
+      }
+    }
+    await browser.close();
+  } finally {
+    server.kill();
+  }
+  const total = SCENARIOS.length * 4;
+  console.log(`\ncheck-pages: ${total - failed} of ${total} passed (${SCENARIOS.length} states × 2 widths × reduced motion off and on)`);
+  console.log(`contrast: ${texts.checked} texts measured, ${texts.skipped} on a picture or gradient of their own left to the eye`);
+  process.exit(failed ? 1 : 0);
+}
+
+await main();
