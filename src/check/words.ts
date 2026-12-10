@@ -5,7 +5,7 @@ import type { ActivityContext, CheckView, ExitContext } from '../../shared/check
 import type { ActivitySignals } from '../../server/checks/activity';
 import type { Evidence, Line } from '../../server/checks/common';
 import type { ExitSignals } from '../../server/checks/exit';
-import { T_spread } from '../../server/thresholds';
+import { T_spread } from '../../server/thresholds.js';
 import { shortAddress } from '../../shared/validate.js';
 import type { Answer } from '../theme/theme';
 
