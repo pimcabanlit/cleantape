@@ -124,6 +124,7 @@ npm run db:generate -- --name <slug>              # after changing server/db/sch
 npm run db:migrate                                # applies db/migrations/ to DATABASE_URL; does nothing when it is unset. Runs in the Vercel build (vercel-build)
 npm run record:validation [-- TOKEN ...]           # Pim's machine only, with the key in .env: records the validation tokens through the CoinGecko module into test/fixtures/validation/ (about 12 calls a token)
 npm run build; npx tsx scripts/check-pages.ts [--shots <dir>]   # every page in each state at 375px and 1280px with reduced motion off and on, a phone on its side, and 200% and 400% zoom, in Chromium (Playwright installed on the machine, not a dependency): one h1, no sideways scroll, no console error, AA contrast, a focus ring, nothing moving when reduced, 44px targets and a name on every control. The API is answered from test/fixtures/views/
+npm run dev, then http://localhost:5173/dev/lock-memo   # Pim's machine only, with a Solana wallet in the browser: posts each forward-test lock's SHA-256 as a mainnet memo, checked by simulation first and signed only by Pim's click (docs/forward-test.md, Locks on Solana). The route exists only in dev mode
 npx tsx scripts/forward-result.ts                 # after locking a day or recording its candles in forward-test/: rewrites forward-test/result.json, the forward test's result (docs/forward-test.md; a test fails while they differ)
 node .claude/hooks/block-secrets.mjs --self-test  # the secret-blocking hook refuses a fake key and allows normal text
 ```

@@ -89,6 +89,24 @@ files and the grading script linked.
 - `npx tsx scripts/forward-result.ts` computes `forward-test/result.json` from the locks and the
   recordings, and `test/forward-result.test.ts` fails while the two differ. The pages show that file.
 
+## Locks on Solana
+
+Added Dec 10, before any grade; it changes no rule above. Each lock's SHA-256 is also written into a
+Solana mainnet memo (`shared/lock-memo.ts`), in a transaction signed by Pim's wallet on a local-only page
+(`npm run dev`, then `/dev/lock-memo`; the site never carries it). The memo reads `CleanTape forward test
+lock <day> sha256 <hash> github.com/pimcabanlit/cleantape/blob/main/forward-test/<day>.json`. A block's
+time on Solana doesn't depend on this repository or on GitHub, so anyone can check that a lock existed
+before its 72 hours ran out: hash the file, find the memo, compare its time with the lock's grading time.
+
+Dec 9's and Dec 10's memos are written on Dec 10, after their tapes but before either window closes
+(Dec 12, 11:28 UTC and Dec 13, 00:18 UTC). From Dec 11 the memo follows the lock the same morning.
+
+| Day | Memo transaction | Block time (UTC) |
+| --- | --- | --- |
+| Dec 9 | waiting | |
+| Dec 10 | waiting | |
+| Dec 11 | waiting | |
+
 ## Changes
 
 - **Dec 9, before any grade:** the candles are read through the claude.ai CoinGecko connector, on the same
