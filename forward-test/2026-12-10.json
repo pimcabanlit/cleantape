@@ -1,0 +1,350 @@
+{
+  "day": "2026-12-10",
+  "source": "https://cleantape.vercel.app/api/tape/2026-12-10, read Dec 10, 01:31 UTC",
+  "tapeMadeAt": "2026-12-10T00:17:31.819Z",
+  "tapeFinishedAt": "2026-12-10T00:17:55.369Z",
+  "methodologyVersion": "2026-12-09.2",
+  "gradeAfter": "2026-12-13T00:18:00Z",
+  "tokens": [
+    {
+      "rank": 1,
+      "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+      "symbol": "TWO",
+      "pool": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+      "dex": "PumpSwap",
+      "volume24hUsd": 2633228,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 6.46
+      }
+    },
+    {
+      "rank": 2,
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "symbol": "CLAUDIA",
+      "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "dex": "PumpSwap",
+      "volume24hUsd": 1204558,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 11.5
+      }
+    },
+    {
+      "rank": 3,
+      "mint": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+      "symbol": "RUMORS",
+      "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+      "dex": "PumpSwap",
+      "volume24hUsd": 1527624,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "medium",
+        "exitRatio": 1.28
+      }
+    },
+    {
+      "rank": 4,
+      "mint": "63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump",
+      "symbol": "LDR",
+      "pool": "BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ",
+      "dex": "PumpSwap",
+      "volume24hUsd": 916221,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.08
+      }
+    },
+    {
+      "rank": 5,
+      "mint": "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump",
+      "symbol": "LIANG",
+      "pool": "J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi",
+      "dex": "PumpSwap",
+      "volume24hUsd": 488777,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.97
+      }
+    },
+    {
+      "rank": 6,
+      "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+      "symbol": "mihao",
+      "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+      "dex": "PumpSwap",
+      "volume24hUsd": 415661,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.82
+      }
+    },
+    {
+      "rank": 7,
+      "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+      "symbol": "SI",
+      "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+      "dex": "Raydium",
+      "volume24hUsd": 371720,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 17.6
+      }
+    },
+    {
+      "rank": 8,
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "symbol": "STONK",
+      "pool": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+      "dex": "Orca",
+      "volume24hUsd": 1584454,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 7.06
+      }
+    },
+    {
+      "rank": 9,
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "symbol": "CATE",
+      "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+      "dex": "PumpSwap",
+      "volume24hUsd": 491842,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 5.51
+      }
+    },
+    {
+      "rank": 10,
+      "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+      "symbol": "FUNNY",
+      "pool": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+      "dex": "PumpSwap",
+      "volume24hUsd": 50196,
+      "activity": {
+        "label": "mixed",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "low",
+        "exitRatio": 3.53
+      }
+    },
+    {
+      "rank": 11,
+      "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "symbol": "Punch",
+      "pool": "A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq",
+      "dex": "PumpSwap",
+      "volume24hUsd": 386487,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "medium",
+        "exitRatio": 0.989
+      }
+    },
+    {
+      "rank": 12,
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "symbol": "USELESS",
+      "pool": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+      "dex": "Raydium",
+      "volume24hUsd": 644339,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "low",
+        "exitRatio": 2.34
+      }
+    },
+    {
+      "rank": 13,
+      "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+      "symbol": "TripleT",
+      "pool": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+      "dex": "PumpSwap",
+      "volume24hUsd": 524646,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.73
+      }
+    },
+    {
+      "rank": 14,
+      "mint": "nHNRQxyPyqb5DJrKgV9e3rkgqUgZ2wW1iqm3tkMaFDJ",
+      "symbol": "JOSE",
+      "pool": "DooKsMJL138KtXmumQ14rrupLFPXwTDyn1azRzUXHcWH",
+      "dex": "PumpSwap",
+      "volume24hUsd": 741825,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.3
+      }
+    },
+    {
+      "rank": 15,
+      "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+      "symbol": "Pois",
+      "pool": "3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL",
+      "dex": "PumpSwap",
+      "volume24hUsd": 381463,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.27
+      }
+    },
+    {
+      "rank": 16,
+      "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "symbol": "VINE",
+      "pool": "58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9",
+      "dex": "Raydium",
+      "volume24hUsd": 843545,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "low",
+        "exitRatio": 1.08
+      }
+    },
+    {
+      "rank": 17,
+      "mint": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump",
+      "symbol": "GOLD",
+      "pool": "Fsh341BW29hKREf9tuWqKBXxRSXNV3752E7pgH4LPXqU",
+      "dex": "PumpSwap",
+      "volume24hUsd": 8677,
+      "activity": {
+        "label": "mixed",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "low",
+        "exitRatio": 2.86
+      }
+    },
+    {
+      "rank": 18,
+      "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "symbol": "Fartcoin",
+      "pool": "Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw",
+      "dex": "Raydium",
+      "volume24hUsd": 359861,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "low",
+        "exitRatio": 0.891
+      }
+    },
+    {
+      "rank": 19,
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "symbol": "JOB",
+      "pool": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "dex": "PumpSwap",
+      "volume24hUsd": 779818,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.53
+      }
+    },
+    {
+      "rank": 20,
+      "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+      "symbol": "QI",
+      "pool": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "dex": "PumpSwap",
+      "volume24hUsd": 110493,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "medium",
+        "exitRatio": 1.97
+      }
+    }
+  ]
+}
