@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TapeAnswer, TapeRow, TapeView } from '../shared/tape';
 import { routes } from '../src/App';
 import { bounds, pack } from '../src/tape/pack';
-import { dayWords, findingText, manilaTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
+import { dayWords, findingText, utcTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
 import { theme } from '../src/theme/theme';
 import { postText, xPostUrl } from '../shared/share';
 
@@ -68,7 +68,7 @@ describe('the tape page', () => {
     const exitKey = within(screen.getByRole('heading', { level: 1 })).getByText('4 have a thin exit');
     expect(getComputedStyle(exitKey).color).toBe('rgb(255, 107, 129)');
     expect(screen.getByText(/A thin exit means the holders who bought on the market hold more than twice/)).toBeTruthy();
-    expect(screen.getByText(/^Today's tape · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time$/)).toBeTruthy();
+    expect(screen.getByText(/^Today's tape · Tue, Dec 8, 2026 · checked at 3:10 AM UTC$/)).toBeTruthy();
     expect(screen.getByText(/traded in their trending pools in 24 hours/).textContent).toContain(`$3.44M`);
     expect(document.title).toMatch(/Today's tape/);
   });
@@ -231,14 +231,14 @@ describe('the tape’s words', () => {
     expect(findingText(tapeFinding(DONE))).toBe('Of 10 trending tokens, 2 are traded by many people, and 4 have a thin exit');
   });
 
-  it('sums the volume, words a skipped row, and writes days and Manila times', () => {
+  it('sums the volume, words a skipped row, and writes days and UTC times', () => {
     expect(totalVolume(DONE)).toBeCloseTo(DONE.rows.reduce((a, r) => a + (r.volume24hUsd ?? 0), 0));
     expect(totalVolume({ ...DONE, rows: DONE.rows.map((r) => ({ ...r, volume24hUsd: null })) })).toBeNull();
     const skipped: TapeRow = { ...DONE.rows[0]!, state: 'skipped', activity: null, exit: null };
     expect(rowLine(skipped, 'activity')).toBe('CoinGecko has no Solana token at this address.');
     expect(rowPill(skipped, 'exit')).toEqual({ kind: 'none', words: 'Not found' });
     expect(dayWords('2026-12-08')).toBe('Tue, Dec 8, 2026');
-    expect(manilaTime('2026-12-08T00:05:00Z')).toBe('8:05 AM');
+    expect(utcTime('2026-12-08T00:05:00Z')).toBe('12:05 AM UTC');
   });
 });
 

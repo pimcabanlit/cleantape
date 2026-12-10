@@ -102,7 +102,7 @@ export function dayWords(day: string): string {
   });
 }
 
-/** "9:10 AM" in Manila, where the tape is made each morning. */
-export function manilaTime(iso: string): string {
-  return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' });
+/** "12:17 AM UTC": when the tape was made, in the time zone its day is counted in. */
+export function utcTime(iso: string): string {
+  return `${new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })} UTC`;
 }

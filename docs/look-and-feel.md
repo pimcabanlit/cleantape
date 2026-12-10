@@ -170,7 +170,7 @@ underneath. At 375px the nav wraps under the mark.
 
 ### Today's tape (`/`, `/tape/:date`)
 
-- One line: "Today's tape", the date and when it was checked (Manila time).
+- One line: "Today's tape", the date and when it was checked (UTC, the time zone the tape's day is counted in).
 - The finding as the `h1`, with its key phrase in the answer's colour, then one paragraph: what the tape
   is and how much was traded between the tokens.
 - The search: one input for a mint address or a name, and a Check button. A name search lists the
@@ -249,7 +249,7 @@ the mark, "Data by CoinGecko API" and "Labels are CleanTape's own. Not financial
 call to action.
 
 Built Dec 9 (`server/card.ts`): the kicker ("Token check · Wed, Dec 9, 12:17 PM UTC", or "Trending Solana
-tokens · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time"), the finding as the page states it with its
+tokens · Tue, Dec 8, 2026 · checked at 3:10 AM UTC"), the finding as the page states it with its
 key phrases in their colours (Outfit 600, 46 to 60px by length), then each question with its pills: a
 check's answer and its confidence, or the tape's count of each label as its own pill, so a colour keeps
 one meaning. A stranger's name is cut to 24 characters. The units chart and the circles are not drawn

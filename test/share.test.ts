@@ -98,7 +98,7 @@ describe('the card', () => {
       { words: '4 tight', answer: 'mixed' },
       { words: '2 deep', answer: 'spread' },
     ]);
-    expect(card.kicker).toBe('Trending Solana tokens · Tue, Dec 8, 2026 · checked at 11:10 AM Manila time');
+    expect(card.kicker).toBe('Trending Solana tokens · Tue, Dec 8, 2026 · checked at 3:10 AM UTC');
   });
 
   it("cuts a stranger's long name and keeps markup as text", async () => {
