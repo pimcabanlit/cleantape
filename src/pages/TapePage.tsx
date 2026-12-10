@@ -13,7 +13,7 @@ import { Panel } from '../components/Panel';
 import { Bubbles } from '../components/tape/Bubbles';
 import { TapeRows } from '../components/tape/TapeRows';
 import { useTape } from '../tape/useTape';
-import { dayWords, findingText, utcTime, tapeFinding, totalVolume } from '../tape/words';
+import { dayWords, findingText, utcTime, tapeFinding, thinNote, totalVolume } from '../tape/words';
 import { ShareBar } from '../components/ShareBar';
 import { tapeSharePath } from '../../shared/share';
 import { colour } from '../theme/tokens';
@@ -121,6 +121,7 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
               what its pools could absorb, or its liquidity was pulled.
               {volume !== null ? ` ${usd(volume)} traded in their trending pools in 24 hours.` : ''}
             </p>
+            {thinNote(tape) && <p style={{ margin: '12px 0 0' }}>{thinNote(tape)}</p>}
             {unchecked > 0 && (
               <p style={{ margin: '12px 0 0' }}>
                 {tape.state === 'running'

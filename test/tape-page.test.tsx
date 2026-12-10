@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TapeAnswer, TapeRow, TapeView } from '../shared/tape';
 import { routes } from '../src/App';
 import { bounds, pack } from '../src/tape/pack';
-import { dayWords, findingText, utcTime, rowLine, rowPill, tapeFinding, totalVolume } from '../src/tape/words';
+import { dayWords, findingText, utcTime, rowLine, rowPill, tapeFinding, thinNote, totalVolume } from '../src/tape/words';
 import { theme } from '../src/theme/theme';
 import { postText, xPostUrl } from '../shared/share';
 
@@ -85,6 +85,18 @@ describe('the tape page', () => {
     show('/');
     await h1(/./);
     expect(screen.queryByRole('region', { name: 'Share this tape' })).toBeNull();
+  });
+
+  it('says so on the page when most exits are thin, and not otherwise', async () => {
+    const most = { ...DONE, rows: DONE.rows.map((r, i) => (i < 2 && r.exit ? { ...r, exit: { ...r.exit, label: 'thin' as TapeAnswer['label'] } } : r)) };
+    serve({ status: 200, body: most });
+    show('/');
+    await screen.findByText(/the label alone doesn't tell them apart/);
+    cleanup();
+    serve({ status: 200, body: DONE });
+    show('/');
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByText(/the label alone doesn't tell them apart/)).toBeNull();
   });
 
   it('lists every token, few wallets first, each linked to its check with both pills, lines and its figure', async () => {
@@ -229,6 +241,16 @@ describe('the tape’s words', () => {
     expect(tapeFinding({ ...DONE, rows: DONE.rows.map((r) => ({ ...r, exit: null })) }).exit).toBeNull();
     expect(tapeFinding({ ...DONE, state: 'running' }).exit).toBeNull();
     expect(findingText(tapeFinding(DONE))).toBe('Of 10 trending tokens, 2 are traded by many people, and 4 have a thin exit');
+  });
+
+  it('says the label alone does not tell the tokens apart when most exits are thin', () => {
+    const exitRow = (r: TapeRow, label: Label): TapeRow => ({ ...r, exit: r.exit ? { ...r.exit, label } : null });
+    expect(thinNote(DONE)).toBeNull(); // 4 of 10
+    const half = { ...DONE, rows: DONE.rows.map((r, i) => (i === 0 ? exitRow(r, 'thin') : r)) };
+    expect(thinNote(half)).toBeNull(); // 5 of 10 is not most
+    const most = { ...DONE, rows: DONE.rows.map((r, i) => (i < 2 ? exitRow(r, 'thin') : r)) };
+    expect(thinNote(most)).toBe("Most of the day's tokens have a thin exit, so the label alone doesn't tell them apart: each row's multiple says how thin.");
+    expect(thinNote({ ...DONE, rows: DONE.rows.map((r) => ({ ...r, exit: null })) })).toBeNull();
   });
 
   it('sums the volume, words a skipped row, and writes days and UTC times', () => {

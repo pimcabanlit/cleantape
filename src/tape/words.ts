@@ -33,6 +33,15 @@ export function rowPill(row: TapeRow, answer: 'activity' | 'exit') {
   return { kind: 'answer' as const, words: label.words, answer: label.answer };
 }
 
+/** When most of the day's exit answers are thin, the label alone doesn't tell the tokens apart: say so and
+ * point at each row's multiple. Null when thin is not the majority, or before any exit answer. */
+export function thinNote(tape: TapeView): string | null {
+  const answered = tape.rows.filter((r) => r.exit?.label);
+  const thin = answered.filter((r) => r.exit!.label === 'thin').length;
+  if (answered.length === 0 || thin * 2 <= answered.length) return null;
+  return "Most of the day's tokens have a thin exit, so the label alone doesn't tell them apart: each row's multiple says how thin.";
+}
+
 /** Rows with an answer of each activity label, in the tape's order. */
 function byLabel(tape: TapeView, label: string) {
   return tape.rows.filter((r) => r.activity?.label === label);
