@@ -150,7 +150,7 @@ function Card({ view, children, onEvidence, evidenceWords }: { view: CheckView; 
           <Link
             href="#evidence"
             onClick={() => onEvidence()}
-            sx={{ display: 'inline-block', mt: 2.5, minHeight: 24 }}
+            sx={{ display: 'inline-flex', alignItems: 'center', mt: 1.5, minHeight: 44 }}
           >
             {evidenceWords}
           </Link>

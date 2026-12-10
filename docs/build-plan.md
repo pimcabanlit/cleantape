@@ -406,7 +406,10 @@ The rules for every phase:
    one answer missing; the wallet's form, done, partial, loading, no tokens, its cap and CoinGecko down; the
    Method page and a missing page) at both widths, with screenshots. It found the title saying "checking"
    after both answers were refused (fixed). Not yet opened as their own states: no pools on Solana, an
-   unsupported DEX and empty Beta data, which the recorded checks cover only in part.
+   unsupported DEX and empty Beta data, which the recorded checks cover only in part. Later on Dec 10: BONK
+   (empty top traders), SOL (a wrapped native token, which top traders leave out) and FEPE (no pool left to
+   trade in) were added from their recordings. An unsupported DEX was already covered: six of the twelve recorded exit
+   answers, JUP's among them, show liquidity events as not tracked for their DEX. **Done.**
 3. **Accessibility and the pre-delivery check.** Keyboard reachable, readable contrast (WCAG AA), a
    focus ring, reduced motion respected, charts readable without colour, and `ui-ux-pro-max`'s
    pre-delivery checklist run on every page.
@@ -415,6 +418,14 @@ The rules for every phase:
    Status (Dec 10): **the page check passes** (116 of 116: 29 states, 2 widths, reduced motion off and on;
    8,496 texts measured for contrast). It found `--faint` at 4.2:1 on cards at the field's lightest corner,
    now `#AEAADD` (4.9:1). `ui-ux-pro-max`'s pre-delivery checklist is next.
+   Status (Dec 10, later): **done.** The pre-delivery checklist was run. Its checks that a script can make are
+   now in the page check: 44px targets on a phone, a name on every control and picture, a phone on its side,
+   and reflow at 200% and 400% zoom (640px and 320px). It found the evidence links 26px tall, now 44px. The
+   rest was checked by hand: no emoji icons, one icon style, the theme's tokens only, MUI's pressed states,
+   labelled fields, and meaning never carried by colour alone. Two things don't apply: there is no light
+   mode, and there are no gestures. One limit is written down in look-and-feel.md: the type is sized in
+   px, so it grows with zoom but not with the browser's text-size setting on its own. The page check passes
+   224 of 224 (32 states × 7 ways of opening).
 
 4. **The forward test** (added Dec 9, replacing growing the hand-picked validation set toward 30 tokens).
    Each day's production tape is copied into `forward-test/` before any outcome exists, and the tapes of
