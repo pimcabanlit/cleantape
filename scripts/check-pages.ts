@@ -37,6 +37,20 @@ interface Scenario {
   act?: (page: Page) => Promise<unknown>;
 }
 
+/** How each state is opened: both widths with reduced motion off and on, a phone on its side, and a laptop
+ * zoomed to 200% and 400% (WCAG 1.4.4 and 1.4.10: a 1280px window at 200% zoom lays out at 640px, at 400%
+ * at 320px). The type is sized in px, so it grows with the browser's zoom but not with its text-size
+ * setting alone; that is written down in look-and-feel.md. */
+const VARIANTS = [
+  { name: '375px', width: 375, height: 900, reduced: false },
+  { name: '375px reduced', width: 375, height: 900, reduced: true },
+  { name: '1280px', width: 1280, height: 900, reduced: false },
+  { name: '1280px reduced', width: 1280, height: 900, reduced: true },
+  { name: '844px landscape', width: 844, height: 390, reduced: false },
+  { name: '640px (200% zoom)', width: 640, height: 450, reduced: false },
+  { name: '320px (400% zoom)', width: 320, height: 225, reduced: false },
+];
+
 const PORT = 4183;
 const BASE = `http://localhost:${PORT}`;
 const VIEWS = join('test', 'fixtures', 'views');
@@ -94,6 +108,9 @@ const SCENARIOS: Scenario[] = [
   { name: 'token-form', path: '/token', api: nothing, ready: h1('Check a token') },
   { name: 'token-JUP', path: `/token/${JUP}`, api: checks('JUP-JUPy'), ready: shown('Evidence and how this is computed') },
   { name: 'token-QRL-drained', path: `/token/${QRL}`, api: checks('QRL-7zob'), ready: shown('Evidence and how this is computed') },
+  { name: 'token-BONK-beta-empty', path: `/token/${view('BONK-DezX-activity').mint}`, api: checks('BONK-DezX'), ready: shown('Evidence and how this is computed') },
+  { name: 'token-SOL-wrapped', path: `/token/${view('SOL-So11-activity').mint}`, api: checks('SOL-So11'), ready: shown('Evidence and how this is computed') },
+  { name: 'token-FEPE-no-pool', path: `/token/${view('FEPE-ECCn-activity').mint}`, api: checks('FEPE-ECCn'), ready: shown('Evidence and how this is computed') },
   { name: 'token-loading', path: `/token/${JUP}`, api: checks(null, 'hold'), ready: h1('checking who is trading it') },
   { name: 'token-not-found', path: `/token/${UNKNOWN}`, api: checks(null, problem(404, 'not_found', MESSAGES.not_found)), ready: h1('CoinGecko has no Solana token') },
   { name: 'token-bad-address', path: '/token/not-a-mint', api: nothing, ready: h1("That isn't a Solana mint address") },
@@ -210,6 +227,31 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
   return { failures, checked, skipped };
 }
 
+/** Runs in the page: controls smaller than a finger (44px, skipping links inside a sentence) and controls or
+ * pictures with no name a screen reader could read. */
+function targetsAndNames(minTarget: number): string[] {
+  const problems: string[] = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, summary, [role="button"], [tabindex]'))) {
+    let box = el.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0 || el.closest('[aria-hidden="true"]')) continue;
+    // A link stretched over its card by an absolutely placed ::after (TapeRows) is as big as the card.
+    const after = getComputedStyle(el, '::after');
+    if (after.position === 'absolute' && after.content !== 'none' && el.offsetParent) box = el.offsetParent.getBoundingClientRect();
+    const name = (el.getAttribute('aria-label') ?? '') + (el.textContent ?? '') + (el.getAttribute('title') ?? '') +
+      (el instanceof HTMLInputElement ? (el.labels?.[0]?.textContent ?? '') + (el.placeholder ?? '') : '');
+    if (!name.trim() && !el.getAttribute('aria-labelledby')) problems.push(`${el.tagName.toLowerCase()} with no name`);
+    const inSentence = el.tagName === 'A' && getComputedStyle(el).display === 'inline';
+    if (!inSentence && (box.width < minTarget || box.height < minTarget))
+      problems.push(`${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 24)}" is ${Math.round(box.width)}×${Math.round(box.height)}px`);
+  }
+  for (const img of Array.from(document.querySelectorAll('img'))) if (!img.hasAttribute('alt')) problems.push(`img ${img.src.slice(-30)} with no alt`);
+  for (const svg of Array.from(document.querySelectorAll('svg'))) {
+    if (svg.closest('[aria-hidden="true"]') || svg.getAttribute('aria-hidden') === 'true') continue;
+    if (!svg.getAttribute('aria-label') && !svg.getAttribute('aria-labelledby') && !svg.querySelector('title')) problems.push('svg with no name and not hidden');
+  }
+  return problems;
+}
+
 function focusVisible(): string | null {
   const el = document.activeElement as HTMLElement | null;
   if (!el || el === document.body) return 'nothing took the focus';
@@ -243,7 +285,8 @@ async function main() {
     console.error('check-pages: Playwright is not installed on this machine (npm i -g playwright, then npx playwright install chromium).');
     process.exit(1);
   }
-  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+  // Its own process group, so stopping it stops vite too and not only npx.
+  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore', detached: true });
   let failed = 0;
   const texts = { checked: 0, skipped: 0 };
   try {
@@ -251,10 +294,10 @@ async function main() {
     if (SHOTS) mkdirSync(SHOTS, { recursive: true });
     const browser = await chromium.launch();
     for (const scenario of SCENARIOS) {
-      for (const width of [375, 1280]) {
-        for (const reduced of [false, true]) {
+      for (const { width, height, reduced, name } of VARIANTS) {
+        {
           const context = await browser.newContext({
-            viewport: { width, height: 900 },
+            viewport: { width, height },
             reducedMotion: reduced ? 'reduce' : 'no-preference',
           });
           // tsx keeps function names with a helper the page doesn't have; give it one.
@@ -274,7 +317,7 @@ async function main() {
             return route.fulfill({ status: answer.status, contentType: 'application/json', body: JSON.stringify(answer.body) });
           });
 
-          const label = `${scenario.name} ${width}px${reduced ? ' reduced' : ''}`;
+          const label = `${scenario.name} ${name}`;
           const problems: string[] = [];
           try {
             await page.goto(`${BASE}${scenario.path}`);
@@ -291,11 +334,15 @@ async function main() {
             texts.checked += contrast.checked;
             texts.skipped += contrast.skipped;
             if (low.length) problems.push(`contrast: ${low.slice(0, 3).join('; ')}${low.length > 3 ? ` (+${low.length - 3})` : ''}`);
+            if (width === 375 && !reduced) {
+              const small = (await page.evaluate(targetsAndNames, 44)) as string[];
+              if (small.length) problems.push(`targets and names: ${[...new Set(small)].slice(0, 4).join('; ')}${small.length > 4 ? ` (+${small.length - 4})` : ''}`);
+            }
             if (reduced) {
               const moving = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
               if (moving) problems.push(`${moving} animations running with reduced motion`);
             }
-            if (SHOTS && !reduced) await page.screenshot({ path: join(SHOTS, `${scenario.name}-${width}.png`), fullPage: true });
+            if (SHOTS && !reduced) await page.screenshot({ path: join(SHOTS, `${scenario.name}-${name.replace(/\W+/g, '-')}.png`), fullPage: true });
             await page.keyboard.press('Tab');
             const ring = await page.evaluate(focusVisible);
             if (ring) problems.push(ring);
@@ -310,10 +357,10 @@ async function main() {
     }
     await browser.close();
   } finally {
-    server.kill();
+    if (server.pid) process.kill(-server.pid);
   }
-  const total = SCENARIOS.length * 4;
-  console.log(`\ncheck-pages: ${total - failed} of ${total} passed (${SCENARIOS.length} states × 2 widths × reduced motion off and on)`);
+  const total = SCENARIOS.length * VARIANTS.length;
+  console.log(`\ncheck-pages: ${total - failed} of ${total} passed (${SCENARIOS.length} states × ${VARIANTS.map((v) => v.name).join(', ')})`);
   console.log(`contrast: ${texts.checked} texts measured, ${texts.skipped} on a picture or gradient of their own left to the eye`);
   process.exit(failed ? 1 : 0);
 }

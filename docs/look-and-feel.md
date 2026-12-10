@@ -277,6 +277,12 @@ moving when motion is reduced.
 - Focus rings: 2px `--link`, offset 2px, on every interactive element, MUI's included
   (`.Mui-focusVisible`).
 - Contrast as in Colour above; meaning never by colour alone; reduced motion respected; no sound.
+- Targets at least 44 × 44px on a phone, except links inside a sentence; a link stretched over its card
+  counts as the card.
+- Every page reflows at 320px with no sideways scroll, which is a 1280px window at 400% zoom, and at
+  640px (200% zoom), and works on a phone on its side (844 × 390).
+- Known limit (Dec 10): the type is sized in px, so it grows with the browser's zoom but not with the
+  browser's text-size setting on its own. Zoom is how WCAG 1.4.4 is met here.
 
 ## Mockup only
 
