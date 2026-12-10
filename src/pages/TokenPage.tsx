@@ -35,7 +35,7 @@ function Key({ phrase }: { phrase: Phrase }) {
 }
 
 /** The finding as the title (look-and-feel.md, Rules 4), from whichever answers have arrived. */
-function Finding({ title, activity, exit }: { title: string; activity?: CheckView; exit?: CheckView }) {
+function Finding({ title, activity, exit, waiting }: { title: string; activity?: CheckView; exit?: CheckView; waiting: boolean }) {
   const a = activity ? activityFinding(activity) : null;
   const e = exit ? exitFinding(exit) : null;
   return (
@@ -44,7 +44,7 @@ function Finding({ title, activity, exit }: { title: string; activity?: CheckVie
       {a && <Key phrase={a} />}
       {a && e && ', and '}
       {e && <Key phrase={e} />}
-      {!a && !e && 'checking who is trading it and whether its holders could get out'}
+      {!a && !e && (waiting ? 'checking who is trading it and whether its holders could get out' : "couldn't be checked just now")}
     </Typography>
   );
 }
@@ -118,7 +118,7 @@ export function TokenPage() {
       <Typography variant="label" component="p" sx={{ mb: 1.5 }}>
         Token check{made ? ` · checked ${checkedAt(made)}` : ''}
       </Typography>
-      <Finding title={title} activity={a} exit={e} />
+      <Finding title={title} activity={a} exit={e} waiting={activity.status === 'loading' || exit.status === 'loading'} />
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
         <Box sx={{ minWidth: 0 }}>
           <Typography component="p" sx={{ fontFamily: font.mono, fontSize: 14, color: colour.ink, wordBreak: 'break-all', mb: 0.75 }}>

@@ -85,7 +85,7 @@ components use the theme's semantic names, never raw hex.
 | `--guide` | `rgba(255,255,255,.3)` | Dotted rules and chart guides; never text | The cards' dotted guides |
 | `--ink` | `#FFFFFF` | Titles, figures | |
 | `--soft` | `#CBC8EC` | Body text | White at about 80%, tinted to the field |
-| `--faint` | `#A29DD6` | Labels, meta | White at about 60%, tinted |
+| `--faint` | `#AEAADD` | Labels, meta | White at about 60%, tinted (lightened from `#A29DD6` on Dec 10 for AA on cards) |
 | `--few` | `#FF6B81` | "Mostly a few wallets", "thin": pills, unit dots, circles | The coral line of "HPV vaccine" (`#FC6379`), lifted |
 | `--mixed` | `#FFBF73` | "Mixed", "tight", medium and low confidence | The amber of "Light from darkness" |
 | `--spread` | `#61FEC3` | "Spread across many traders", "deep" | The mint of "HPV vaccine" |
@@ -93,9 +93,10 @@ components use the theme's semantic names, never raw hex.
 | `--button` | `#5C4FD6` | Primary buttons (white text) | Its purple panel colour |
 | `--key` | `#FFF100` | Sample and mockup notices only | The yellow accent of "India solar" and "US child poverty" |
 
-**Contrast (computed Dec 7, WCAG 2.2), on `--dusk`:** `--ink` 16.3:1, `--soft` 10.1:1, `--faint` 6.5:1,
+**Contrast (computed Dec 7, WCAG 2.2; `--faint` Dec 10), on `--dusk`:** `--ink` 16.3:1, `--soft` 10.1:1, `--faint` 7.4:1,
 `--link` 7.4:1, `--few` 6.0:1, `--mixed` 10.0:1, `--spread` 12.8:1. On `--dawn`, the field's lightest
-corner, the lowest are `--few` 4.6:1 and `--faint` 5.0:1, still AA. On `--night` everything is higher.
+corner, the lowest are `--few` 4.6:1 and `--faint` 5.8:1, still AA; on a `--panel` card there, `--faint`
+is 4.9:1 (it was 4.2:1 at `#A29DD6`, which `scripts/check-pages.ts` caught). On `--night` everything is higher.
 The pills: `--night` text on `--few` 6.9:1, on `--mixed` 11.7:1, on `--spread` 14.9:1. White on
 `--button` 5.9:1. The answer colours also differ in lightness (relative luminance about 0.30, 0.62 and
 0.79), so they stay apart without hue.
@@ -261,8 +262,12 @@ the answer cards of a check and under the tape's title once the day's check is d
 Loading (a dashed panel holding each answer's space with "Checking the trades…" or "Reading the
 holders…"), failed ("Couldn't check this token. Try again in a moment."), a cap reached (its sentence from
 the data dictionary, with the last stored check under it), not found, no pools, stale data (its age), and
-low confidence. Each is designed in this style and screenshotted at 375px and 1280px (build plan, Phase 5,
-task 2).
+low confidence. While an answer is on its way the title says the token is being checked; when neither
+answer came back, it says the token "couldn't be checked just now", and each card says why. Each state is
+designed in this style and checked at 375px and 1280px, with reduced motion off and on, by
+`scripts/check-pages.ts` (build plan, Phase 5, tasks 2 and 3): one `h1`, no sideways scroll, no console
+error, every text at AA against the field's lightest colour, a focus ring on the first Tab, and nothing
+moving when motion is reduced.
 
 ## Accessibility
 

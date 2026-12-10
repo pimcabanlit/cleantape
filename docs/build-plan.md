@@ -400,11 +400,21 @@ The rules for every phase:
    a wallet with no tokens, each in the look's style.
    Done when: every page has been opened in each state at 375px and 1280px, with a screenshot, against
    `look-and-feel.md`, with no console errors.
+   Status (Dec 10): **mostly done.** `scripts/check-pages.ts` opens 29 states (the tape done, running,
+   past, failed, loading, first, a missing day and unreadable; a token's form, two recorded checks, loading,
+   not found, a bad address, a stored answer under a cap, each cap and pause refusing, CoinGecko down and
+   one answer missing; the wallet's form, done, partial, loading, no tokens, its cap and CoinGecko down; the
+   Method page and a missing page) at both widths, with screenshots. It found the title saying "checking"
+   after both answers were refused (fixed). Not yet opened as their own states: no pools on Solana, an
+   unsupported DEX and empty Beta data, which the recorded checks cover only in part.
 3. **Accessibility and the pre-delivery check.** Keyboard reachable, readable contrast (WCAG AA), a
    focus ring, reduced motion respected, charts readable without colour, and `ui-ux-pro-max`'s
    pre-delivery checklist run on every page.
    Done when: an automated page check (Playwright, every page, both widths, reduced motion on and off)
    passes, and the checklist's findings are fixed or written down.
+   Status (Dec 10): **the page check passes** (116 of 116: 29 states, 2 widths, reduced motion off and on;
+   8,496 texts measured for contrast). It found `--faint` at 4.2:1 on cards at the field's lightest corner,
+   now `#AEAADD` (4.9:1). `ui-ux-pro-max`'s pre-delivery checklist is next.
 
 4. **The forward test** (added Dec 9, replacing growing the hand-picked validation set toward 30 tokens).
    Each day's production tape is copied into `forward-test/` before any outcome exists, and the tapes of
