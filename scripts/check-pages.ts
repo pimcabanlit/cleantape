@@ -97,6 +97,12 @@ const enterWallet = async (page: Page) => {
 
 const SCENARIOS: Scenario[] = [
   { name: 'tape-done', path: '/', api: tape(view('tape-done')), ready: h1('trending tokens') },
+  {
+    name: 'tape-mostly-thin',
+    path: '/',
+    api: tape({ ...view('tape-done'), rows: view('tape-done').rows.map((r: any, i: number) => (i < 2 && r.exit ? { ...r, exit: { ...r.exit, label: 'thin' } } : r)) }),
+    ready: shown("the label alone doesn't tell them apart"),
+  },
   { name: 'tape-running', path: '/', api: tape(view('tape-running')), ready: shown('checked so far') },
   { name: 'tape-past', path: '/tape/2026-12-08', api: tape(view('tape-done')), ready: h1('trending tokens') },
   { name: 'tape-failed', path: '/', api: tape(failedTape), ready: h1('There is no tape for this day') },

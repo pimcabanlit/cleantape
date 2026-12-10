@@ -173,7 +173,9 @@ underneath. At 375px the nav wraps under the mark.
 
 - One line: "Today's tape", the date and when it was checked (UTC, the time zone the tape's day is counted in).
 - The finding as the `h1`, with its key phrase in the answer's colour, then one paragraph: what the tape
-  is and how much was traded between the tokens.
+  is and how much was traded between the tokens. When most of the day's exit answers are thin, one more
+  sentence says the label alone doesn't tell them apart and points at each row's multiple (added Dec 10,
+  after 14 of 19 and 15 of 20 were thin on the first two days).
 - The search: one input for a mint address or a name, and a Check button. A name search lists the
   matches with their mints, so look-alikes are told apart.
 - The bubble chart beside the title (under it at 375px), with its caption.
