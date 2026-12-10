@@ -5,6 +5,7 @@ import type { ActivityContext, CheckView, ExitContext } from '../../shared/check
 import type { ActivitySignals } from '../../server/checks/activity';
 import type { Evidence, Line } from '../../server/checks/common';
 import type { ExitSignals } from '../../server/checks/exit';
+import { T_spread } from '../../server/thresholds';
 import { shortAddress } from '../../shared/validate.js';
 import type { Answer } from '../theme/theme';
 
@@ -114,6 +115,12 @@ export function activityFinding(view: CheckView): Phrase {
   const answer = view.label ? LABELS[view.label]!.answer : null;
   const share = s.A5.value;
   if (view.label === 'few_wallets' && share !== null) return { key: `5 wallets made ${pct(share)} of the trades`, answer };
+  // A mixed answer names what made it mixed. When the busiest wallets' share is low enough for "spread"
+  // (T_spread), micro-trades did (methodology, Decided questions 1), and the share alone would read as a
+  // healthy market.
+  const micro = view.lines.find((l) => l.code === 'micro_trades');
+  if (view.label === 'mixed' && micro?.value != null && (share === null || share <= T_spread))
+    return { key: `${pct(micro.value)} of its trades were under $5`, answer };
   if (view.label === 'mixed' && share !== null) return { before: 'the busiest ', key: `5 wallets made ${pct(share)} of the trades`, answer };
   if (view.label === 'spread')
     return c.uniqueTraders24h !== null

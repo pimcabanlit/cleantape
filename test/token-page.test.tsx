@@ -20,6 +20,7 @@ import {
   exitFinding,
   lineSentence,
   pct,
+  phraseText,
   span,
   times,
   tokenTitle,
@@ -219,6 +220,13 @@ describe('the words and numbers', () => {
       expect(words, folder).not.toMatch(/NaN|undefined|null/);
       expect(lines, folder).not.toMatch(/NaN|undefined|null/);
     }
+  });
+
+  it('names what made a mixed answer mixed', () => {
+    // QI on Dec 8: the busiest 5 wallets made under 1% of the trades, but every trade was under $5.
+    expect(phraseText(activityFinding(view('QI-9xtn', 'activity')))).toBe('100% of its trades were under $5');
+    // ACT: the busiest wallets' share is above "spread", so it is the finding.
+    expect(phraseText(activityFinding(view('ACT-GJAF', 'activity')))).toBe('the busiest 5 wallets made 42% of the trades');
   });
 
   it('says what each drained pool shows', () => {

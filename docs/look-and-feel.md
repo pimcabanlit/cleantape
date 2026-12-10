@@ -191,7 +191,8 @@ underneath. At 375px the nav wraps under the mark.
 
 - One line: "Token check" and when it was checked; the finding as the `h1` ("QAURA: 5 wallets made about
   half the trades, and its holders own 5× what the pool could absorb"); the full mint in mono; the main
-  pool, its DEX and age.
+  pool, its DEX and age. A mixed answer names what made it mixed: the busiest wallets' share, or, when that
+  share is low enough for "spread", its micro-trades ("QI: 100% of its trades were under $5", Dec 10).
 - Share and "Check another token" buttons.
 - Two answer cards side by side (stacked at 375px), each with its pill and its confidence (an amber
   outline pill when medium or low, plain words when high), and "What lowered the confidence" with each
