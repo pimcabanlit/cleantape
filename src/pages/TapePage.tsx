@@ -13,7 +13,7 @@ import { Panel } from '../components/Panel';
 import { Bubbles } from '../components/tape/Bubbles';
 import { TapeRows } from '../components/tape/TapeRows';
 import { useTape } from '../tape/useTape';
-import { dayWords, findingText, manilaTime, tapeFinding, totalVolume } from '../tape/words';
+import { dayWords, findingText, utcTime, tapeFinding, totalVolume } from '../tape/words';
 import { ShareBar } from '../components/ShareBar';
 import { tapeSharePath } from '../../shared/share';
 import { colour } from '../theme/tokens';
@@ -96,7 +96,7 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
   return (
     <>
       <Top
-        kicker={`${name} · ${today && !asked ? `${dayWords(tape.day)} · ` : ''}checked at ${manilaTime(made)} Manila time`}
+        kicker={`${name} · ${today && !asked ? `${dayWords(tape.day)} · ` : ''}checked at ${utcTime(made)}`}
         title={
           <>
             {finding.lead}

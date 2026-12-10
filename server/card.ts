@@ -16,7 +16,7 @@ import {
   tokenTitle,
   type Phrase,
 } from '../src/check/words.js';
-import { dayWords, manilaTime, rowTitle, tapeFinding } from '../src/tape/words.js';
+import { dayWords, utcTime, rowTitle, tapeFinding } from '../src/tape/words.js';
 import type { Answer } from '../src/theme/theme.js';
 import { colour } from '../src/theme/tokens.js';
 
@@ -101,7 +101,7 @@ export function tapeCard(tape: TapeView): CardContent {
     return items.length ? items : [{ words: 'None answered', answer: null }];
   };
   return {
-    kicker: `Trending Solana tokens · ${dayWords(tape.day)} · checked at ${manilaTime(tape.finishedAt ?? tape.startedAt)} Manila time`,
+    kicker: `Trending Solana tokens · ${dayWords(tape.day)} · checked at ${utcTime(tape.finishedAt ?? tape.startedAt)}`,
     title,
     pills: [
       { question: 'Who is trading them', items: tally('activity', ['few_wallets', 'mixed', 'spread']) },
