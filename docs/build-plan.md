@@ -496,6 +496,14 @@ order if time runs short.
    with the validation set and the forward test, every CoinGecko endpoint with its cache, how Solana is
    used, privacy, how it differs, how to run it, how it's built, four screenshots in `docs/screenshots/`).
    Left: a full-history gitleaks run, and a fresh clone run from the README.
+   Status (Dec 11): **done.** A full-history gitleaks 8.30.0 scan (all 114 commits) found 2,400
+   "generic-api-key" findings, every one JUP's public mint in one-line JSON recordings, which the
+   allowlist missed because it checked the whole line. `.gitleaks.toml` now checks the finding itself
+   (still only a key ending in "address" or "_mint" and a 32 to 44 character base58 value), and the scan
+   finds nothing. A fresh clone from GitHub, following "Run it yourself": `npm ci`, `.env` from
+   `env.example`, `npm run db:migrate` (no `DATABASE_URL`, so nothing applied, as it says) and
+   `npm run check` (28 files, 417 tests, build) all pass. `npx vercel dev` needs a Vercel account and
+   wasn't run.
 3. **Production deploy and the video.** With Pim's go-ahead, the production deploy, then one run of
    the day's job on it. Then the video, at most 3 minutes (Judge's walkthrough), uploaded where anyone
    with the link can watch it.
