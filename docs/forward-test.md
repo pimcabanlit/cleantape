@@ -28,6 +28,13 @@ version that made it, and when it may be graded.
 | --- | --- | --- | --- | --- | --- |
 | Dec 9 | 19 | 14 / 5 / 0 | 1 / 2 / 16 | 2026-12-09.1 | `4e011cfb4d88401bdad59efe291476171b28f453f1c36005698b55b790881495` |
 | Dec 10 | 20 | 15 / 5 / 0 | 0 / 2 / 18 | 2026-12-09.2 | `fe5df8a92f3cc4757b8e3e58b17e521ccc7955ed152fbb97fe9b8d2f5933c2af` |
+| Dec 11 | 20 | 12 / 4 / 0, 4 unanswered | 1 / 3 / 16 | 2026-12-09.2 | `23f636a69f71011f4d02f1a58943c0c97febe7d8508c4aa2ffab1e0c85c19a13` |
+
+Dec 11 is the first lock with exits left unanswered. QEPE, bob and SHRINCS had no top holders returned, so
+no market buyers were counted: production shows their exit ratio as 0, and the lock records it as `null`,
+as the rule below says ("Tokens without an exit ratio"), so they are left out of the primary test.
+DEADFRESH had 2 top holders returned, too few for a label, but 1 market buyer and its depth, so its ratio
+(0.14) is kept as production served it: the rule leaves out only tokens with no buyers or no depth.
 
 ## Which days count
 
