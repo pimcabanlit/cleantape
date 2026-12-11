@@ -141,7 +141,7 @@ describe('the wallet check page', () => {
   it('offers the sample wallet, says it is an exchange’s public wallet, and sends it in a POST body', async () => {
     const calls = serve({ status: 200, body: { ...DONE, sample: true } });
     const router = show();
-    expect(SAMPLE_WALLET).toBe('5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9');
+    expect(SAMPLE_WALLET).toBe('H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS');
     expect(screen.getByText(SAMPLE_WALLET_NOTE, { exact: false })).toBeTruthy();
     const solscan = screen.getByRole('link', { name: 'See it on Solscan' }) as HTMLAnchorElement;
     expect(solscan.href).toBe(`https://solscan.io/account/${SAMPLE_WALLET}`);

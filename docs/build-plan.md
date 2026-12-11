@@ -100,8 +100,10 @@ questions go here, each with the options, a recommendation and the task it block
    holdings make it unlike any visitor's wallet. Recommended: (a), labelled on the page as "a sample
    wallet set up by CleanTape's maker".
    **Decided Dec 11 (Pim): (c).** Pim chose not to buy SOL, so (a) is out. The sample wallet is the
-   exchange hot wallet Solscan labels "Binance 2" (`5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9`, in
-   `shared/wallet.ts`), and the page says it is an exchange's public wallet with thousands of tokens.
+   exchange hot wallet Solscan labels "Coinbase 1" (`H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS`, in
+   `shared/wallet.ts`), and the page says it is an exchange's public wallet. Spike 11's wallet ("Binance 2")
+   was tried first on the preview: one "ETH" token of $185M made up 99% of its value, so every share read
+   "under 1%". Coinbase 1's largest checked holdings are WIF, TRUMP, IO, Fartcoin and BONK.
 
 ## Phases
 
