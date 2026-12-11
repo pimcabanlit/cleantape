@@ -15,6 +15,27 @@ track. Built from scratch during the hackathon (from Dec 1, 2026), not from the 
 
 *Today's tape, drawn from the Dec 8 recordings the tests use. The live page shows today's.*
 
+## For judges
+
+Each judging criterion, what CleanTape does for it, and where to check it on the live site or in this
+repo.
+
+| Criterion | What CleanTape does | Where to check |
+| --- | --- | --- |
+| **Usefulness** | Answers the two questions anyone looking at a trending Solana token has: is its trading real, and could the big holders get out? Today's tape answers them for the day's trending tokens every morning, so it is worth opening daily. The wallet check answers them for the tokens a wallet holds | [Today's tape](https://cleantape.vercel.app), and the [wallet check](https://cleantape.vercel.app/wallet) with its sample wallet |
+| **CoinGecko data at work** | Every answer is computed from 11 CoinGecko onchain endpoints. A trade sample is compared with the pool's own 24-hour counts over a matching window, the top holders are valued against every pool's depth, and pulled liquidity is read from liquidity events. One server module holds the key, a cache per endpoint and the caps. Empty Beta data lowers the confidence instead of failing the check | [How the CoinGecko API is used](#how-the-coingecko-api-is-used), [`server/coingecko.ts`](server/coingecko.ts) |
+| **Execution** | Works end to end on the live site, with no sign-in. Over 400 tests run on recorded CoinGecko responses with no key and no network, and every page is checked in Chromium at phone and laptop sizes for contrast, keyboard focus and reduced motion. CI scans every commit for secrets, and a scan of the whole history is clean. A fresh clone runs from this README | [Run it yourself](#run-it-yourself), [the CI runs](https://github.com/pimcabanlit/cleantape/actions) |
+| **Solana integration** | Every answer is about a Solana token: its pools on Solana DEXes, its trades and its holders' accounts, each linked to Solscan. The wallet check reads any Solana address through CoinGecko's Solana wallet data, or connects a Wallet Standard wallet read-only with `@solana/kit` | [How Solana is used](#how-solana-is-used), [JUP's check](https://cleantape.vercel.app/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN) |
+| **Design and demo** | The tape's and each check's title is its finding, in a plain sentence. The two answers come first and the detail after. The look was chosen from three directions, and every page is checked for WCAG AA contrast | The screenshots in this README, [docs/look-and-feel.md](docs/look-and-feel.md) |
+| **Original** (track lens) | Reads the trading behind the volume and the holders against the pools' depth, together. Market makers, arbitrage bots and split orders are set aside and named, so normal Jupiter routing isn't flagged. Wallets that never bought on the market are shown apart and never called insiders | [The two answers](#the-two-answers), [docs/methodology.md](docs/methodology.md) |
+| **Accurate** (track lens) | A validation set whose expected answers were written on Dec 6, before any scoring: 14 of 17 answers right, with the misses shown and explained. No deep control (JUP, BONK, SOL/USDC) is flagged. A forward test locks each day's tape before its outcome, with an OpenTimestamps proof anchored in Bitcoin, and grades it 72 hours later; the result is published on Dec 14 whatever it shows. Where data is missing, the answer says so instead of guessing | [The Method page](https://cleantape.vercel.app/method), [docs/validation.md](docs/validation.md), [docs/forward-test.md](docs/forward-test.md) |
+| **Shareable** (track lens) | Every check and every tape has a link that unfurls as a 1200 × 630 card. The X post is filled in with the finding, the attribution and "not financial advice", and is posted only by you | The share bar on any token page or tape |
+
+The listing's rules: CleanTape was built from scratch from Dec 1 (the commit history shows it), not from
+a Builder Kit recipe ([How CleanTape differs](#how-cleantape-differs)). No key is in the repository, and
+CI runs gitleaks on every commit. Every number shown comes from code over CoinGecko data, and the
+sample wallet is labelled as one.
+
 ## Try it
 
 | Page | What it does | Try |

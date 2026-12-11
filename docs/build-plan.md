@@ -570,6 +570,8 @@ From [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA) and th
 - [ ] Link to the live app, public and working without sign-in
 - [ ] Public GitHub repo, full-history gitleaks scan clean
 - [ ] Demo video of at most 3 minutes (YouTube, Loom or X), viewable by anyone with the link
+- [ ] The video's link in the README: under the live link at the top, and in the "For judges" table's
+      Design and demo row
 - [x] README: setup steps and `env.example` (no real keys), "How Coingecko API is used", "How Solana is
       used", two to four screenshots or GIFs
 - [x] README says it was built during the hackathon (from Dec 1) and not on a Builder Kit recipe, with
