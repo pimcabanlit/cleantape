@@ -28,7 +28,7 @@ repo.
 | **Solana integration** | Every answer is about a Solana token: its pools on Solana DEXes, its trades and its holders' accounts, each linked to Solscan. The wallet check reads any Solana address through CoinGecko's Solana wallet data, or connects a Wallet Standard wallet read-only with `@solana/kit` | [How Solana is used](#how-solana-is-used), [JUP's check](https://cleantape.vercel.app/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN) |
 | **Design and demo** | The tape's and each check's title is its finding, in a plain sentence. The two answers come first and the detail after. The look was chosen from three directions, and every page is checked for WCAG AA contrast | The screenshots in this README, [docs/look-and-feel.md](docs/look-and-feel.md) |
 | **Original** (track lens) | Reads the trading behind the volume and the holders against the pools' depth, together. Market makers, arbitrage bots and split orders are set aside and named, so normal Jupiter routing isn't flagged. Wallets that never bought on the market are shown apart and never called insiders | [The two answers](#the-two-answers), [docs/methodology.md](docs/methodology.md) |
-| **Accurate** (track lens) | A validation set whose expected answers were written on Dec 6, before any scoring: 14 of 17 answers right, with the misses shown and explained. No deep control (JUP, BONK, SOL/USDC) is flagged. A forward test locks each day's tape before its outcome, with an OpenTimestamps proof anchored in Bitcoin, and grades it 72 hours later; the result is published on Dec 14 whatever it shows. Where data is missing, the answer says so instead of guessing | [The Method page](https://cleantape.vercel.app/method), [docs/validation.md](docs/validation.md), [docs/forward-test.md](docs/forward-test.md) |
+| **Accurate** (track lens) | A validation set whose expected answers were written on Dec 6, before any scoring: 14 of 17 answers right, with the misses shown and explained. No deep control (JUP, BONK, SOL/USDC) is flagged. A forward test locks each day's tape before its outcome, with an OpenTimestamps proof anchored in Bitcoin, and grades it 72 hours later; the result is published whatever it shows, for Dec 9 and 10 from Dec 13 and final with Dec 11 on Dec 14. Where data is missing, the answer says so instead of guessing | [The Method page](https://cleantape.vercel.app/method), [docs/validation.md](docs/validation.md), [docs/forward-test.md](docs/forward-test.md) |
 | **Shareable** (track lens) | Every check and every tape has a link that unfurls as a 1200 × 630 card. The X post is filled in with the finding, the attribution and "not financial advice", and is posted only by you | The share bar on any token page or tape |
 
 The listing's rules: CleanTape was built from scratch from Dec 1 (the commit history shows it), not from
@@ -94,7 +94,8 @@ and never an accusation about a token or a wallet.
   [`forward-test/`](forward-test) before anyone can know what happens next. The tapes of Dec 9, 10 and
   11 are graded 72 hours later against each token's price, by rules written down before the first grade
   ([docs/forward-test.md](docs/forward-test.md)). The main question: does a higher exit ratio go with a
-  bigger fall? The result goes on the Method page on Dec 14, whatever it shows. Each lock also has an
+  bigger fall? The result is on the Method page whatever it shows: interim from Dec 13 with the first two
+  days, final on Dec 14 with the third. Each lock also has an
   [OpenTimestamps](https://opentimestamps.org) proof anchored in Bitcoin, so anyone can check it existed
   before its outcome without trusting this repository.
 - **Every formula and threshold** is in [docs/methodology.md](docs/methodology.md), with its known false

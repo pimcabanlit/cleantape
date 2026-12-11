@@ -6,6 +6,7 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 import { Link as RouterLink, useParams } from 'react-router';
+import type { ForwardFile } from '../../shared/forward-files';
 import type { TapeView } from '../../shared/tape';
 import { usd } from '../check/words';
 import { CheckForm } from '../components/CheckForm';
@@ -15,6 +16,8 @@ import { TapeRows } from '../components/tape/TapeRows';
 import { useTape } from '../tape/useTape';
 import { dayWords, findingText, utcTime, tapeFinding, thinNote, totalVolume } from '../tape/words';
 import { ShareBar } from '../components/ShareBar';
+import { FORWARD } from '../components/ForwardTest';
+import { forwardLine } from '../method/forward';
 import { tapeSharePath } from '../../shared/share';
 import { colour } from '../theme/tokens';
 import { page } from '../theme/theme';
@@ -28,6 +31,21 @@ function MethodLine() {
       Labels are CleanTape's own reading of public data, not CoinGecko's, and not financial advice.{' '}
       <Link component={RouterLink} to="/method">
         How they are computed
+      </Link>
+      .
+    </Typography>
+  );
+}
+
+/** The forward test's result in one line, once a day is graded (docs/forward-test.md). */
+export function ForwardLine({ result = FORWARD }: { result?: ForwardFile }) {
+  const line = forwardLine(result);
+  if (!line) return null;
+  return (
+    <Typography variant="body2" sx={{ mt: 1 }}>
+      {line}{' '}
+      <Link component={RouterLink} to="/method#forward-test">
+        The full result
       </Link>
       .
     </Typography>
@@ -148,6 +166,7 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
         <TapeRows rows={tape.rows} />
       </Box>
       <MethodLine />
+      <ForwardLine />
       <PastTapes tape={tape} />
     </>
   );

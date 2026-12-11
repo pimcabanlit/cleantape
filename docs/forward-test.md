@@ -138,3 +138,8 @@ attestation is enough to check a proof.
   module runs only where the key is (Vercel, or Pim's machine), and reading through it would mean a
   production route or a run on Pim's machine for each day. The request is the one described under "The
   outcome".
+- **Dec 11, before any grade:** the result is also shown while it is incomplete, because Pim submits on
+  Dec 13 (travelling on Dec 15). From Dec 13 the Method page and the front page show the result of the
+  days graded so far (Dec 9 and 10), labelled interim, with the days still to come named. Dec 11's grade on
+  Dec 14 makes it final. Nothing else changes: the same three days, the same tests and the same threshold,
+  and the interim result is never presented as the final one.

@@ -7,8 +7,8 @@ checklist. The spike log at the end holds what was measured, with dates.
 
 - **Submission deadline:** **Tue Dec 15, 2026, 23:59 UTC** (Wed Dec 16, 7:59 AM Manila), on the
   [listing](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data).
-  **Target: submit on Tue Dec 15 by 10:00 PM Manila (14:00 UTC).** The night to Wed Dec 16, 7:59 AM is
-  the buffer, not the plan.
+  **Target: submit on Sun Dec 13, evening Manila (by about 9 PM, 13:00 UTC).** Moved on Dec 11 from Tue
+  Dec 15, because Pim travels on Dec 15 (Pim chose Sunday evening). Mon Dec 14 is the buffer.
 - **Judging:** six criteria (usefulness, Coingecko data at work, execution, Solana integration, design
   and demo) and the track's own lens: **"is the insight original and accurate, and would people share
   it?"** Places go only to projects that meet the bar, and a Builder Kit recipe "with a new skin and
@@ -16,8 +16,8 @@ checklist. The spike log at the end holds what was measured, with dates.
   the site must keep working on its cache, and say so, after that.
 - **The other entry due the same week:** Overnight (Netlify Unwrapped Week 2) is due Tue Dec 15,
   3:59 PM Manila, with a target of Mon Dec 14, 10 PM. **Overnight has Pim's attention first until it is
-  submitted.** CleanTape's plan puts its launch and video on Tue Dec 15, after Overnight ships, and needs
-  from Pim only short go-aheads before then.
+  submitted.** Since Dec 11, CleanTape's video is recorded on Sun Dec 13, after the interim forward-test
+  result is on the site (about 10 AM Manila), and the entry is submitted that evening.
 - **Where it stands (Sun Dec 6, 2 PM Manila):** the repo has its configuration (`CLAUDE.md`,
   `REVIEW.md`, the PR template, CI with gitleaks, the secret-blocking hook, `.mcp.json`, three vendored
   skills, [setup.md](setup.md), [kit-notes.md](kit-notes.md)). The Analyst key is claimed and works
@@ -397,7 +397,7 @@ The rules for every phase:
    check ("5 wallets made 86% of the trades, and its market buyers hold 10× what its pools could absorb"),
    each matching its page and the Dec 11 lock.
 
-### Phase 5: Guardrails and polish (Sun Dec 13 to Mon Dec 14)
+### Phase 5: Guardrails and polish (by Sat Dec 12)
 
 1. **Caps and the cost guard.** Each cap from the module (per visitor, per minute, per month) refusing
    with a plain message on the page; checks of a token already checked in the cache time served from the
@@ -460,8 +460,13 @@ The rules for every phase:
    two packages are removed. Each proof is upgraded once Bitcoin confirms it.
    Status (Dec 11, afternoon): **all three proofs upgraded**: each reaches Bitcoin block 979,626 (Dec 11,
    01:53 UTC), before any grading window closes ([forward-test.md](forward-test.md), Locks on Bitcoin).
+   Status (Dec 11, evening): **the result is on the pages.** The Method page's forward-test section and a
+   line on the tape page read `forward-test/result.json`, in plain words whatever it shows, labelled interim
+   until all three days are graded (forward-test.md, Changes). The interim result with Dec 9 and 10 goes up
+   Sun Dec 13 morning, before the video; Dec 11's grade makes it final on Dec 14.
 
-**Feature freeze: end of Mon Dec 14.** After this, only bug fixes and submission material.
+**Feature freeze: end of Sat Dec 12** (moved from Dec 14 on Dec 11). After this, only bug fixes and
+submission material.
 
 ### Phase 6: Stretch goals (only if Phases 1 to 5 are done before the feature freeze)
 
@@ -483,7 +488,7 @@ order if time runs short.
    0.1 credits each per the strategy file; check the docs first). Last, because the daily tape already
    answers the question.
 
-### Phase 7: Launch and submission (Tue Dec 15, buffer to Wed Dec 16, 7:59 AM Manila)
+### Phase 7: Launch and submission (Sun Dec 13, Manila; buffer to Mon Dec 14)
 
 1. **Fresh-visitor test.** In a logged-out browser on a phone and a laptop: Today's tape, a token check,
    an evidence link, the wallet check with the sample wallet, a share link, the methodology drawer.
@@ -512,7 +517,7 @@ order if time runs short.
    Done when: the app is live, today's tape is from production, the walkthrough works on it, and the
    video plays logged out.
 4. **Submit.** On the listing, from the checklist below.
-   Done when: the submission is confirmed, by Tue Dec 15, 10:00 PM Manila as the target.
+   Done when: the submission is confirmed, by Sun Dec 13, about 9 PM Manila, as the target.
 
 ## Budget
 
@@ -524,7 +529,7 @@ ceilings that keep the site up through Dec 31, not money.
 | Coingecko calls, Analyst key (500 a minute, 500k a month; about one call counted per request on Dec 6) | **150k through Dec 31**, under a third of the month | Each response cached with a time per endpoint; today's tape about 200 calls a day; a token check about 8 to 12 calls uncached; per-visitor daily cap; a monthly stop read from `/key`; development on fixtures, not live calls |
 | Vercel Hobby (1M invocations, 4 active CPU-hours, 100 GB transfer a month) | Under a quarter of each | Pages static; reads from the database; the day's job once a day; share cards cached |
 | Neon Free (100 compute-hours a month per project, 1 GB, sleeps after 5 idle minutes) | Under half | Short queries; the cache and the tape are small rows; no polling |
-| Pim's time | Short go-aheads until Overnight ships, then launch and the video on Dec 15 | One step at a time; Claude configures sites in Pim's Chrome where it can |
+| Pim's time | Short go-aheads, the video on Sun Dec 13 and the submission that evening (Pim travels on Dec 15) | One step at a time; Claude configures sites in Pim's Chrome where it can |
 
 If calls run high, the cut order is: the wallet check's per-wallet cap (fewer tokens), today's tape size
 (20 to 10 pools), uncached token checks for visitors (cached and today's-tape tokens only).
@@ -544,8 +549,8 @@ If calls run high, the cut order is: the wallet check's per-wallet cap (fewer to
 | The key leaks | The hook, gitleaks in CI, deny rules, server-only env var, no `VITE_` secrets, a full-history scan before the repo goes public; if it leaks anyway, rotate through CoinGecko support at once |
 | The key stops on Dec 31, during or after judging | Stored results keep every page readable, with their dates; the page says live checks ended with the hackathon key |
 | An uncached token check is slow (about 10 calls, several seconds) | Sections fill in as they arrive; today's tape tokens are precomputed; cache hits are instant |
-| Two entries due the same week, one builder's attention | Overnight first until submitted; CleanTape's launch on Dec 15; feature freeze Dec 14; stretch goals only if early |
-| Data moves hourly, so a demo moment found on Dec 10 may be gone on Dec 15 | Each day's tape is stored, so the video can show a recorded day with its date; the live site still checks any token now |
+| Two entries due the same week, one builder's attention | CleanTape submitted Sun Dec 13 evening, leaving Mon Dec 14 for Overnight; feature freeze Dec 12; no stretch goals |
+| Data moves hourly, so a demo moment found on Dec 10 may be gone by Dec 13 | Each day's tape is stored, so the video can show a recorded day with its date; the live site still checks any token now |
 | Untrusted token names and metadata (scripts, look-alike names, links) | Escaped everywhere, URLs scheme-checked, never put in a prompt as instructions (REVIEW.md rule 5) |
 
 ## Judge's walkthrough

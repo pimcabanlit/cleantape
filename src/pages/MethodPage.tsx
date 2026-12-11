@@ -2,13 +2,14 @@ import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { Panel } from '../components/Panel';
+import { ForwardTest } from '../components/ForwardTest';
 import { Scorecard } from '../components/Scorecard';
 import { usePageTitle } from '../usePageTitle';
 import { page } from '../theme/theme';
 
 const DOCS = 'https://github.com/pimcabanlit/cleantape/blob/main/docs';
 
-/** Method (`/method`): what each answer measures, the validation set's scorecard, and the privacy note. */
+/** Method (`/method`): what each answer measures, the validation set's scorecard, the forward test, and the privacy note. */
 export function MethodPage() {
   usePageTitle('Method');
   return (
@@ -49,6 +50,7 @@ export function MethodPage() {
         <Link href={`${DOCS}/methodology.md`}>the methodology</Link>. The full results, with each token's evidence:{' '}
         <Link href={`${DOCS}/validation.md`}>the validation set</Link>.
       </Typography>
+      <ForwardTest />
       <Typography variant="h2" id="privacy" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
         What CleanTape keeps
       </Typography>
