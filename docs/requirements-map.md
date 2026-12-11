@@ -7,7 +7,8 @@ Source: the [Analytics, Data & Media listing](https://superteam.fun/earn/listing
 as saved in [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA), the
 [hackathon page](https://superteam.fun/earn/hackathon/long-tail) and the Builder Kit
 ([kit-notes.md](kit-notes.md)), read on Dec 6, 2026. The listing is the authority; this is a working
-summary. Where the listing and the kit differ on a date, the stricter one is planned for.
+summary. Where the listing and the kit differ on a date, the stricter one is planned for. Statuses
+checked on Dec 11.
 
 | Status | Meaning |
 | --- | --- |
@@ -38,17 +39,17 @@ is submitted ([build-plan.md](build-plan.md)).
 
 | Requirement | Status | How CleanTape meets it | Phase |
 | --- | --- | --- | --- |
-| A working product, not slides, mock-ups or a concept video | Not started | The live site: Today's tape, the token check, the wallet check, sharing, the method and scorecard ([concept.md](concept.md)) | 2 to 5 |
-| Built during the hackathon (from Dec 1) | Implemented | Repo `pimcabanlit/cleantape` created Dec 6; the commit history shows it; the README will say so | — |
-| Fits the track: people mainly read what it produces | In progress | Today's tape is a daily page people read and share; each token check is a short read with its evidence ([concept.md](concept.md)) | 4 |
-| CoinGecko API data at the core, used meaningfully | Not started | Every answer is computed from CoinGecko's onchain data: pool data with the volume breakdown, trades by time range, top holders, top traders, liquidity events, holders chart, token info, trending pools, wallet balances. No other market data source ([build-plan.md](build-plan.md), Phase 3) | 2, 3 |
-| Uses Solana | Not started | Solana onchain data throughout, and a read-only wallet check (paste an address or connect a Solana wallet, nothing to sign). A Blink is the first stretch goal | 3, 4, 6 |
-| Not a template, starter or Builder Kit recipe with a new skin | In progress | Built from scratch; answers a different question from `trading-screener` with no trade call, its own look and no shared code; the README says so, with how it differs from screeners, safety checkers, holder scanners such as QuantumOrb and trader data such as StalkChain ([concept.md](concept.md), Positioning) | all |
-| No leaked API keys | In progress | The key lives only in Pim's local `.env` and the host's server-side env vars; the secret-blocking hook, gitleaks in CI, deny rules; a full-history scan before the repo goes public (`CLAUDE.md`, Guardrails) | 1, 7 |
-| No fabricated results | In progress | Every number comes from code over CoinGecko data; demo or sample states say so; expected answers written before results (REVIEW.md) | 3 |
+| A working product, not slides, mock-ups or a concept video | Implemented | The live site: Today's tape, the token check, the wallet check, sharing, the method and scorecard ([concept.md](concept.md)) | 2 to 5 |
+| Built during the hackathon (from Dec 1) | Implemented | Repo `pimcabanlit/cleantape` created Dec 6; the commit history shows it; the README says so | — |
+| Fits the track: people mainly read what it produces | Implemented | Today's tape is a daily page people read and share; each token check is a short read with its evidence ([concept.md](concept.md)) | 4 |
+| CoinGecko API data at the core, used meaningfully | Implemented | Every answer is computed from CoinGecko's onchain data: pool data with the volume breakdown, trades by time range, top holders, top traders, liquidity events, holders chart, token info, trending pools, wallet balances. No other market data source ([build-plan.md](build-plan.md), Phase 3) | 2, 3 |
+| Uses Solana | Implemented | Solana onchain data throughout, and a read-only wallet check (paste an address or connect a Solana wallet, nothing to sign). A Blink is the first stretch goal | 3, 4, 6 |
+| Not a template, starter or Builder Kit recipe with a new skin | Implemented | Built from scratch; answers a different question from `trading-screener` with no trade call, its own look and no shared code; the README says so, with how it differs from screeners, safety checkers, holder scanners such as QuantumOrb and trader data such as StalkChain ([concept.md](concept.md), Positioning) | all |
+| No leaked API keys | Implemented | The key lives only in Pim's local `.env` and the host's server-side env vars; the secret-blocking hook, gitleaks in CI, deny rules; a full-history scan clean on Dec 11 (`CLAUDE.md`, Guardrails) | 1, 7 |
+| No fabricated results | Implemented | Every number comes from code over CoinGecko data; demo or sample states say so; expected answers written before results (REVIEW.md) | 3 |
 | One project, one track | Implemented | Entered in Analytics, Data & Media only | — |
-| Attribution wherever CoinGecko data is shown | Not started | "Data by CoinGecko API" on every page, share card and embed, following the attribution guide | 2, 4 |
-| Key terms: own project only, no sharing or reselling data, no working around rate limits | In progress | One key, server-side only; the site shows CleanTape's computed answers, not raw data feeds for download; caps keep it inside 500 calls a minute | 2, 5 |
+| Attribution wherever CoinGecko data is shown | Implemented | "Data by CoinGecko API" on every page, share card and embed, following the attribution guide | 2, 4 |
+| Key terms: own project only, no sharing or reselling data, no working around rate limits | Implemented | One key, server-side only; the site shows CleanTape's computed answers, not raw data feeds for download; caps keep it inside 500 calls a minute | 2, 5 |
 
 ## Who can enter (listing, Eligibility)
 
@@ -62,14 +63,14 @@ is submitted ([build-plan.md](build-plan.md)).
 
 | Field | Status | Value or plan |
 | --- | --- | --- |
-| Link to the live app | Not started | The Vercel production URL, public, no sign-in |
-| Public GitHub repo | Not started | `pimcabanlit/cleantape`, private until Phase 7, then public after a full-history gitleaks scan |
+| Link to the live app | Implemented | https://cleantape.vercel.app, public, no sign-in |
+| Public GitHub repo | Implemented | `pimcabanlit/cleantape`, public; the full-history gitleaks scan is clean (Dec 11) |
 | Demo video, at most 3 minutes, viewable by anyone with the link | Not started | Pim records and narrates; Claude writes the script, shot list and captions from the Judge's walkthrough ([build-plan.md](build-plan.md)) |
-| README: setup steps and `.env.example` with no real keys | In progress | `env.example` with empty values exists; setup steps come with the app |
-| README: "How Coingecko API is used" | Not started | Each endpoint, what it feeds, its cache time |
-| README: "How Solana is used" | Not started | Onchain data for Solana tokens and pools; the read-only wallet check; the Blink if built |
-| README: two to four screenshots or GIFs | Not started | Today's tape, a token check, the wallet check, a share card |
-| Anything else (docs) in the repo | In progress | `docs/`, including the method and the validation results |
+| README: setup steps and `.env.example` with no real keys | Implemented | `env.example` with empty values; the README's "Run it yourself" |
+| README: "How Coingecko API is used" | Implemented | Each endpoint, what it feeds, its cache time |
+| README: "How Solana is used" | Implemented | Onchain data for Solana tokens and pools; CoinGecko's Solana wallet data; the read-only wallet connect |
+| README: two to four screenshots or GIFs | Implemented | Today's tape, a token check, the wallet check, a share card |
+| Anything else (docs) in the repo | Implemented | `docs/`, including the method, the validation results and the forward test; the README's "For judges" table maps each criterion to its evidence |
 | Submitted on the listing before the deadline | Not started | Build plan, Phase 7, task 4 |
 
 ## Judging
@@ -79,12 +80,12 @@ can win one prize.
 
 | Criterion | What judges look for | Status | How CleanTape answers it |
 | --- | --- | --- | --- |
-| Usefulness | A real problem for a specific user; would someone use it next week? | Not started | Anyone looking at a trending Solana token asks whether its volume is real and whether they could get out; Today's tape is worth opening daily, and the wallet check is about the tokens you hold |
-| CoinGecko data at work | The data drives the product, and it's used well | Not started | Ten onchain endpoints, each answering part of a question; matching windows from one response; trades by time range with their evidence; a cache per endpoint so the free key lasts |
-| Execution | It works end to end, and a judge can run it from the README | Not started | Fixtures-first tests, a preview deploy per PR, a fresh-visitor test, a README a fresh clone runs from (Phase 7) |
-| Solana integration | Meaningful use of Solana: onchain data, wallets, payments, programs, Actions or Blinks | Not started | Solana pools, trades and holders throughout, with Solscan links as evidence; a wallet check by address or read-only connect; a Blink as a stretch goal |
-| Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video |
-| Track lens: original and accurate, and would people share it? | — | In progress | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged. Shareable: a daily tape and a card per check |
+| Usefulness | A real problem for a specific user; would someone use it next week? | Implemented | Anyone looking at a trending Solana token asks whether its volume is real and whether they could get out; Today's tape is worth opening daily, and the wallet check is about the tokens you hold |
+| CoinGecko data at work | The data drives the product, and it's used well | Implemented | Eleven onchain endpoints, each answering part of a question; matching windows from one response; trades by time range with their evidence; a cache per endpoint so the free key lasts |
+| Execution | It works end to end, and a judge can run it from the README | Implemented | Fixtures-first tests, a preview deploy per PR, every page checked in each state, a README a fresh clone runs from (checked Dec 11); a fresh-visitor test on Dec 15 |
+| Solana integration | Meaningful use of Solana: onchain data, wallets, payments, programs, Actions or Blinks | Implemented | Solana pools, trades and holders throughout, with Solscan links as evidence; a wallet check by address (CoinGecko's Solana wallet data) or read-only connect |
+| Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video; the video is still to record (Dec 15) |
+| Track lens: original and accurate, and would people share it? | — | Implemented | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged (14 of 17 right), and a forward test with each day's lock timestamped in Bitcoin, graded on Dec 14. Shareable: a daily tape and a card per check |
 
 ## Prizes
 
@@ -98,12 +99,12 @@ Things the judges did not ask for, built because they make an analytics answer s
 
 | Item | Status | Where |
 | --- | --- | --- |
-| A validation set with expected answers written before results, scored and published | Not started | `validation.md`; build plan, Phase 1 task 2 and Phase 3 task 4 |
-| Confidence that drops by published rules when data is missing; missing never shown as zero | Not started | `methodology.md`; build plan, Phase 3 task 3 |
-| Wallets that didn't buy on the market shown apart, never called insiders | Not started | `methodology.md`; build plan, Phase 3 task 2 |
-| Evidence links on every answer (trades, holders, liquidity events on Solscan) | Not started | Build plan, Phase 4 task 1 |
-| Stays readable after the key ends on Dec 31, with each result's date | Not started | `architecture.md`; build plan, Phase 5 task 1 |
-| A read-only wallet check that never asks for a signature, with a privacy note | Not started | Build plan, Phase 4 task 3 |
+| A validation set with expected answers written before results, scored and published | Implemented | `validation.md`; build plan, Phase 1 task 2 and Phase 3 task 4 |
+| Confidence that drops by published rules when data is missing; missing never shown as zero | Implemented | `methodology.md`; build plan, Phase 3 task 3 |
+| Wallets that didn't buy on the market shown apart, never called insiders | Implemented | `methodology.md`; build plan, Phase 3 task 2 |
+| Evidence links on every answer (trades, holders, liquidity events on Solscan) | Implemented | Build plan, Phase 4 task 1 |
+| Stays readable after the key ends on Dec 31, with each result's date | Implemented | `architecture.md`; build plan, Phase 5 task 1 |
+| A read-only wallet check that never asks for a signature, with a privacy note | Implemented | Build plan, Phase 4 task 3 |
 
 ## Gaps to close
 
