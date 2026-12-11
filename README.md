@@ -73,7 +73,9 @@ and never an accusation about a token or a wallet.
   [`forward-test/`](forward-test) before anyone can know what happens next. The tapes of Dec 9, 10 and
   11 are graded 72 hours later against each token's price, by rules written down before the first grade
   ([docs/forward-test.md](docs/forward-test.md)). The main question: does a higher exit ratio go with a
-  bigger fall? The result goes on the Method page on Dec 14, whatever it shows.
+  bigger fall? The result goes on the Method page on Dec 14, whatever it shows. Each lock also has an
+  [OpenTimestamps](https://opentimestamps.org) proof anchored in Bitcoin, so anyone can check it existed
+  before its outcome without trusting this repository.
 - **Every formula and threshold** is in [docs/methodology.md](docs/methodology.md), with its known false
   positives.
 
@@ -113,6 +115,9 @@ once per graded token, through CoinGecko's MCP connector rather than the app ([d
 - **The subject:** every answer is about a Solana token, its pools on Solana DEXes (PumpSwap, Raydium,
   Meteora and others) and its holders' accounts. Evidence links open each trade's transaction and
   each wallet's account on Solscan.
+- **Solana wallet data:** the wallet check reads a wallet's holdings from CoinGecko's Solana wallet data
+  (`/onchain/wallets/{address}/balances`), newly live on the CoinGecko API, so it works on any Solana
+  address without a Solana RPC node of CleanTape's own.
 - **Read-only wallet connect:** the wallet check discovers Wallet Standard wallets with
   `@solana/kit-plugin-wallet` and `@solana/react` (`@solana/kit` 8), and uses only the connected public
   address. Nothing is signed, and no private key or seed phrase is ever asked for.
