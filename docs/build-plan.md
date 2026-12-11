@@ -99,6 +99,11 @@ questions go here, each with the options, a recommendation and the task it block
    "nothing to flag"; (c) **an exchange hot wallet** (spike 11): public and labelled, but thousands of
    holdings make it unlike any visitor's wallet. Recommended: (a), labelled on the page as "a sample
    wallet set up by CleanTape's maker".
+   **Decided Dec 11 (Pim): (c).** Pim chose not to buy SOL, so (a) is out. The sample wallet is the
+   exchange hot wallet Solscan labels "Coinbase 1" (`H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS`, in
+   `shared/wallet.ts`), and the page says it is an exchange's public wallet. Spike 11's wallet ("Binance 2")
+   was tried first on the preview: one "ETH" token of $185M made up 99% of its value, so every share read
+   "under 1%". Coinbase 1's largest checked holdings are WIF, TRUMP, IO, Fartcoin and BONK.
 
 ## Phases
 
@@ -373,6 +378,9 @@ The rules for every phase:
    minutes). `test/wallet-check.test.ts` checks a made-up wallet holding seven validation tokens, and the
    page was checked in Chromium at 375px and 1280px. What is left of "Done when": the sample wallet, still
    Pim's to choose (Open decisions 1, by Dec 11; its button stays hidden until then), checked on a preview.
+   Status (Dec 11): **the sample wallet is in** (Open decisions 1: an exchange's public hot wallet), with
+   its button, a line saying what it is and a link to it on Solscan. What is left of "Done when": its
+   check on a preview, recorded in the PR.
 4. **Sharing.** A share link per token check and per day's tape, with a social card image (the two
    answers, the date and "Data by Coingecko API") so it unfurls on X and in chats.
    Done when: a token check's link shows its card in a link-preview checker, with the attribution, and
