@@ -439,11 +439,13 @@ The rules for every phase:
    recordings. The candles are read through the CoinGecko connector (the doc's Changes, Dec 9).
    Status (Dec 10): **Dec 10 locked** (20 tokens, made 00:17 UTC with methodology 2026-12-09.2, gradable
    from Dec 13, 00:18 UTC).
-   Status (Dec 10, later): Pim chose to also record each lock's SHA-256 in a Solana mainnet memo, signed
-   by Pim's own wallet on a local-only page (`src/dev/LockMemoPage.tsx`), so the locks have a timestamp
-   that doesn't depend on GitHub. The memos and their block times go in docs/forward-test.md.
+   Status (Dec 10, later): Pim chose to also record each lock's SHA-256 in a Solana mainnet memo, so the
+   locks have a timestamp that doesn't depend on GitHub.
    Status (Dec 11): **Dec 11 locked**, the last counted day (20 tokens, made 00:17 UTC with methodology
    2026-12-09.2, gradable from Dec 14, 00:18 UTC; 3 exits with no market buyers recorded without a ratio).
+   Status (Dec 11, later): **the memos became OpenTimestamps proofs** (`forward-test/<day>.json.ots`, sent
+   Dec 11 at about 01:40 UTC), since Pim chose not to fund a Solana wallet; the local signing page and its
+   two packages are removed. Each proof is upgraded once Bitcoin confirms it.
 
 **Feature freeze: end of Mon Dec 14.** After this, only bug fixes and submission material.
 

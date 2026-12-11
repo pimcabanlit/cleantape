@@ -96,23 +96,34 @@ files and the grading script linked.
 - `npx tsx scripts/forward-result.ts` computes `forward-test/result.json` from the locks and the
   recordings, and `test/forward-result.test.ts` fails while the two differ. The pages show that file.
 
-## Locks on Solana
+## Locks on Bitcoin
 
-Added Dec 10, before any grade; it changes no rule above. Each lock's SHA-256 is also written into a
-Solana mainnet memo (`shared/lock-memo.ts`), in a transaction signed by Pim's wallet on a local-only page
-(`npm run dev`, then `/dev/lock-memo`; the site never carries it). The memo reads `CleanTape forward test
-lock <day> sha256 <hash> github.com/pimcabanlit/cleantape/blob/main/forward-test/<day>.json`. A block's
-time on Solana doesn't depend on this repository or on GitHub, so anyone can check that a lock existed
-before its 72 hours ran out: hash the file, find the memo, compare its time with the lock's grading time.
+Added Dec 10 as Solana memos, and changed on Dec 11, before any grade, to OpenTimestamps; neither changes
+a rule above. The memos would have needed a funded Solana wallet, and Pim chose not to buy SOL for them.
 
-Dec 9's and Dec 10's memos are written on Dec 10, after their tapes but before either window closes
-(Dec 12, 11:28 UTC and Dec 13, 00:18 UTC). From Dec 11 the memo follows the lock the same morning.
+Each lock has a proof next to it, `forward-test/<day>.json.ots`, made with
+[OpenTimestamps](https://opentimestamps.org): the lock's SHA-256 is sent to public calendar servers, which
+put it, with many others, into a Bitcoin transaction. Once that transaction is in a block, the proof
+leads from the file's hash to the block, whose time doesn't depend on this repository, on GitHub or on
+CleanTape. So anyone can check that a lock existed before its 72 hours ran out, and so before its outcome.
 
-| Day | Memo transaction | Block time (UTC) |
-| --- | --- | --- |
-| Dec 9 | waiting | |
-| Dec 10 | waiting | |
-| Dec 11 | waiting | |
+- To check one: on opentimestamps.org, drop the `.ots` file, then the lock it names. Or, with the
+  OpenTimestamps client, `ots verify forward-test/<day>.json.ots` (it asks a Bitcoin node).
+- A proof is first only "pending": the calendars have the hash but Bitcoin doesn't yet. It is upgraded
+  with `ots upgrade forward-test/<day>.json.ots` a few hours later, and the upgraded file committed. An
+  upgrade adds the path to the block; it changes nothing about the lock.
+- `test/forward-test.test.ts` checks that each lock has a proof, and that the proof is for exactly that
+  file's SHA-256, the one pinned above.
+
+All three proofs were sent to three calendars (alice and bob at opentimestamps.org, finney at
+eternitywall.com) on Dec 11, at about 01:40 UTC: after their tapes, and before the first window closes
+(Dec 12, 11:28 UTC).
+
+| Day | Grading window closes (UTC) | Bitcoin block | Block time (UTC) |
+| --- | --- | --- | --- |
+| Dec 9 | Dec 12, 11:28 | pending | |
+| Dec 10 | Dec 13, 00:18 | pending | |
+| Dec 11 | Dec 14, 00:18 | pending | |
 
 ## Changes
 

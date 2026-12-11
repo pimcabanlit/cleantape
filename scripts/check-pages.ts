@@ -151,8 +151,6 @@ const SCENARIOS: Scenario[] = [
 
   { name: 'method', path: '/method', api: nothing, ready: h1(/./) },
   { name: 'not-found', path: '/no-such-page', api: nothing, ready: h1(/./) },
-  // The lock-memo signing page exists only under `npm run dev`; the built site must not have it.
-  { name: 'no-signing-page', path: '/dev/lock-memo', api: nothing, ready: h1("There's no page here") },
 ];
 
 /** Runs in the page: every text below WCAG AA against what is behind it (see the top of this file). */

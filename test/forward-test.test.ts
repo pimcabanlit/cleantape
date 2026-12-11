@@ -17,6 +17,11 @@ const doc = readFileSync(join('docs', 'forward-test.md'), 'utf8');
 describe('the forward test locks', () => {
   const files = readdirSync(DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f));
 
+  it('has a proof for every lock and no other', () => {
+    const proofs = readdirSync(DIR).filter((f) => f.endsWith('.ots'));
+    expect(proofs.sort()).toEqual(Object.keys(LOCKS).map((f) => `${f}.ots`).sort());
+  });
+
   it('pins every lock file, here and in the doc', () => {
     expect(files.sort()).toEqual(Object.keys(LOCKS).sort());
     for (const hash of Object.values(LOCKS)) expect(doc).toContain(hash);
@@ -29,6 +34,17 @@ describe('the forward test locks', () => {
 
       it('is unchanged since it was committed', () => {
         expect(createHash('sha256').update(text).digest('hex')).toBe(hash);
+      });
+
+      it('has an OpenTimestamps proof made for exactly this file', () => {
+        // forward-test/<day>.json.ots (docs/forward-test.md, Locks on Bitcoin): the format's magic bytes,
+        // version 1, then the file's hash operation (0x08, SHA-256) and the digest it commits to.
+        const proof = readFileSync(join(DIR, `${file}.ots`));
+        const magic = Buffer.from('004f70656e54696d657374616d7073000050726f6f6600bf89e2e884e89294', 'hex');
+        expect(proof.subarray(0, magic.length).equals(magic)).toBe(true);
+        expect(proof[magic.length]).toBe(0x01);
+        expect(proof[magic.length + 1]).toBe(0x08);
+        expect(proof.subarray(magic.length + 2, magic.length + 34).toString('hex')).toBe(hash);
       });
 
       it('holds one day of calls, each token once, graded 72 hours after the tape', () => {

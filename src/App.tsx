@@ -19,11 +19,6 @@ export const routes: RouteObject[] = [
       { path: '/token/:mint', element: <TokenPage /> },
       { path: '/wallet', element: <WalletPage /> },
       { path: '/method', element: <MethodPage /> },
-      // Local development only: recording the forward test's locks on Solana (src/dev/LockMemoPage.tsx).
-      // `import.meta.env.DEV` is false in a build, so the route and its chunk are left out of the site.
-      ...(import.meta.env.DEV
-        ? [{ path: '/dev/lock-memo', lazy: async () => ({ Component: (await import('./dev/LockMemoPage')).LockMemoPage }) }]
-        : []),
       { path: '*', element: <NotFoundPage /> },
     ],
   },
