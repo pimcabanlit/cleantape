@@ -458,6 +458,8 @@ The rules for every phase:
    Status (Dec 11, later): **the memos became OpenTimestamps proofs** (`forward-test/<day>.json.ots`, sent
    Dec 11 at about 01:40 UTC), since Pim chose not to fund a Solana wallet; the local signing page and its
    two packages are removed. Each proof is upgraded once Bitcoin confirms it.
+   Status (Dec 11, afternoon): **all three proofs upgraded**: each reaches Bitcoin block 979,626 (Dec 11,
+   01:53 UTC), before any grading window closes ([forward-test.md](forward-test.md), Locks on Bitcoin).
 
 **Feature freeze: end of Mon Dec 14.** After this, only bug fixes and submission material.
 
