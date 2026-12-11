@@ -10,6 +10,7 @@ const DIR = 'forward-test';
 const LOCKS: Record<string, string> = {
   '2026-12-09.json': '4e011cfb4d88401bdad59efe291476171b28f453f1c36005698b55b790881495',
   '2026-12-10.json': 'fe5df8a92f3cc4757b8e3e58b17e521ccc7955ed152fbb97fe9b8d2f5933c2af',
+  '2026-12-11.json': '23f636a69f71011f4d02f1a58943c0c97febe7d8508c4aa2ffab1e0c85c19a13',
 };
 const doc = readFileSync(join('docs', 'forward-test.md'), 'utf8');
 
