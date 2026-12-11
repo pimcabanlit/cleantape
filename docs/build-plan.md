@@ -392,6 +392,10 @@ The rules for every phase:
    financial advice"). `test/share.test.ts` checks the card's words against the page's, a hostile name
    cut and escaped, the tags, the versions, each refusal and that no route calls CoinGecko. What is left
    of "Done when": a link-preview check on a preview or production.
+   Status (Dec 11): **done.** On production, opengraph.xyz shows both cards at 1200 × 630: Dec 11's tape
+   ("Of 20 trending tokens, PINO is traded mostly by a few wallets, and 12 have a thin exit") and PINO's
+   check ("5 wallets made 86% of the trades, and its market buyers hold 10× what its pools could absorb"),
+   each matching its page and the Dec 11 lock.
 
 ### Phase 5: Guardrails and polish (Sun Dec 13 to Mon Dec 14)
 

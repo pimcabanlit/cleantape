@@ -238,10 +238,13 @@ export function exitAnswer(input: ExitInput): ExitAnswer {
   const buyersValue = sum(buyers, (h) => h.value);
   const outsideValue = sum(outside, (h) => h.value);
   const countedValue = buyersValue + outsideValue;
-  const E4 = depth.usd !== null && depth.usd > 0 ? buyersValue / depth.usd : null;
-  const E5 = depth.usd !== null && depth.usd > 0 ? sum(buyers.slice(0, 10), (h) => h.value) / depth.usd : null;
+  // No holders read means no market buyers counted: the ratios don't exist, rather than being 0
+  // (docs/forward-test.md, "Tokens without an exit ratio"; Dec 11's lock).
+  const hasDepth = depth.usd !== null && depth.usd > 0 && holdersIn.length > 0;
+  const E4 = hasDepth ? buyersValue / depth.usd! : null;
+  const E5 = hasDepth ? sum(buyers.slice(0, 10), (h) => h.value) / depth.usd! : null;
   const largest = buyers[0];
-  const E6 = depth.usd !== null && depth.usd > 0 ? { ratio: largest ? largest.value / depth.usd : 0, supply: largest?.supply ?? null } : null;
+  const E6 = hasDepth ? { ratio: largest ? largest.value / depth.usd! : 0, supply: largest?.supply ?? null } : null;
   const locked = num(attrs.locked_liquidity_percentage);
   const growth = usable(input.holdersChart) ? holderGrowth(input.holdersChart.data) : null;
   const depthMissing = depth.usd === null ? 'pool depth' : depth.usd <= 0 ? 'the pools hold nothing' : null;
