@@ -249,6 +249,11 @@ describe('the exit answer', () => {
     const none = exitAnswer(input({ topHolders: failed('missing') }));
     expect(none.label).toBeNull();
     expect(none.signals.E1).toMatchObject({ value: null, missing: 'top holders not returned' });
+    // No holders read means no market buyers counted: no ratio, not a ratio of 0 (Dec 11's lock).
+    for (const k of ['E4', 'E5', 'E6'] as const) expect(none.signals[k], k).toMatchObject({ value: null, missing: 'top holders not returned' });
+    const empty = exitAnswer(input({ topHolders: ok([]) }));
+    expect(empty.label).toBeNull();
+    expect(empty.signals.E4).toMatchObject({ value: null, missing: 'top holders not returned' });
 
     const noPool = exitAnswer(input({ tokenPools: ok(tokenPools()), pools: null, pool: null, removals: null }));
     expect(noPool.label).toBeNull();
