@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import { Suspense, lazy, useCallback, useId, useState, type FormEvent } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { isAddress, shortAddress } from '../../shared/validate';
-import { SAMPLE_WALLET, type WalletView } from '../../shared/wallet';
+import { SAMPLE_WALLET, SAMPLE_WALLET_NOTE, type WalletView } from '../../shared/wallet';
 import { pct, usd } from '../check/words';
 import { Panel } from '../components/Panel';
 import { TapeRows } from '../components/tape/TapeRows';
@@ -50,7 +50,7 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
     <Box component="section" aria-labelledby="wallet-result" sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       <Panel sx={{ maxWidth: 860, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
         <Typography variant="label" component="p" sx={{ m: 0 }}>
-          {view.sample ? 'The sample wallet · ' : ''}Holdings read at{' '}
+          {view.sample ? "The sample wallet, an exchange's public wallet · " : ''}Holdings read at{' '}
           {new Date(view.readAt).toLocaleTimeString('en-US', {
             hour: 'numeric',
             minute: '2-digit',
@@ -272,6 +272,12 @@ export function WalletPage() {
             <Button variant="outlined" disabled={busy} onClick={() => void check(SAMPLE_WALLET!)} sx={buttonSx}>
               Use the sample wallet
             </Button>
+            <Typography variant="body2" component="p" sx={{ mt: 1, mb: 0, color: 'text.secondary' }}>
+              {SAMPLE_WALLET_NOTE}{' '}
+              <Link href={`https://solscan.io/account/${SAMPLE_WALLET}`} target="_blank" rel="noopener noreferrer">
+                See it on Solscan
+              </Link>
+            </Typography>
           </Box>
         )}
       </Box>

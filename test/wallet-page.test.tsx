@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SAMPLE_WALLET, type WalletView } from '../shared/wallet';
+import { SAMPLE_WALLET, SAMPLE_WALLET_NOTE, type WalletView } from '../shared/wallet';
 import { routes } from '../src/App';
 import { theme } from '../src/theme/theme';
 import { coverageLine, PRIVACY, walletFinding } from '../src/wallet/words';
@@ -138,10 +138,20 @@ describe('the wallet check page', () => {
     expect((screen.getByRole('button', { name: 'Check' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('hides the sample wallet button until a sample wallet is chosen', () => {
-    serve({ status: 200, body: DONE });
-    show();
-    expect(screen.queryByRole('button', { name: 'Use the sample wallet' }) === null).toBe(SAMPLE_WALLET === null);
+  it('offers the sample wallet, says it is an exchange’s public wallet, and sends it in a POST body', async () => {
+    const calls = serve({ status: 200, body: { ...DONE, sample: true } });
+    const router = show();
+    expect(SAMPLE_WALLET).toBe('5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9');
+    expect(screen.getByText(SAMPLE_WALLET_NOTE, { exact: false })).toBeTruthy();
+    const solscan = screen.getByRole('link', { name: 'See it on Solscan' }) as HTMLAnchorElement;
+    expect(solscan.href).toBe(`https://solscan.io/account/${SAMPLE_WALLET}`);
+    expect(solscan.rel).toBe('noopener noreferrer');
+    fireEvent.click(screen.getByRole('button', { name: 'Use the sample wallet' }));
+    expect(await screen.findByText(/^The sample wallet, an exchange's public wallet · Holdings read at/)).toBeTruthy();
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.init?.method).toBe('POST');
+    expect(JSON.parse(String(calls[0]!.init?.body))).toEqual({ address: SAMPLE_WALLET });
+    expect(router.state.location.pathname + router.state.location.search).toBe('/wallet');
   });
 });
 

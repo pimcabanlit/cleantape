@@ -3,10 +3,14 @@
 import type { TapeAnswer } from './tape.js';
 
 /**
- * The sample wallet the page offers judges and visitors with no wallet (build plan, Open decisions 1).
- * Null until it is chosen: the page then hides the button.
+ * The sample wallet the page offers judges and visitors with no wallet (build plan, Open decisions 1,
+ * chosen by Pim on Dec 11): an exchange's public hot wallet, which Solscan labels "Binance 2". An
+ * organization's wallet, so no one's private data. Null would hide the button.
  */
-export const SAMPLE_WALLET: string | null = null;
+export const SAMPLE_WALLET: string | null = '5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9';
+
+/** What the page says the sample wallet is, under its button and above its result. */
+export const SAMPLE_WALLET_NOTE = "An exchange's public hot wallet, labelled Binance 2 on Solscan. It holds thousands of tokens, far more than most wallets.";
 
 /** Most bytes the route reads from a request body: `{"address":"…"}` needs under 64. */
 export const WALLET_BODY_MAX_BYTES = 256;
