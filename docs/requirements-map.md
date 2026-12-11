@@ -26,8 +26,8 @@ The listing uses UTC; Manila is 8 hours ahead.
 | --- | --- | --- |
 | Build window opens | Tue Dec 1 | Tue Dec 1, 8:00 AM |
 | Last day to claim the free Analyst key | Sat Dec 12, 23:59 | Sun Dec 13, 7:59 AM (claimed Dec 6) |
-| Feature freeze (CleanTape's own) | Mon Dec 14, end of day | Mon Dec 14, end of day |
-| **Submissions close** | **Tue Dec 15, 23:59** | **Wed Dec 16, 7:59 AM**. Target: submit Tue Dec 15 by 10:00 PM Manila (14:00 UTC) |
+| Feature freeze (CleanTape's own) | Sat Dec 12, end of day | Sat Dec 12, end of day (moved Dec 11: Pim travels on Dec 15) |
+| **Submissions close** | **Tue Dec 15, 23:59** | **Wed Dec 16, 7:59 AM**. Target: submit **Sun Dec 13, evening Manila** (by about 9 PM, 13:00 UTC), since Pim travels on Dec 15 (decided Dec 11) |
 | Winners announced | by Tue Dec 22 | by Tue Dec 22 or Wed Dec 23 |
 | The free Analyst key stops working | Thu Dec 31 | Thu Dec 31 or Fri Jan 1, 2027 |
 | Winners send their CoinGecko account email (plan prizes) | within 14 days of Dec 22 | by about Tue Jan 5, 2027 |
@@ -85,7 +85,7 @@ can win one prize.
 | Execution | It works end to end, and a judge can run it from the README | Implemented | Fixtures-first tests, a preview deploy per PR, every page checked in each state, a README a fresh clone runs from (checked Dec 11); a fresh-visitor test on Dec 15 |
 | Solana integration | Meaningful use of Solana: onchain data, wallets, payments, programs, Actions or Blinks | Implemented | Solana pools, trades and holders throughout, with Solscan links as evidence; a wallet check by address (CoinGecko's Solana wallet data) or read-only connect |
 | Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video; the video is still to record (Dec 15) |
-| Track lens: original and accurate, and would people share it? | — | Implemented | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged (14 of 17 right), and a forward test with each day's lock timestamped in Bitcoin, graded on Dec 14. Shareable: a daily tape and a card per check |
+| Track lens: original and accurate, and would people share it? | — | Implemented | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged (14 of 17 right), and a forward test with each day's lock timestamped in Bitcoin, interim on the site from Dec 13 and final on Dec 14. Shareable: a daily tape and a card per check |
 
 ## Prizes
 
