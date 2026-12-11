@@ -121,9 +121,15 @@ eternitywall.com) on Dec 11, at about 01:40 UTC: after their tapes, and before t
 
 | Day | Grading window closes (UTC) | Bitcoin block | Block time (UTC) |
 | --- | --- | --- | --- |
-| Dec 9 | Dec 12, 11:28 | pending | |
-| Dec 10 | Dec 13, 00:18 | pending | |
-| Dec 11 | Dec 14, 00:18 | pending | |
+| Dec 9 | Dec 12, 11:28 | [979,626](https://mempool.space/block/000000000000000000001758f84e8c6cbd025db301f05fea436ffe56c34f7f57) | Dec 11, 01:53 |
+| Dec 10 | Dec 13, 00:18 | [979,626](https://mempool.space/block/000000000000000000001758f84e8c6cbd025db301f05fea436ffe56c34f7f57) | Dec 11, 01:53 |
+| Dec 11 | Dec 14, 00:18 | [979,626](https://mempool.space/block/000000000000000000001758f84e8c6cbd025db301f05fea436ffe56c34f7f57) | Dec 11, 01:53 |
+
+The proofs were upgraded on Dec 11 at about 06:45 UTC with the alice calendar's answers, which reach
+Bitcoin block 979,626, mined at 01:53:17 UTC on Dec 11: before every grading window closes. Each proof's
+path ends at that block's Merkle root (`0021b71d…0e9610fd`, as mempool.space shows it), checked when the
+proofs were upgraded. The bob and finney attestations are still pending in the files; one Bitcoin
+attestation is enough to check a proof.
 
 ## Changes
 
