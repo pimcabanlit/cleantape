@@ -464,6 +464,11 @@ The rules for every phase:
    line on the tape page read `forward-test/result.json`, in plain words whatever it shows, labelled interim
    until all three days are graded (forward-test.md, Changes). The interim result with Dec 9 and 10 goes up
    Sun Dec 13 morning, before the video; Dec 11's grade makes it final on Dec 14.
+   Status (Dec 12): **Dec 9 is graded.** Its 19 pools' hour candles were read through the connector after
+   the window closed and are recorded as received in `forward-test/ohlcv/2026-12-09/`. On that day alone the
+   correlation is +0.13 (p 0.71, no support), and 2 of 14 thin tokens fell by more than half against 2 of 5
+   others. Two pools stopped trading inside the last day (BITCAT 13 hours and ALM 7 hours before the end), so
+   their last close stands, as the rules say. The pages publish the result with Dec 10 added, on Dec 13.
 
 **Feature freeze: end of Sat Dec 12** (moved from Dec 14 on Dec 11). After this, only bug fixes and
 submission material.
