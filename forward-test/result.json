@@ -1,31 +1,47 @@
 {
-  "days": [],
-  "graded": 0,
+  "days": [
+    "2026-12-09"
+  ],
+  "graded": 19,
   "left": [],
   "primary": {
-    "n": 0,
-    "rho": null,
-    "p": null,
+    "n": 19,
+    "rho": 0.13157894736842105,
+    "p": 0.7114288571142886,
     "supported": false
   },
   "secondary": {
     "thin": {
-      "n": 0,
-      "collapsed": 0
+      "n": 14,
+      "collapsed": 2
     },
     "others": {
-      "n": 0,
-      "collapsed": 0
+      "n": 5,
+      "collapsed": 2
     },
-    "p": null
+    "p": 0.9625902992776108
   },
-  "activity": [],
-  "daysGraded": [],
-  "daysWaiting": [
+  "activity": [
     {
-      "day": "2026-12-09",
-      "why": "not_graded"
+      "label": "few_wallets",
+      "n": 1,
+      "medianChange": -0.993031128026604
     },
+    {
+      "label": "mixed",
+      "n": 2,
+      "medianChange": -0.3128893775713139
+    },
+    {
+      "label": "spread",
+      "n": 16,
+      "medianChange": -0.02748651499321403
+    }
+  ],
+  "daysGraded": [
+    "2026-12-09"
+  ],
+  "daysWaiting": [
     {
       "day": "2026-12-10",
       "why": "not_graded"
@@ -35,5 +51,519 @@
       "why": "not_graded"
     }
   ],
-  "calls": []
+  "calls": [
+    {
+      "rank": 1,
+      "mint": "h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump",
+      "symbol": "LIANG",
+      "pool": "J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi",
+      "dex": "PumpSwap",
+      "volume24hUsd": 865203,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.2
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.00021393896803756411,
+        "endPrice": 0.00013769821555372803,
+        "change": -0.35636683294858873,
+        "deepestFall": -0.5684243296398649,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 2,
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "symbol": "CLAUDIA",
+      "pool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "dex": "PumpSwap",
+      "volume24hUsd": 1424862,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 13.2
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.014899656280973915,
+        "endPrice": 0.011954821514367189,
+        "change": -0.1976444765619947,
+        "deepestFall": -0.33837221436737464,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 3,
+      "mint": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+      "symbol": "RUMORS",
+      "pool": "FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb",
+      "dex": "PumpSwap",
+      "volume24hUsd": 2976945,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "medium",
+        "exitRatio": 1.02
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.000058011731466908,
+        "endPrice": 0.00001997672575807382,
+        "change": -0.6556433457003559,
+        "deepestFall": -0.7397779586057533,
+        "collapsed": true,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 4,
+      "mint": "EiM3h4mnZR9xuWysArnUSJoR577gWNxDfY2QLFTYpump",
+      "symbol": "BITCAT",
+      "pool": "SwXRqtT7AwkwfVJSrHKcXXbeHY8GX9J89Ciqyb2aSp8",
+      "dex": "PumpSwap",
+      "volume24hUsd": 1487302,
+      "activity": {
+        "label": "few_wallets",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "high",
+        "exitRatio": 1.47
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.00026090835803272366,
+        "endPrice": 0.0000018182369439190327,
+        "change": -0.993031128026604,
+        "deepestFall": -0.9946556804763335,
+        "collapsed": true,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 5,
+      "mint": "6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8",
+      "symbol": "Poppy",
+      "pool": "GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL",
+      "dex": "PumpSwap",
+      "volume24hUsd": 481416,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.76
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.00006304254626007241,
+        "endPrice": 0.0001968022270970621,
+        "change": 2.121736648852737,
+        "deepestFall": -0.03974576341375147,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 6,
+      "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+      "symbol": "QI",
+      "pool": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "dex": "PumpSwap",
+      "volume24hUsd": 133058,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "medium",
+        "exitRatio": 1.97
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.0005250453187492507,
+        "endPrice": 0.00036026533898552224,
+        "change": -0.3138395370446555,
+        "deepestFall": -0.4527494714124958,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 7,
+      "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+      "symbol": "mihao",
+      "pool": "Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz",
+      "dex": "PumpSwap",
+      "volume24hUsd": 347834,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.96
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.003029673626636076,
+        "endPrice": 0.0030418063146966687,
+        "change": 0.004004618832182283,
+        "deepestFall": -0.2799170332569695,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 8,
+      "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+      "symbol": "FUNNY",
+      "pool": "DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc",
+      "dex": "PumpSwap",
+      "volume24hUsd": 43562,
+      "activity": {
+        "label": "mixed",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "low",
+        "exitRatio": 3.52
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.0003755105820552237,
+        "endPrice": 0.0005154722131627666,
+        "change": 0.372723533759056,
+        "deepestFall": -0.0675339379664619,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 9,
+      "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+      "symbol": "baton",
+      "pool": "Cb7ZRgPLhji3Th7htXyKEqbXvNjPpeTvckXuWakBUhXu",
+      "dex": "PumpSwap",
+      "volume24hUsd": 38534,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.78
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.003493788592285098,
+        "endPrice": 0.0035217121193945617,
+        "change": 0.00799233450218595,
+        "deepestFall": -0.12379754237522045,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 10,
+      "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+      "symbol": "CATE",
+      "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+      "dex": "PumpSwap",
+      "volume24hUsd": 542945,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 5.64
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.020503879993776775,
+        "endPrice": 0.01929460936008488,
+        "change": -0.05897764881861034,
+        "deepestFall": -0.13107917458198315,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 11,
+      "mint": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH",
+      "symbol": "LAURA",
+      "pool": "8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW",
+      "dex": "PumpSwap",
+      "volume24hUsd": 504377,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.81
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.00025056460092062304,
+        "endPrice": 0.0006215360692712648,
+        "change": 1.4805422114202105,
+        "deepestFall": -0.3603893297656966,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 12,
+      "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "symbol": "SPCX",
+      "pool": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+      "dex": "Raydium (CLMM)",
+      "volume24hUsd": 3950421,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "low",
+        "exitRatio": 1.17
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 132.01861871022422,
+        "endPrice": 144.13797081402387,
+        "change": 0.09180032500113611,
+        "deepestFall": -0.009716836523578243,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 13,
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "symbol": "STONK",
+      "pool": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+      "dex": "Meteora",
+      "volume24hUsd": 861782,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "high",
+        "exitRatio": 7.08
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.06091823635998788,
+        "endPrice": 0.055729817624738914,
+        "change": -0.08517020592304614,
+        "deepestFall": -0.2010091037758367,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 14,
+      "mint": "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump",
+      "symbol": "Blip",
+      "pool": "2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c",
+      "dex": "PumpSwap",
+      "volume24hUsd": 227824,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 2.29
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.00014521396366946963,
+        "endPrice": 0.00004236595235632521,
+        "change": -0.7082515256400759,
+        "deepestFall": -0.7872680856732638,
+        "collapsed": true,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 15,
+      "mint": "BqAxNGA9h6Aib8ByZTg4tre3v98iH3vijMceF568pump",
+      "symbol": "ALM",
+      "pool": "HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad",
+      "dex": "PumpSwap",
+      "volume24hUsd": 2829596,
+      "activity": {
+        "label": "mixed",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 6.87
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.0008645817013450612,
+        "endPrice": 0.0000012948936095056034,
+        "change": -0.9985022889016838,
+        "deepestFall": -0.9985698108004961,
+        "collapsed": true,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 16,
+      "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+      "symbol": "SI",
+      "pool": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+      "dex": "Raydium",
+      "volume24hUsd": 149327,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 15.2
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.015476808707830537,
+        "endPrice": 0.016351231160719244,
+        "change": 0.05649888613317877,
+        "deepestFall": -0.23326259100035052,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 17,
+      "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "symbol": "ACT",
+      "pool": "B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX",
+      "dex": "Raydium",
+      "volume24hUsd": 295864,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "tight",
+        "confidence": "low",
+        "exitRatio": 0.265
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.011636483087010959,
+        "endPrice": 0.012316835188140017,
+        "change": 0.05846715850844064,
+        "deepestFall": -0.11571147223841716,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 18,
+      "mint": "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH",
+      "symbol": "ETCHY",
+      "pool": "3AVWFgZ2urZH62b7Lh7nSGjgymrmdb8N9LELvJ6vDmoN",
+      "dex": "Meteora",
+      "volume24hUsd": 758782,
+      "activity": {
+        "label": "spread",
+        "confidence": "medium"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 10.9
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.0033164210020379535,
+        "endPrice": 0.004708876769161404,
+        "change": 0.41986700912452934,
+        "deepestFall": -0.12203232953428811,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    },
+    {
+      "rank": 19,
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "symbol": "JOB",
+      "pool": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "dex": "PumpSwap",
+      "volume24hUsd": 920671,
+      "activity": {
+        "label": "spread",
+        "confidence": "high"
+      },
+      "exit": {
+        "label": "thin",
+        "confidence": "medium",
+        "exitRatio": 4.69
+      },
+      "day": "2026-12-09",
+      "grade": {
+        "graded": true,
+        "startPrice": 0.0033073391116219793,
+        "endPrice": 0.0024517118611019225,
+        "change": -0.25870563061204865,
+        "deepestFall": -0.31830118527147266,
+        "collapsed": false,
+        "stoppedTrading": false
+      }
+    }
+  ]
 }
