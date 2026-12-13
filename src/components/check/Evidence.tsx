@@ -9,7 +9,7 @@ import { Link as RouterLink } from 'react-router';
 import type { CheckView } from '../../../shared/check';
 import { shortAddress } from '../../../shared/validate';
 import { checkedAt, evidenceUrl, INPUT_WORDS, STATUS_WORDS, usd } from '../../check/words';
-import { colour, font } from '../../theme/tokens';
+import { colour, font, layout } from '../../theme/tokens';
 import { dottedRule } from '../../theme/theme';
 import type { Evidence } from '../../../server/checks/common';
 
@@ -42,7 +42,7 @@ function Item({ item }: { item: Evidence }) {
 
 function Read({ view }: { view: CheckView }) {
   return (
-    <Box component="ul" sx={{ pl: 2.5, m: 0 }}>
+    <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, m: 0 }}>
       {Object.entries(view.coverage).map(([name, input]) => (
         <Typography component="li" variant="body2" key={name} sx={{ mb: 0.5 }}>
           {name === 'pool' && view.answer === 'exit' ? EXIT_POOL_WORDS : (INPUT_WORDS[name] ?? name)}: {STATUS_WORDS[input.status] ?? input.status}
@@ -77,7 +77,7 @@ export function EvidenceDrawer({ views, open, onToggle }: { views: CheckView[]; 
             {TITLES[view.answer]}: the evidence
           </Typography>
           {view.evidence.length ? (
-            <Box component="ul" sx={{ pl: 2.5, mt: 0 }}>
+            <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, mt: 0 }}>
               {view.evidence.map((item, i) => (
                 <Item key={`${item.kind}-${item.tx_hash ?? item.address}-${i}`} item={item} />
               ))}

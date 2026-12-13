@@ -293,7 +293,7 @@ export function WalletPage() {
         {state.status === 'ok' && <Result view={state.view} onAgain={() => void check(state.address)} />}
       </Box>
 
-      <Typography variant="body2" sx={{ mt: 4, maxWidth: 860, color: colour.faint }}>
+      <Typography variant="body2" sx={{ mt: 4, color: colour.faint }}>
         {PRIVACY}
       </Typography>
     </Box>

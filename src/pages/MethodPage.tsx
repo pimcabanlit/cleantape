@@ -6,6 +6,7 @@ import { ForwardTest } from '../components/ForwardTest';
 import { Scorecard } from '../components/Scorecard';
 import { usePageTitle } from '../usePageTitle';
 import { page } from '../theme/theme';
+import { layout } from '../theme/tokens';
 
 const DOCS = 'https://github.com/pimcabanlit/cleantape/blob/main/docs';
 
@@ -17,7 +18,7 @@ export function MethodPage() {
       <Typography variant="h1" sx={{ maxWidth: 820, mb: 2 }}>
         Two plain answers, each with its window and its evidence
       </Typography>
-      <Typography sx={{ maxWidth: 680, mb: 4 }}>
+      <Typography sx={{ mb: 4 }}>
         CleanTape reads CoinGecko's onchain data for a Solana token and answers two questions. Every number comes from code, every answer links to the
         trades, wallets and pools behind it, and nothing says buy or sell.
       </Typography>
@@ -45,7 +46,7 @@ export function MethodPage() {
         </Panel>
       </Box>
       <Scorecard />
-      <Typography sx={{ maxWidth: 760, mb: 6 }}>
+      <Typography sx={{ mb: 6 }}>
         Every formula, the CoinGecko fields it reads, its known false positives and each cut-off with the reason it was set:{' '}
         <Link href={`${DOCS}/methodology.md`}>the methodology</Link>. The full results, with each token's evidence:{' '}
         <Link href={`${DOCS}/validation.md`}>the validation set</Link>.
@@ -54,7 +55,7 @@ export function MethodPage() {
       <Typography variant="h2" id="privacy" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
         What CleanTape keeps
       </Typography>
-      <Box component="ul" sx={{ maxWidth: 680, pl: 2.5, m: 0, '& li': { mb: 1 } }}>
+      <Box component="ul" sx={{ maxWidth: layout.measure, paddingInlineStart: 2.5, m: 0, '& li': { mb: 1 } }}>
         <Typography component="li">No account, and no email.</Typography>
         <Typography component="li">A random visitor ID in a cookie counts today's checks, and is kept for a day.</Typography>
         <Typography component="li">

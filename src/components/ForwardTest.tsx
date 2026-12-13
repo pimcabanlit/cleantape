@@ -31,10 +31,10 @@ export function ForwardTest({ result = FORWARD }: { result?: ForwardFile }) {
       <Typography variant="h2" id="forward-test" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
         {forwardTitle(result)}
       </Typography>
-      <Typography sx={{ maxWidth: 760, mb: 3 }}>{forwardIntro()}</Typography>
+      <Typography sx={{ mb: 3 }}>{forwardIntro()}</Typography>
       <Panel dashed={!plain}>
         {plain && (
-          <Typography sx={{ color: colour.ink, fontSize: 20, fontWeight: 600, mb: 2, maxWidth: 820 }}>{plain}</Typography>
+          <Typography sx={{ color: colour.ink, fontSize: 20, fontWeight: 600, mb: 2 }}>{plain}</Typography>
         )}
         {isInterim(result) && (
           <Typography sx={{ fontWeight: 600, mb: 1.5 }}>This is an interim result: not every counted day has been graded yet.</Typography>
@@ -46,7 +46,7 @@ export function ForwardTest({ result = FORWARD }: { result?: ForwardFile }) {
           </Typography>
         ))}
       </Panel>
-      <Typography sx={{ maxWidth: 760, mt: 2 }}>
+      <Typography sx={{ mt: 2 }}>
         The rules, written before the first grade: <Link href={`${REPO}/docs/forward-test.md`}>the forward test</Link>. The locked tapes and
         their Bitcoin proofs: <Link href={`${REPO.replace('/blob/', '/tree/')}/forward-test`}>forward-test/</Link>. The grading code:{' '}
         <Link href={`${REPO}/shared/forward-test.ts`}>shared/forward-test.ts</Link>.

@@ -126,6 +126,13 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
   bar ends.
 - Panels are `--panel` with no border and no shadow; separators are 2px dotted `--guide` rules.
 - Touch targets at least 44px tall (buttons 48px, inputs 52px); buttons have 20 to 24px side padding.
+- Running text (every paragraph and bulleted list) stops at `46ch`, about 70 characters a line in Outfit,
+  at every width (`layout.measure`; added Dec 13 after the layout guide's check, which found lines of 86 to
+  159 characters at 1280px). Wide screens get columns, not longer lines. The page check fails a paragraph
+  over about 80 characters a line.
+- Fact tiles sit in a grid that fills each row with tiles at least 200px wide, so they share a row from
+  tablet width up.
+- Layout uses start and end (`paddingInlineStart`, `insetInlineStart`), never left and right.
 - Spacing steps 4, 8, 12, 16, 24, 32, 48, 72. The page gutter is `max(3vw, 16px)`; content is at most
   1180px wide.
 - Icons are simple inline stroke SVGs (2 to 2.4px stroke): a warning circle on coral pills, a lock on

@@ -23,7 +23,7 @@ import {
   usd,
 } from '../../check/words';
 import type { CheckState } from '../../check/useCheck';
-import { colour, motionMs } from '../../theme/tokens';
+import { colour, layout, motionMs } from '../../theme/tokens';
 import { dottedRule, type Answer } from '../../theme/theme';
 import { AnswerPill } from '../AnswerPill';
 import { Panel } from '../Panel';
@@ -74,7 +74,7 @@ function Figures({ items }: { items: { value: string | null; label: string }[] }
 function Lines({ view }: { view: CheckView }) {
   if (!view.lines.length) return null;
   return (
-    <Box component="ul" sx={{ pl: 2.5, my: 2, '& li': { mb: 0.75 } }}>
+    <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, my: 2, '& li': { mb: 0.75 } }}>
       {view.lines.map((line) => (
         <Typography component="li" variant="body2" key={line.code}>
           {lineSentence(line, view)}
@@ -92,7 +92,7 @@ function Gaps({ view }: { view: CheckView }) {
       <Typography variant="h3" component="h3" sx={{ fontSize: 16, mb: 1 }}>
         What lowered the confidence
       </Typography>
-      <Box component="ul" sx={{ pl: 2.5, m: 0, '& li': { mb: 0.5 } }}>
+      <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, m: 0, '& li': { mb: 0.5 } }}>
         {view.gaps.map((gap, i) => (
           <Typography component="li" variant="body2" key={`${gap.code}-${i}`}>
             {gap.note}

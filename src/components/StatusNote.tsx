@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import type { SxProps, Theme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
-import { colour, radius } from '../theme/tokens';
+import { colour, layout, radius } from '../theme/tokens';
 
 function InfoIcon() {
   return (
@@ -47,7 +47,7 @@ export function StatusNote({
     >
       <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start', flex: '1 1 280px', minWidth: 0, fontSize: 15, lineHeight: 1.5 }}>
         <InfoIcon />
-        <Box component="span">{children}</Box>
+        <Box component="span" sx={{ maxWidth: layout.measure }}>{children}</Box>
       </Box>
       {action}
     </Box>

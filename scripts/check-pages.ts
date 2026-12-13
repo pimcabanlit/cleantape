@@ -12,7 +12,8 @@
 // Each page in each state must have exactly one h1, no sideways scroll and no console error. Every text
 // on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), and every
 // text field's edge 3:1 against what is around it (WCAG 1.4.11), measured against the lightest colour of
-// the page's gradient (--dawn), which is the worst case for light text.
+// the page's gradient (--dawn), which is the worst case for light text. No paragraph or bulleted item may
+// run past about 80 characters a line (the layout guide's 75, with room for the estimate).
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
 // once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
 import { spawn } from 'node:child_process';
@@ -251,6 +252,32 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
   return { failures, checked, skipped };
 }
 
+/** Runs in the page: running text longer than `limit` characters a line (ui-guide layout, Rule 5: 40 to 60,
+ * 75 at most). Paragraphs and bulleted list items only; a line's characters are estimated from its share of
+ * the element's width, so only elements with more than one line count. */
+function longLines(limit: number): string[] {
+  const long: string[] = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('p, li'))) {
+    if (el.closest('svg, nav')) continue;
+    const style = getComputedStyle(el);
+    if (el.tagName === 'LI' && (style.display !== 'list-item' || style.listStyleType === 'none')) continue;
+    const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (text.length <= limit) continue;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const lines = new Map<number, number>();
+    for (const r of Array.from(range.getClientRects())) {
+      if (r.width > 0) lines.set(Math.round(r.top / 4), (lines.get(Math.round(r.top / 4)) ?? 0) + r.width);
+    }
+    const widths = [...lines.values()];
+    const total = widths.reduce((a, b) => a + b, 0);
+    if (widths.length < 2 || !total) continue;
+    const chars = Math.round((Math.max(...widths) / total) * text.length);
+    if (chars > limit) long.push(`${chars} characters a line: "${text.slice(0, 40)}"`);
+  }
+  return long;
+}
+
 /** Runs in the page: controls smaller than a finger (44px, skipping links inside a sentence) and controls or
  * pictures with no name a screen reader could read. */
 function targetsAndNames(minTarget: number): string[] {
@@ -358,6 +385,8 @@ async function main() {
             texts.checked += contrast.checked;
             texts.skipped += contrast.skipped;
             if (low.length) problems.push(`contrast: ${low.slice(0, 3).join('; ')}${low.length > 3 ? ` (+${low.length - 3})` : ''}`);
+            const long = (await page.evaluate(longLines, 80)) as string[];
+            if (long.length) problems.push(`line length: ${long.slice(0, 2).join('; ')}${long.length > 2 ? ` (+${long.length - 2})` : ''}`);
             if (width === 375 && !reduced) {
               const small = (await page.evaluate(targetsAndNames, 44)) as string[];
               if (small.length) problems.push(`targets and names: ${[...new Set(small)].slice(0, 4).join('; ')}${small.length > 4 ? ` (+${small.length - 4})` : ''}`);

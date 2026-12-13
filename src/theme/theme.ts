@@ -123,6 +123,8 @@ export const theme = createTheme({
         html: { colorScheme: 'dark', backgroundColor: colour.night },
         body: { background: field, backgroundAttachment: 'fixed', minHeight: '100vh', color: colour.soft },
         a: { color: colour.link },
+        // Running text stops at about 70 characters a line at every width (look-and-feel.md, Shapes).
+        p: { maxWidth: layout.measure },
         'a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible': focusRing,
         '@media (prefers-reduced-motion: reduce)': {
           '*, *::before, *::after': { transition: 'none !important', animation: 'none !important' },
