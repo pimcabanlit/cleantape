@@ -172,9 +172,28 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 Every chart: the finding in its title or the sentence beside it, labels on the marks, no legend, its
 window and source under it, a `role="img"` text alternative, and readable without colour.
 
+## States
+
+Added Dec 13 after the interaction guide's check (`ui-guide/interaction.md`), which found no pressed state
+anywhere: the ripple is off and nothing replaced it.
+
+- **Hover** (pointer only): a `--panel` white layer, or the control's own hover tint, plus a second sign:
+  a link's underline thickens to 2px, a tape row's symbol is underlined, a nav item's words turn `--ink`,
+  an outlined button's edge brightens.
+- **Pressed:** a `--panel-strong` white layer over whatever the control shows (filled buttons, outlined
+  buttons, nav items, links, tape rows), at once. White on a pressed `--button` stays 4.6:1. The page
+  check fails a button that looks the same held down as hovered.
+- **Focus:** the 2px `--link` ring, for keyboard focus only (`:focus-visible`); a tape row draws it
+  around the card when its link has keyboard focus.
+- **Current page** in the nav: `--panel-strong` fill and weight 600, so it differs from hover by more
+  than its tint.
+- **Disabled:** MUI's faded look, only while a check runs, with the reason beside it.
+- **Tape rows:** the symbol is the link and the keyboard stop; a click anywhere else on the card opens the
+  same check unless the visitor was selecting text, so a row's words and figures can be copied.
+
 ## Motion
 
-- Hover and press: 180ms colour change.
+- Hover: 180ms colour change. Press: at once, with no fade.
 - An answer that arrives after the page (an uncached check) fades in over 200ms in its place; the space
   is held so nothing jumps.
 - With `prefers-reduced-motion: reduce`, nothing moves.
@@ -298,8 +317,8 @@ moving when motion is reduced.
 - Focus rings: 2px `--link`, offset 2px, on every interactive element, MUI's included
   (`.Mui-focusVisible`).
 - Contrast as in Colour above; meaning never by colour alone; reduced motion respected; no sound.
-- Targets at least 44 × 44px on a phone, except links inside a sentence; a link stretched over its card
-  counts as the card.
+- Targets at least 44 × 44px on a phone, except links inside a sentence; a tape row's symbol link is
+  44 × 44px at least, and the whole card answers a click.
 - Every page reflows at 320px with no sideways scroll, which is a 1280px window at 400% zoom, and at
   640px (200% zoom), and works on a phone on its side (844 × 390).
 - Known limit (Dec 10): the type is sized in px, so it grows with the browser's zoom but not with the

@@ -47,7 +47,9 @@ export function TopBar() {
                     fontSize: 16,
                     transition: `background-color ${motionMs}ms, color ${motionMs}ms`,
                     '&:hover': { color: colour.ink, backgroundColor: colour.panel },
-                    '&[aria-current="page"]': { color: colour.ink, backgroundColor: colour.panelStrong },
+                    // The current page: a stronger fill and a heavier weight, so it differs from hover by more
+                    // than its tint (ui-guide interaction, Rules 2 and 9).
+                    '&[aria-current="page"]': { color: colour.ink, backgroundColor: colour.panelStrong, fontWeight: 600 },
                   }}
                 >
                   {item.label}

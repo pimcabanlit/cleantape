@@ -13,7 +13,8 @@
 // on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), and every
 // text field's edge 3:1 against what is around it (WCAG 1.4.11), measured against the lightest colour of
 // the page's gradient (--dawn), which is the worst case for light text. No paragraph or bulleted item may
-// run past about 80 characters a line (the layout guide's 75, with room for the estimate).
+// run past about 80 characters a line (the layout guide's 75, with room for the estimate). At 1280px a
+// button held down must look different from the same button hovered.
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
 // once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
 import { spawn } from 'node:child_process';
@@ -187,7 +188,11 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     let base = hex(worstBackground);
     for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
       const s = getComputedStyle(at);
-      if (at !== document.body && s.backgroundImage !== 'none') return null;
+      // A state layer (one colour as a gradient over the fill, as the theme draws hover and press) is a
+      // colour like any other; any other picture or gradient is left to the eye.
+      const solid = s.backgroundImage.match(/^linear-gradient\((rgba?\([^)]*\)), (rgba?\([^)]*\))\)$/);
+      if (at !== document.body && s.backgroundImage !== 'none' && !(solid && solid[1] === solid[2])) return null;
+      if (solid && solid[1] === solid[2] && at !== document.body) layers.push(parse(solid[1]!)!);
       const bg = parse(s.backgroundColor);
       if (at === document.body) break;
       if (bg && bg[3]! > 0) {
@@ -328,6 +333,22 @@ async function waitForServer() {
   throw new Error(`vite preview didn't start on ${BASE}. Run npm run build first.`);
 }
 
+/** A press must look different from a hover, and show at once (ui-guide interaction, Rule 7): hovers the
+ * first enabled button, then holds the mouse down on it and compares the two looks. */
+async function pressShows(page: Page): Promise<string | null> {
+  const button = page.locator('main button:not([disabled])').first();
+  if (!(await button.count()) || !(await button.isVisible())) return null;
+  const look = () => button.evaluate((el: Element) => { const s = getComputedStyle(el); return `${s.backgroundColor} ${s.backgroundImage}`; });
+  await button.hover();
+  await page.waitForTimeout(250);
+  const hovered = await look();
+  await page.mouse.down();
+  const held = await look();
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  return hovered === held ? `no pressed state on "${(await button.textContent())?.trim()}"` : null;
+}
+
 async function main() {
   let chromium: any;
   try {
@@ -396,6 +417,10 @@ async function main() {
               if (moving) problems.push(`${moving} animations running with reduced motion`);
             }
             if (SHOTS && !reduced) await page.screenshot({ path: join(SHOTS, `${scenario.name}-${name.replace(/\W+/g, '-')}.png`), fullPage: true });
+            if (width === 1280 && !reduced) {
+              const press = await pressShows(page);
+              if (press) problems.push(press);
+            }
             await page.keyboard.press('Tab');
             const ring = await page.evaluate(focusVisible);
             if (ring) problems.push(ring);

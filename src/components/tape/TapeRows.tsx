@@ -1,12 +1,13 @@
 // One row per token on the tape (look-and-feel.md, Components: Tape row): the symbol and short mint with
 // its DEX, the two answers (label, pill, one line) and the trending pool's figure. A flex row that wraps,
-// so at 375px it is a card with no table. The symbol links to the token's check, and the link covers the
-// whole card.
+// so at 375px it is a card with no table. The symbol links to the token's check; a click anywhere else on
+// the card follows the same link unless the visitor was selecting text, so the row's words and figures can
+// still be copied (ui-guide interaction, Rule 11). The link stays the one keyboard stop.
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import type { ReactNode } from 'react';
-import { Link as RouterLink } from 'react-router';
+import type { MouseEvent, ReactNode } from 'react';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import type { TapeRow } from '../../../shared/tape';
 import { shortAddress } from '../../../shared/validate';
 import { CONFIDENCE_WORDS, count, usd } from '../../check/words';
@@ -62,13 +63,21 @@ function Figure({ row }: { row: TapeRow }) {
  * `notReached` the line for an answer not made yet.
  */
 export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure?: (row: TapeRow) => ReactNode; notReached?: string }) {
+  const navigate = useNavigate();
+  const open = (event: MouseEvent, mint: string) => {
+    // The link handles its own clicks; a drag that selected text is not a click on the card.
+    if ((event.target as Element).closest('a') || window.getSelection()?.toString()) return;
+    navigate(`/token/${mint}`);
+  };
   return (
     <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
       {rows.map((row) => (
         <Box
           component="li"
           key={row.mint}
+          onClick={(event: MouseEvent) => open(event, row.mint)}
           sx={{
+            cursor: 'pointer',
             position: 'relative',
             backgroundColor: colour.panel,
             borderRadius: `${radius.card}px`,
@@ -77,8 +86,12 @@ export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure
             flexWrap: 'wrap',
             gap: '14px 28px',
             alignItems: 'flex-start',
+            // The row opens its token: hover tints it and underlines the symbol, a press is stronger and
+            // instant, and the ring shows for keyboard focus only (ui-guide interaction, Rules 2, 3 and 7).
             '&:hover': { backgroundColor: colour.panelStrong },
-            '&:focus-within': { outline: `2px solid ${colour.link}`, outlineOffset: 2 },
+            '&:hover a': { textDecoration: 'underline' },
+            '&:active, &:has(a:active)': { backgroundImage: `linear-gradient(${colour.panelStrong}, ${colour.panelStrong})`, transition: 'none' },
+            '&:has(a:focus-visible)': { outline: `2px solid ${colour.link}`, outlineOffset: 2 },
           }}
         >
           <Box sx={{ flex: '1 1 150px', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
@@ -90,9 +103,15 @@ export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure
                 color: colour.ink,
                 fontWeight: 600,
                 fontSize: 20,
+                // A 44px target of its own for touch, without moving the row's text (negative margin).
+                display: 'inline-flex',
+                alignItems: 'center',
+                alignSelf: 'flex-start',
+                minHeight: 44,
+                minWidth: 44,
+                my: -1.25,
                 overflowWrap: 'anywhere',
-                // The link covers the card; its own focus ring is drawn on the card (focus-within).
-                '&::after': { content: '""', position: 'absolute', inset: 0, borderRadius: `${radius.card}px` },
+                // Its focus ring is drawn on the whole card (the row's :has(a:focus-visible)).
                 '&:focus-visible': { outline: 'none' },
               }}
             >

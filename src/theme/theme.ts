@@ -58,6 +58,11 @@ const figure = (size: string): CSSProperties => ({
 
 const focusRing = { outline: `2px solid ${colour.link}`, outlineOffset: 2 };
 
+/** A state layer: white at a fixed strength over whatever fill a control has (look-and-feel.md, States). */
+const layer = (tint: string) => `linear-gradient(${tint}, ${tint})`;
+/** Pressed is stronger than hover and shows at once (ui-guide interaction, Rule 7). */
+const pressed = { backgroundImage: layer(colour.panelStrong), transition: 'none' };
+
 const rootVars = Object.fromEntries(
   (Object.keys(colour) as (keyof typeof colour)[]).map((k) => [cssName[k], colour[k]]),
 );
@@ -123,6 +128,10 @@ export const theme = createTheme({
         html: { colorScheme: 'dark', backgroundColor: colour.night },
         body: { background: field, backgroundAttachment: 'fixed', minHeight: '100vh', color: colour.soft },
         a: { color: colour.link },
+        // Hover on a link thickens its underline, so hover is never colour alone.
+        'a:hover': { textDecorationThickness: '2px' },
+        // Every control shows a press: a stronger white layer, with no fade (ui-guide interaction, Rule 7).
+        'a[href]:active, button:not(:disabled):active, summary:active': pressed,
         // Running text stops at about 70 characters a line at every width (look-and-feel.md, Shapes).
         p: { maxWidth: layout.measure },
         'a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible': focusRing,
@@ -155,6 +164,12 @@ export const theme = createTheme({
           paddingInline: 22,
           borderRadius: radius.control,
           transition: `background-color ${motionMs}ms, color ${motionMs}ms`,
+        },
+        // A filled button lightens a little on hover and more on press, with white over it; white words
+        // stay at least 4.6:1 (MUI's own hover darkens it, which reads as dimming on the night field).
+        contained: {
+          '&:hover': { backgroundColor: colour.button, backgroundImage: layer(colour.panel) },
+          '&:active': pressed,
         },
       },
     },
