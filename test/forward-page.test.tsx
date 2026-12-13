@@ -13,6 +13,7 @@ import { ForwardLine } from '../src/pages/TapePage';
 import {
   forwardActivity,
   forwardDays,
+  forwardFigures,
   forwardIntro,
   forwardLeftOut,
   forwardLine,
@@ -75,6 +76,15 @@ describe('the forward test words', () => {
     expect(forwardLine(waiting)).toBeNull();
     expect(forwardDays(waiting)).toBe('Still to come: the tapes of Dec 9, Dec 10 and Dec 11, each graded 72 hours after it was made.');
     expect(forwardIntro()).toMatch(/The test counts the tapes of Dec 9, Dec 10 and Dec 11\.$/);
+    expect(forwardFigures(waiting).map((f) => f.value)).toEqual(['0 of 3', '0', '72']);
+  });
+
+  it('gives where the test stands as figures beside its title', () => {
+    expect(forwardFigures(interim)).toEqual([
+      { value: '2 of 3', label: 'days graded' },
+      { value: String(interim.graded), label: 'tokens graded' },
+      { value: '72', label: 'hours from lock to grade' },
+    ]);
   });
 
   it('gives an interim result in plain words, with what is still to come', () => {

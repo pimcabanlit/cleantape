@@ -327,7 +327,12 @@ text or a closed panel.
   measure) never stop partway under the answers; on a phone it comes after them.
 - The forward test's result (Dec 13): one panel in two columns from 900px, the result, whether it is
   interim and what is graded on the left, "The numbers behind it" on the right, all in `body2` under the
-  result's `titleStrong`. The page check fails a wide panel whose text fills less than 60% of its width. Verdicts never use the answer
+  result's `titleStrong`. The page check fails a wide panel whose text fills less than 60% of its width.
+- Section heads (Dec 13): the scorecard and the forward test open with their title and paragraph on the
+  left (the paragraph at the measure) and their figures on the right from 900px, as `--panel` tiles with a
+  `figureL` number and a `label` under it: answers right, missed and unclear; days graded, tokens graded
+  and hours from lock to grade. Under 900px the tiles follow the paragraph. The page check fails an `h2`
+  and its paragraph that use less than 60% of a wide row. Verdicts never use the answer
   colours, which keep their one meaning.
 
 ### Share card (an image)

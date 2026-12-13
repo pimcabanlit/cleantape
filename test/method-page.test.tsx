@@ -8,7 +8,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SCORECARD } from '../shared/scorecard';
 import { routes } from '../src/App';
-import { said, scorecardLine, scorecardTitle } from '../src/method/words';
+import { said, scorecardFigures, scorecardLine, scorecardTitle } from '../src/method/words';
 import { theme } from '../src/theme/theme';
 
 afterEach(cleanup);
@@ -35,6 +35,14 @@ describe('the scorecard words', () => {
     expect(scorecardLine()).toMatch(/^12 Solana tokens with known stories/);
     expect(scorecardLine()).toMatch(/written on Dec 6, before CleanTape computed anything/);
     expect(scorecardLine()).toMatch(/2 missed and 1 unclear, each with the reason\.$/);
+  });
+
+  it('gives the totals as figures beside the title, the misses included', () => {
+    expect(scorecardFigures()).toEqual([
+      { value: '14', label: 'answers right' },
+      { value: '2', label: 'missed' },
+      { value: '1', label: 'unclear' },
+    ]);
   });
 });
 

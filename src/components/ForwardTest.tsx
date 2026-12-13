@@ -6,6 +6,7 @@ import stored from '../../forward-test/result.json';
 import {
   forwardActivity,
   forwardDays,
+  forwardFigures,
   forwardIntro,
   forwardLeftOut,
   forwardNumbers,
@@ -15,6 +16,7 @@ import {
   isInterim,
 } from '../method/forward';
 import { Panel } from './Panel';
+import { SectionHead } from './SectionHead';
 
 const REPO = 'https://github.com/pimcabanlit/cleantape/blob/main';
 
@@ -27,10 +29,7 @@ export function ForwardTest({ result = FORWARD }: { result?: ForwardFile }) {
   const lines = [forwardNumbers(result), forwardSecondary(result), forwardActivity(result), forwardLeftOut(result)].filter(Boolean) as string[];
   return (
     <Box component="section" aria-labelledby="forward-test" sx={{ mb: 6 }}>
-      <Typography variant="h2" id="forward-test" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
-        {forwardTitle(result)}
-      </Typography>
-      <Typography sx={{ mb: 3 }}>{forwardIntro()}</Typography>
+      <SectionHead id="forward-test" title={forwardTitle(result)} intro={forwardIntro()} figures={forwardFigures(result)} />
       {/* Two columns from md up (Dec 13): the result and where it stands on the left, the numbers behind it
           on the right, so short running lines don't leave half the panel empty. */}
       <Panel dashed={!plain}>
