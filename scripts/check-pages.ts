@@ -235,7 +235,28 @@ const SCENARIOS: Scenario[] = [
     },
   },
 
-  { name: 'method', path: '/method', api: nothing, ready: h1(/./) },
+  {
+    name: 'method',
+    path: '/method',
+    api: nothing,
+    ready: h1(/./),
+    // Each scorecard reason stays in its own column: it never runs on under the answers beside it (Dec 13).
+    verify: async (page) =>
+      page.evaluate(() => {
+        for (const li of Array.from(document.querySelectorAll<HTMLElement>('[aria-labelledby="scorecard"] li'))) {
+          const why = li.lastElementChild as HTMLElement;
+          const label = Array.from(li.querySelectorAll('p')).find((p) => p.textContent === 'Is the activity real?');
+          const answer = label?.parentElement;
+          if (!answer) return 'a scorecard row has no activity answer';
+          const range = document.createRange();
+          range.selectNodeContents(why);
+          const right = Math.max(...Array.from(range.getClientRects()).map((r) => r.right));
+          const side = answer.getBoundingClientRect().left;
+          if (side > why.getBoundingClientRect().left + 1 && right > side - 8) return `the reason for ${li.querySelector('h3')?.textContent} runs on under its answers`;
+        }
+        return null;
+      }),
+  },
   { name: 'not-found', path: '/no-such-page', api: nothing, ready: h1(/./) },
 ];
 
@@ -249,6 +270,20 @@ function usability(): string[] {
     const parts = (el.textContent ?? '').split(' · ').map((t) => t.trim()).filter(Boolean);
     const repeated = parts.some((a, i) => a.length >= 6 && parts.some((b, j) => i !== j && b.includes(a)));
     if (repeated) problems.push(`repeats itself: "${(el.textContent ?? '').trim().slice(0, 60)}"`);
+  }
+  // A wide panel whose text fills less than 60% of its width reads as half empty (the forward test's panel,
+  // Dec 13): lay it out in columns or narrow it.
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('main *'))) {
+    const box = el.getBoundingClientRect();
+    if (box.width < 700 || getComputedStyle(el).borderRadius === '0px') continue;
+    const fill = getComputedStyle(el).backgroundColor;
+    if (fill === 'rgba(0, 0, 0, 0)' || fill === 'transparent') continue;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    let right = box.left;
+    for (const r of Array.from(range.getClientRects())) if (r.width > 0) right = Math.max(right, r.right);
+    const used = (right - box.left) / box.width;
+    if (right > box.left && used < 0.6) problems.push(`a ${Math.round(box.width)}px panel uses ${Math.round(used * 100)}% of its width: "${(el.textContent ?? '').trim().slice(0, 40)}"`);
   }
   return [...new Set(problems)];
 }
