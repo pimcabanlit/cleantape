@@ -322,7 +322,12 @@ text or a closed panel.
   saying how the set was made and how many were missed. Each token is a card: its name, what it tests, the
   recording's date and "Check it today"; then each question with "Expected:", what CleanTape said as its
   pill and confidence, and the verdict in words with a mark (✓ Right, ✗ Missed, ? Unclear, in amber when
-  not right; nothing when the question isn't scored); then the reason. Verdicts never use the answer
+  not right; nothing when the question isn't scored); then the reason. Dec 13: wherever the answers sit
+  beside the name, the reason sits under the name in the first column, so its lines (capped at the
+  measure) never stop partway under the answers; on a phone it comes after them.
+- The forward test's result (Dec 13): one panel in two columns from 900px, the result, whether it is
+  interim and what is graded on the left, "The numbers behind it" on the right, all in `body2` under the
+  result's `titleStrong`. The page check fails a wide panel whose text fills less than 60% of its width. Verdicts never use the answer
   colours, which keep their one meaning.
 
 ### Share card (an image)

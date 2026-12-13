@@ -31,21 +31,45 @@ export function ForwardTest({ result = FORWARD }: { result?: ForwardFile }) {
         {forwardTitle(result)}
       </Typography>
       <Typography sx={{ mb: 3 }}>{forwardIntro()}</Typography>
+      {/* Two columns from md up (Dec 13): the result and where it stands on the left, the numbers behind it
+          on the right, so short running lines don't leave half the panel empty. */}
       <Panel dashed={!plain}>
-        {plain && (
-          <Typography variant="titleStrong" sx={{ mb: 2 }}>{plain}</Typography>
-        )}
-        {isInterim(result) && (
-          <Typography sx={{ mb: 1.5 }}>
-            <strong>This is an interim result: not every counted day has been graded yet.</strong>
-          </Typography>
-        )}
-        <Typography sx={{ mb: lines.length ? 1.5 : 0 }}>{forwardDays(result)}</Typography>
-        {lines.map((l, i) => (
-          <Typography key={l} variant="body2" sx={{ mb: i < lines.length - 1 ? 1.5 : 0 }}>
-            {l}
-          </Typography>
-        ))}
+        <Box
+          sx={{
+            display: 'grid',
+            gap: { xs: 2.5, md: 4 },
+            gridTemplateColumns: { xs: '1fr', md: lines.length ? '1fr 1fr' : '1fr' },
+            alignItems: 'start',
+          }}
+        >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            {plain && (
+              <Typography variant="titleStrong" sx={{ m: 0 }}>
+                {plain}
+              </Typography>
+            )}
+            {isInterim(result) && (
+              <Typography variant="body2" sx={{ m: 0 }}>
+                <strong>This is an interim result: not every counted day has been graded yet.</strong>
+              </Typography>
+            )}
+            <Typography variant="body2" sx={{ m: 0 }}>
+              {forwardDays(result)}
+            </Typography>
+          </Box>
+          {lines.length > 0 && (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+              <Typography variant="subtitle" component="h3" sx={{ m: 0 }}>
+                The numbers behind it
+              </Typography>
+              {lines.map((l) => (
+                <Typography key={l} variant="body2" sx={{ m: 0 }}>
+                  {l}
+                </Typography>
+              ))}
+            </Box>
+          )}
+        </Box>
       </Panel>
       <Typography sx={{ mt: 2 }}>
         The rules, written before the first grade: <Link href={`${REPO}/docs/forward-test.md`}>the forward test</Link>. The locked tapes and

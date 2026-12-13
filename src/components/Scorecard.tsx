@@ -47,26 +47,50 @@ function Answer({ question, a }: { question: string; a: ScoredAnswer }) {
   );
 }
 
+/** One token: its name and what it tests, then each answer, then the reason. Wherever the answers sit
+ * beside it, the reason sits under the name in the first column, so it never runs on under them (Dec 13). */
 function Row({ r }: { r: ScorecardRow }) {
   return (
-    <Box component="li" sx={{ listStyle: 'none', backgroundColor: colour.panel, borderRadius: `${radius.card}px`, p: { xs: 2.5, md: 3 } }}>
-      <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.2fr 1fr 1fr' } }}>
-        <Box sx={{ gridColumn: { sm: '1 / -1', md: 'auto' } }}>
-          <Typography variant="titleStrong" component="h3" sx={{ mb: 0.5 }}>
-            {r.token}
-          </Typography>
-          <Typography variant="body2" sx={{ mb: 1 }}>{r.tests}</Typography>
-          <Typography variant="label" component="p">
-            Recorded {dayWords(r.recorded)} ·{' '}
-            <Link component={RouterLink} to={`/token/${r.mint}`}>
-              Check it today
-            </Link>
-          </Typography>
-        </Box>
+    <Box
+      component="li"
+      sx={{
+        listStyle: 'none',
+        backgroundColor: colour.panel,
+        borderRadius: `${radius.card}px`,
+        p: { xs: 2.5, md: 3 },
+        display: 'grid',
+        columnGap: 3,
+        rowGap: 2,
+        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.2fr 1fr 1fr' },
+        gridTemplateRows: { sm: 'auto auto 1fr', md: 'auto 1fr' },
+        gridTemplateAreas: {
+          xs: '"head" "act" "exit" "why"',
+          sm: '"head act" "why act" "why exit"',
+          md: '"head act exit" "why act exit"',
+        },
+      }}
+    >
+      <Box sx={{ gridArea: 'head', minWidth: 0 }}>
+        <Typography variant="titleStrong" component="h3" sx={{ mb: 0.5 }}>
+          {r.token}
+        </Typography>
+        <Typography variant="body2" sx={{ mb: 1 }}>{r.tests}</Typography>
+        <Typography variant="label" component="p">
+          Recorded {dayWords(r.recorded)} ·{' '}
+          <Link component={RouterLink} to={`/token/${r.mint}`}>
+            Check it today
+          </Link>
+        </Typography>
+      </Box>
+      <Box sx={{ gridArea: 'act', minWidth: 0 }}>
         <Answer question="Is the activity real?" a={r.activity} />
+      </Box>
+      <Box sx={{ gridArea: 'exit', minWidth: 0 }}>
         <Answer question="Could the pools absorb the big holders?" a={r.exit} />
       </Box>
-      <Typography variant="body2" sx={{ mt: 2 }}>{r.why}</Typography>
+      <Typography variant="body2" sx={{ gridArea: 'why', minWidth: 0, m: 0 }}>
+        {r.why}
+      </Typography>
     </Box>
   );
 }
