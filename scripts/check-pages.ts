@@ -46,6 +46,8 @@ interface Scenario {
   verify?: (page: Page) => Promise<string | null>;
   /** Checks that click, run last: given the /api paths requested so far. */
   interact?: (page: Page, calls: string[]) => Promise<string | null>;
+  /** A built file answered 404, as after a deploy replaced it, and the console errors that are then expected. */
+  missing?: { file: string; errors: RegExp };
 }
 
 /** How each state is opened: both widths with reduced motion off and on, a phone on its side, and a laptop
@@ -218,6 +220,20 @@ const SCENARIOS: Scenario[] = [
   { name: 'wallet-no-tokens', path: '/wallet', api: wallet(problem(404, 'not_found', WALLET_MESSAGES.not_found)), act: enterWallet, ready: shown(WALLET_MESSAGES.not_found), verify: arrived },
   { name: 'wallet-cap', path: '/wallet', api: wallet(problem(429, 'visitor_wallets', REFUSAL_MESSAGE.visitor_wallets)), act: enterWallet, ready: shown("You've used today's wallet checks"), verify: arrived },
   { name: 'wallet-coingecko-down', path: '/wallet', api: wallet(problem(503, 'unreachable', WALLET_MESSAGES.unreachable)), act: enterWallet, ready: shown(WALLET_MESSAGES.unreachable), verify: arrived },
+
+  {
+    // A tab opened before a deploy asks for wallet code the new deploy no longer has: the page reloads
+    // once by itself, and when the file is still missing the rest of the page keeps working.
+    name: 'wallet-connect-missing',
+    path: '/wallet',
+    api: nothing,
+    missing: { file: '**/assets/ConnectWallet-*.js', errors: /dynamically imported module|ConnectFallback|error occurred in/i },
+    ready: shown("Connecting a wallet couldn't load"),
+    verify: async (page) => {
+      const loads = await page.evaluate(() => performance.getEntriesByType('navigation').map((n) => (n as PerformanceNavigationTiming).type));
+      return loads.includes('reload') ? null : `the page didn't reload once to get the new files (${loads.join()})`;
+    },
+  },
 
   { name: 'method', path: '/method', api: nothing, ready: h1(/./) },
   { name: 'not-found', path: '/no-such-page', api: nothing, ready: h1(/./) },
@@ -481,11 +497,15 @@ async function main() {
           await context.addInitScript('globalThis.__name = (f) => f');
           const page = await context.newPage();
           const errors: string[] = [];
+          const expected = (text: string) => !!scenario.missing && scenario.missing.errors.test(text);
           page.on('console', (m: any) => {
             // A mocked refusal is a 4xx or 5xx answer, which Chromium logs as a failed load: expected here.
-            if (m.type() === 'error' && !/^Failed to load resource: the server responded with a status of (4|5)\d\d/.test(m.text())) errors.push(m.text());
+            if (m.type() === 'error' && !/^Failed to load resource: the server responded with a status of (4|5)\d\d/.test(m.text()) && !expected(m.text())) errors.push(m.text());
           });
-          page.on('pageerror', (e: Error) => errors.push(e.message));
+          page.on('pageerror', (e: Error) => {
+            if (!expected(e.message)) errors.push(e.message);
+          });
+          if (scenario.missing) await page.route(scenario.missing.file, (route: any) => route.fulfill({ status: 404, body: '' }));
           const calls: string[] = [];
           await page.route('**/api/**', async (route: any) => {
             const url = new URL(route.request().url());
