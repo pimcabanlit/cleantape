@@ -469,6 +469,10 @@ The rules for every phase:
    correlation is +0.13 (p 0.71, no support), and 2 of 14 thin tokens fell by more than half against 2 of 5
    others. Two pools stopped trading inside the last day (BITCAT 13 hours and ALM 7 hours before the end), so
    their last close stands, as the rules say. The pages publish the result with Dec 10 added, on Dec 13.
+   Status (Dec 13): **Dec 10 is graded**, its 20 pools recorded the same way in
+   `forward-test/ohlcv/2026-12-10/`. The interim result over Dec 9 and 10 (39 tokens): correlation +0.02
+   (p 0.54, no support so far); 4 of 29 thin tokens fell by more than half against 2 of 10 others. Dec 11's
+   grade on Dec 14 makes it final.
 
 **Feature freeze: end of Sat Dec 12** (moved from Dec 14 on Dec 11). After this, only bug fixes and
 submission material.
