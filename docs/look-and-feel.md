@@ -345,7 +345,11 @@ the answer cards of a check and under the tape's title once the day's check is d
 Loading (a dashed panel holding each answer's space with "Checking the trades…" or "Reading the
 holders…"), failed ("Couldn't check this token. Try again in a moment."), a cap reached (its sentence from
 the data dictionary, with the last stored check under it), not found, no pools, stale data (its age), and
-low confidence. While an answer is on its way the title says the token is being checked; when neither
+low confidence. A page that fails to render shows "This page couldn't load" inside the site's frame,
+with a Reload button and never the error itself (added Dec 13, after a tab opened before a deploy asked
+for wallet code the deploy had replaced and showed React Router's developer page): the site first
+reloads once by itself when a deploy replaced its files, and the wallet page keeps working without its
+connect part, saying to paste an address. While an answer is on its way the title says the token is being checked; when neither
 answer came back, it says the token "couldn't be checked just now", and each card says why. Each state is
 designed in this style and checked at 375px and 1280px, with reduced motion off and on, by
 `scripts/check-pages.ts` (build plan, Phase 5, tasks 2 and 3): one `h1`, no sideways scroll, no console

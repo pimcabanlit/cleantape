@@ -3,6 +3,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
 import { Layout } from './components/Layout';
 import { MethodPage } from './pages/MethodPage';
+import { ErrorPage } from './pages/ErrorPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { TapePage } from './pages/TapePage';
 import { TokenPage } from './pages/TokenPage';
@@ -13,13 +14,19 @@ export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <TapePage /> },
-      { path: '/tape/:date', element: <TapePage /> },
-      { path: '/token', element: <TokenPage /> },
-      { path: '/token/:mint', element: <TokenPage /> },
-      { path: '/wallet', element: <WalletPage /> },
-      { path: '/method', element: <MethodPage /> },
-      { path: '*', element: <NotFoundPage /> },
+      {
+        // A page that fails to render shows the error page inside the site's own frame (nav, footer).
+        errorElement: <ErrorPage />,
+        children: [
+          { path: '/', element: <TapePage /> },
+          { path: '/tape/:date', element: <TapePage /> },
+          { path: '/token', element: <TokenPage /> },
+          { path: '/token/:mint', element: <TokenPage /> },
+          { path: '/wallet', element: <WalletPage /> },
+          { path: '/method', element: <MethodPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
     ],
   },
 ];

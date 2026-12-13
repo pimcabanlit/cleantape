@@ -7,7 +7,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { isAddress, shortAddress } from '../../shared/validate';
 import { SAMPLE_WALLET, SAMPLE_WALLET_NOTE, type WalletView } from '../../shared/wallet';
@@ -22,6 +22,22 @@ import { useWalletCheck } from '../wallet/useWalletCheck';
 import { asTapeRow, coverageLine, NOT_REACHED, PRIVACY, shareFigures, walletFinding } from '../wallet/words';
 
 const ConnectWallet = lazy(() => import('../components/ConnectWallet'));
+
+/** If the wallet code can't load (a tab opened before a deploy), the rest of the page still works. */
+class ConnectFallback extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <Typography component="p" role="status" sx={{ m: 0 }}>
+        Connecting a wallet couldn't load. Reload the page to try again, or paste an address above.
+      </Typography>
+    );
+  }
+}
 
 function LockIcon() {
   return (
@@ -261,15 +277,17 @@ export function WalletPage() {
           <Typography variant="h3" component="h2" sx={{ mb: 1.5 }}>
             Or connect a wallet (read-only)
           </Typography>
-          <Suspense
-            fallback={
-              <Typography component="p" sx={{ m: 0 }}>
-                Looking for wallets in this browser…
-              </Typography>
-            }
-          >
-            <ConnectWallet onAddress={onAddress} />
-          </Suspense>
+          <ConnectFallback>
+            <Suspense
+              fallback={
+                <Typography component="p" sx={{ m: 0 }}>
+                  Looking for wallets in this browser…
+                </Typography>
+              }
+            >
+              <ConnectWallet onAddress={onAddress} />
+            </Suspense>
+          </ConnectFallback>
           {connected && (
             <Button variant="outlined" disabled={busy} onClick={() => void check(connected)} sx={{ mt: 1.5 }}>
               Check the connected wallet
