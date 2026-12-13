@@ -11,7 +11,7 @@ import { isAddress, shortAddress } from '../../shared/validate';
 import { activityFinding, checkedAt, checkFindingText, count, exitFinding, poolUrl, tokenTitle, type Phrase } from '../check/words';
 import { ShareBar } from '../components/ShareBar';
 import { tokenSharePath } from '../../shared/share';
-import { useCheck, type CheckState } from '../check/useCheck';
+import { canRetry, useCheck, type CheckState } from '../check/useCheck';
 import { CheckForm } from '../components/CheckForm';
 import { ActivityCard, ExitCard, PendingCard } from '../components/check/AnswerCards';
 import { EvidenceDrawer } from '../components/check/Evidence';
@@ -49,19 +49,35 @@ function Finding({ title, activity, exit, waiting }: { title: string; activity?:
   );
 }
 
-function CheckAnother() {
+/** The page's actions (ui-guide usability, Rules 3, 4 and 12): reading the finding is the main task, so
+ * "Check another token" is outlined; when an answer failed in a way a second try can clear, "Check again"
+ * is the one filled button. */
+function Actions({ onRetry }: { onRetry?: () => void }) {
   return (
-    <Button component={RouterLink} to="/token" variant="contained" color="primary">
-      Check another token
-    </Button>
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+      {onRetry && (
+        <Button variant="contained" color="primary" onClick={onRetry}>
+          Check again
+        </Button>
+      )}
+      <Button component={RouterLink} to="/token" variant="outlined">
+        Check another token
+      </Button>
+    </Box>
   );
 }
 
 export function TokenPage() {
   const { mint } = useParams();
   const valid = mint !== undefined && isAddress(mint);
-  const activity = useCheck(valid ? mint! : null, 'activity');
-  const exit = useCheck(valid ? mint! : null, 'exit');
+  const [attempts, setAttempts] = useState({ activity: 0, exit: 0 });
+  const activity = useCheck(valid ? mint! : null, 'activity', attempts.activity);
+  const exit = useCheck(valid ? mint! : null, 'exit', attempts.exit);
+  // Asks again only for the answers that failed; an answer already shown stays.
+  const retry =
+    canRetry(activity) || canRetry(exit)
+      ? () => setAttempts((n) => ({ activity: n.activity + (canRetry(activity) ? 1 : 0), exit: n.exit + (canRetry(exit) ? 1 : 0) }))
+      : undefined;
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const a = activity.status === 'ok' ? activity.view : undefined;
   const e = exit.status === 'ok' ? exit.view : undefined;
@@ -139,7 +155,7 @@ export function TokenPage() {
             </Typography>
           )}
         </Box>
-        <CheckAnother />
+        <Actions onRetry={retry} />
       </Box>
 
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, alignItems: 'start', mb: 2 }}>

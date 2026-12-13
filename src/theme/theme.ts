@@ -210,6 +210,16 @@ export const theme = createTheme({
         contained: {
           '&:hover': { backgroundColor: colour.button, backgroundImage: layer(colour.panel) },
           '&:active': pressed,
+          // A check under way is not an unavailable button: it keeps its fill and white words beside the
+          // spinner, so "Checking…" reads at the same contrast as "Check" (ui-guide usability, Rule 11).
+          '&.MuiButton-loading.Mui-disabled': { color: colour.ink, backgroundColor: colour.button },
+        },
+        // Every secondary action (ui-guide usability, Rules 4 and 13): ink words on a guide edge, the same
+        // on every page, so only the one filled button in view reads as the main action.
+        outlined: {
+          color: colour.ink,
+          borderColor: colour.guide,
+          '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel },
         },
       },
     },

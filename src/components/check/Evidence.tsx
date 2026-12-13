@@ -9,7 +9,7 @@ import { Link as RouterLink } from 'react-router';
 import type { CheckView } from '../../../shared/check';
 import { shortAddress } from '../../../shared/validate';
 import { checkedAt, evidenceUrl, INPUT_WORDS, STATUS_WORDS, usd } from '../../check/words';
-import { colour, layout } from '../../theme/tokens';
+import { colour, layout, motionMs } from '../../theme/tokens';
 import { dottedRule } from '../../theme/theme';
 import type { Evidence } from '../../../server/checks/common';
 
@@ -66,10 +66,29 @@ export function EvidenceDrawer({ views, open, onToggle }: { views: CheckView[]; 
       onToggle={(e) => onToggle((e.currentTarget as HTMLDetailsElement).open)}
       sx={{ backgroundColor: colour.panel, borderRadius: '16px', p: { xs: 2.5, md: 3.5 }, scrollMarginTop: 16 }}
     >
-      <Box component="summary" sx={{ cursor: 'pointer', minHeight: 44, display: 'flex', alignItems: 'center' }}>
+      {/* A chevron that turns when open, so the panel reads as something that opens (ui-guide usability,
+          Shape): the flex layout hides the browser's own triangle. */}
+      <Box
+        component="summary"
+        sx={{
+          cursor: 'pointer',
+          minHeight: 44,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 2,
+          listStyle: 'none',
+          '&::-webkit-details-marker': { display: 'none' },
+          '& .chevron': { flex: 'none', color: colour.ink, transition: `transform ${motionMs}ms` },
+          'details[open] > & .chevron': { transform: 'rotate(180deg)' },
+        }}
+      >
         <Typography variant="h3" component="h2" sx={{ display: 'inline' }}>
           Evidence and how this is computed
         </Typography>
+        <svg className="chevron" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </Box>
       {views.map((view) => (
         <Box key={view.answer} sx={{ borderTop: dottedRule, pt: 2, mt: 2 }}>

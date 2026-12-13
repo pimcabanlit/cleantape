@@ -135,7 +135,8 @@ describe('the wallet check page', () => {
     show();
     paste(WALLET);
     expect(await screen.findByText(/^Reading the holdings of HXtB…setg and checking up to 10 of its tokens/)).toBeTruthy();
-    expect((screen.getByRole('button', { name: 'Check' }) as HTMLButtonElement).disabled).toBe(true);
+    // The button says the check is under way, and can't be pressed again meanwhile.
+    expect((screen.getByRole('button', { name: 'Checking…' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('offers the sample wallet, says it is an exchange’s public wallet, and sends it in a POST body', async () => {

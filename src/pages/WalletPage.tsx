@@ -7,7 +7,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
-import { Suspense, lazy, useCallback, useId, useState, type FormEvent } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link as RouterLink } from 'react-router';
 import { isAddress, shortAddress } from '../../shared/validate';
 import { SAMPLE_WALLET, SAMPLE_WALLET_NOTE, type WalletView } from '../../shared/wallet';
@@ -57,7 +57,7 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
             minute: '2-digit',
           })}
         </Typography>
-        <Typography id="wallet-result" variant="h2" sx={{ m: 0 }}>
+        <Typography id="wallet-result" variant="h2" tabIndex={-1} data-arrival sx={{ m: 0, '&:focus': { outline: 'none' } }}>
           {walletFinding(view)}
         </Typography>
         <Box
@@ -86,7 +86,7 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
           <StatusNote
             action={
               view.notice.code === 'time' || view.notice.code === 'unreachable' ? (
-                <Button variant="contained" onClick={onAgain}>
+                <Button variant="outlined" onClick={onAgain}>
                   Check again
                 </Button>
               ) : undefined
@@ -138,6 +138,23 @@ export function WalletPage() {
   const onAddress = useCallback((address: string | null) => setConnected(address), []);
   const busy = state.status === 'loading';
 
+  // Show the result of every check where the visitor is looking (ui-guide usability, Rules 8 and 11): on a
+  // phone the answer lands below the form, so the waiting panel is scrolled into view when the check
+  // starts, and the answer's heading (or the reason it couldn't be read) takes the focus when it arrives.
+  const arrival = useRef<HTMLDivElement>(null);
+  const before = useRef(state.status);
+  useEffect(() => {
+    const was = before.current;
+    before.current = state.status;
+    const box = arrival.current;
+    if (!box) return;
+    if (state.status === 'loading') box.scrollIntoView?.({ block: 'nearest' });
+    else if (was === 'loading') {
+      box.scrollIntoView?.({ block: 'start' });
+      box.querySelector<HTMLElement>('[data-arrival]')?.focus({ preventScroll: true });
+    }
+  }, [state.status]);
+
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     const address = value.trim();
@@ -153,13 +170,6 @@ export function WalletPage() {
     setMessage(null);
     void check(address);
   }
-
-  const buttonSx = {
-    color: colour.ink,
-    borderColor: colour.guide,
-    minHeight: 48,
-    '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel },
-  };
 
   return (
     <Box sx={{ ...page, pt: { xs: 4, md: 8 }, pb: 6 }}>
@@ -230,8 +240,14 @@ export function WalletPage() {
                 '&::placeholder': { color: colour.faint, opacity: 1 },
               }}
             />
-            <Button type="submit" variant="contained" disabled={busy} sx={{ flex: { xs: '1 1 100%', sm: 'none' }, minHeight: 52 }}>
-              Check
+            <Button
+              type="submit"
+              variant="contained"
+              loading={busy}
+              loadingPosition="start"
+              sx={{ flex: { xs: '1 1 100%', sm: 'none' }, minHeight: 52 }}
+            >
+              {busy ? 'Checking…' : 'Check'}
             </Button>
           </Box>
           {message && (
@@ -255,14 +271,14 @@ export function WalletPage() {
             <ConnectWallet onAddress={onAddress} />
           </Suspense>
           {connected && (
-            <Button variant="contained" disabled={busy} onClick={() => void check(connected)} sx={{ mt: 1.5, minHeight: 48 }}>
+            <Button variant="outlined" disabled={busy} onClick={() => void check(connected)} sx={{ mt: 1.5 }}>
               Check the connected wallet
             </Button>
           )}
         </Panel>
         {SAMPLE_WALLET && (
           <Box sx={{ mb: 4 }}>
-            <Button variant="outlined" disabled={busy} onClick={() => void check(SAMPLE_WALLET!)} sx={buttonSx}>
+            <Button variant="outlined" disabled={busy} onClick={() => void check(SAMPLE_WALLET!)}>
               Use the sample wallet
             </Button>
             <Typography variant="body2" component="p" sx={{ mt: 1, mb: 0, color: 'text.secondary' }}>
@@ -275,7 +291,7 @@ export function WalletPage() {
         )}
       </Box>
 
-      <Box aria-live="polite" sx={{ mt: 4 }}>
+      <Box ref={arrival} aria-live="polite" sx={{ mt: 4, scrollMarginTop: 16 }}>
         {state.status === 'loading' && (
           <Panel dashed>
             <Typography sx={{ m: 0 }}>
@@ -285,7 +301,9 @@ export function WalletPage() {
         )}
         {state.status === 'problem' && (
           <Panel dashed>
-            <Typography sx={{ m: 0 }}>{state.problem.message}</Typography>
+            <Typography tabIndex={-1} data-arrival sx={{ m: 0, '&:focus': { outline: 'none' } }}>
+              {state.problem.message}
+            </Typography>
           </Panel>
         )}
         {state.status === 'ok' && <Result view={state.view} onAgain={() => void check(state.address)} />}

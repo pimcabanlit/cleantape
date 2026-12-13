@@ -104,7 +104,7 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
   if (tape.state === 'failed') {
     return (
       <Top
-        kicker={`${name} · ${dayWords(tape.day)}`}
+        kicker={today && !asked ? `${name} · ${dayWords(tape.day)}` : name}
         title="There is no tape for this day"
         intro={<p>CoinGecko's trending pools couldn't be read that morning, so no token was checked.</p>}
       />

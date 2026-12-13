@@ -2,7 +2,7 @@
 // 375px and 1280px, with reduced motion off and on, in Chromium.
 //
 //   npm run build
-//   npx tsx scripts/check-pages.ts [--shots <dir>]
+//   npx tsx scripts/check-pages.ts [--shots <dir>] [--only <state>,<state>]
 //
 // It serves the built site with `vite preview` and answers every /api request itself, from the route's own
 // views in test/fixtures/views/ and the route's own refusal words, so no request leaves the machine and no
@@ -17,7 +17,10 @@
 // sit off the type scale (Outfit at 14, 15, 16, 17, 20 or 24px outside the page title, mono at 14 or 15). At 1280px a
 // button held down must look different from the same button hovered.
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
-// once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
+// once the page has settled. From the usability guide: at most one filled button in view, no line that
+// repeats itself, a wallet check's start and answer shown where the visitor is looking, "Check again"
+// wherever a second try could clear a failed check (and only there), and an evidence panel that shows it
+// opens. Text inside the tape's bubbles (SVG) is left to the look's own check.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -39,6 +42,10 @@ interface Scenario {
   ready: (page: Page) => Promise<unknown>;
   /** What a visitor does before the state shows (the wallet form). */
   act?: (page: Page) => Promise<unknown>;
+  /** Read-only checks of this state right after it settles (the usability guide): a problem, or null. */
+  verify?: (page: Page) => Promise<string | null>;
+  /** Checks that click, run last: given the /api paths requested so far. */
+  interact?: (page: Page, calls: string[]) => Promise<string | null>;
 }
 
 /** How each state is opened: both widths with reduced motion off and on, a phone on its side, and a laptop
@@ -60,6 +67,9 @@ const BASE = `http://localhost:${PORT}`;
 const VIEWS = join('test', 'fixtures', 'views');
 const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : undefined;
+/** `--only a,b` runs only those states, to re-check a fix without the whole run. */
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt > 0 ? new Set(process.argv[onlyAt + 1]!.split(',')) : null;
 
 const view = (name: string) => JSON.parse(readFileSync(join(VIEWS, `${name}.json`), 'utf8'));
 const ok = (body: unknown): Answer => ({ status: 200, body });
@@ -99,6 +109,31 @@ const enterWallet = async (page: Page) => {
   await page.locator('form button[type="submit"]').click();
 };
 
+/** The answer's heading, or the reason it couldn't be read, holds the focus and is on screen. */
+const arrived = async (page: Page) =>
+  page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el || !el.hasAttribute('data-arrival')) return `focus is on ${el?.tagName.toLowerCase() ?? 'nothing'}, not the answer`;
+    const box = el.getBoundingClientRect();
+    return box.top >= 0 && box.top < window.innerHeight ? null : `the answer is off screen (top ${Math.round(box.top)}px)`;
+  });
+
+/** "Check again" asks again for the failed answers only, and is the state's one filled button. */
+const retries = (failed: string[]) => async (page: Page, calls: string[]) => {
+  const again = page.getByRole('button', { name: 'Check again' });
+  // The press check before this may have clicked it already: wait for the state to come back.
+  if (!(await again.waitFor({ timeout: 3000 }).then(() => true, () => false))) return 'no "Check again" on a check a second try could clear';
+  const before = calls.length;
+  await again.click();
+  await page.waitForTimeout(400);
+  const asked = calls.slice(before).map((c) => c.split('/').pop()).sort();
+  return asked.join() === [...failed].sort().join() ? null : `"Check again" asked for ${asked.join(', ') || 'nothing'}, not ${failed.join(', ')}`;
+};
+
+/** No retry where a second try can't help (a cap, a pause, a token not found). */
+const noRetry = async (page: Page) =>
+  (await page.getByRole('button', { name: 'Check again' }).count()) ? '"Check again" offered where trying again can\'t help' : null;
+
 const SCENARIOS: Scenario[] = [
   { name: 'tape-done', path: '/', api: tape(view('tape-done')), ready: h1('trending tokens') },
   {
@@ -116,7 +151,23 @@ const SCENARIOS: Scenario[] = [
   { name: 'tape-down', path: '/', api: tapeAnswer(problem(503, 'failed', "Couldn't read the tape. Try again in a moment.")), ready: h1("Couldn't read the tape") },
 
   { name: 'token-form', path: '/token', api: nothing, ready: h1('Check a token') },
-  { name: 'token-JUP', path: `/token/${JUP}`, api: checks('JUP-JUPy'), ready: shown('Evidence and how this is computed') },
+  {
+    name: 'token-JUP',
+    path: `/token/${JUP}`,
+    api: checks('JUP-JUPy'),
+    ready: shown('Evidence and how this is computed'),
+    verify: noRetry,
+    // The evidence panel shows it opens: a chevron that turns when it does.
+    interact: async (page) => {
+      const chevron = page.locator('#evidence > summary svg');
+      if (!(await chevron.count()) || !(await chevron.isVisible())) return 'the evidence panel has no sign that it opens';
+      const turn = () => chevron.evaluate((el: Element) => getComputedStyle(el).transform);
+      const shut = await turn();
+      await page.locator('#evidence > summary').click();
+      await page.waitForTimeout(300);
+      return (await turn()) === shut ? "the evidence panel's chevron doesn't turn when it opens" : null;
+    },
+  },
   { name: 'token-QRL-drained', path: `/token/${QRL}`, api: checks('QRL-7zob'), ready: shown('Evidence and how this is computed') },
   { name: 'token-BONK-beta-empty', path: `/token/${view('BONK-DezX-activity').mint}`, api: checks('BONK-DezX'), ready: shown('Evidence and how this is computed') },
   { name: 'token-SOL-wrapped', path: `/token/${view('SOL-So11-activity').mint}`, api: checks('SOL-So11'), ready: shown('Evidence and how this is computed') },
@@ -133,29 +184,58 @@ const SCENARIOS: Scenario[] = [
     },
     ready: shown(REFUSAL_MESSAGE.visitor_checks),
   },
-  { name: 'token-visitor-cap', path: `/token/${JUP}`, api: checks(null, problem(429, 'visitor_checks', REFUSAL_MESSAGE.visitor_checks)), ready: shown(REFUSAL_MESSAGE.visitor_checks) },
-  { name: 'token-busy', path: `/token/${JUP}`, api: checks(null, problem(429, 'per_minute', REFUSAL_MESSAGE.per_minute)), ready: shown(REFUSAL_MESSAGE.per_minute) },
-  { name: 'token-paused-month', path: `/token/${JUP}`, api: checks(null, problem(503, 'per_month', REFUSAL_MESSAGE.per_month)), ready: shown(REFUSAL_MESSAGE.per_month) },
-  { name: 'token-coingecko-down', path: `/token/${JUP}`, api: checks(null, problem(503, 'unreachable', MESSAGES.unreachable)), ready: shown(MESSAGES.unreachable) },
+  { name: 'token-visitor-cap', path: `/token/${JUP}`, api: checks(null, problem(429, 'visitor_checks', REFUSAL_MESSAGE.visitor_checks)), ready: shown(REFUSAL_MESSAGE.visitor_checks), verify: noRetry },
+  { name: 'token-busy', path: `/token/${JUP}`, api: checks(null, problem(429, 'per_minute', REFUSAL_MESSAGE.per_minute)), ready: shown(REFUSAL_MESSAGE.per_minute), interact: retries(['activity', 'exit']) },
+  { name: 'token-paused-month', path: `/token/${JUP}`, api: checks(null, problem(503, 'per_month', REFUSAL_MESSAGE.per_month)), ready: shown(REFUSAL_MESSAGE.per_month), verify: noRetry },
+  { name: 'token-coingecko-down', path: `/token/${JUP}`, api: checks(null, problem(503, 'unreachable', MESSAGES.unreachable)), ready: shown(MESSAGES.unreachable), interact: retries(['activity', 'exit']) },
   {
     name: 'token-one-answer',
     path: `/token/${JUP}`,
     api: (path) =>
       path.endsWith('/activity') ? ok(view('JUP-JUPy-activity')) : path.endsWith('/exit') ? problem(503, 'unreachable', MESSAGES.unreachable) : undefined,
     ready: shown(MESSAGES.unreachable),
+    interact: retries(['exit']),
   },
 
   { name: 'wallet-form', path: '/wallet', api: nothing, ready: h1(/wallet/i) },
-  { name: 'wallet-done', path: '/wallet', api: wallet(ok(view('wallet-done'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor() },
-  { name: 'wallet-partial', path: '/wallet', api: wallet(ok(view('wallet-partial'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor() },
-  { name: 'wallet-loading', path: '/wallet', api: wallet('hold'), act: enterWallet, ready: shown('Reading the holdings') },
-  { name: 'wallet-no-tokens', path: '/wallet', api: wallet(problem(404, 'not_found', WALLET_MESSAGES.not_found)), act: enterWallet, ready: shown(WALLET_MESSAGES.not_found) },
-  { name: 'wallet-cap', path: '/wallet', api: wallet(problem(429, 'visitor_wallets', REFUSAL_MESSAGE.visitor_wallets)), act: enterWallet, ready: shown("You've used today's wallet checks") },
-  { name: 'wallet-coingecko-down', path: '/wallet', api: wallet(problem(503, 'unreachable', WALLET_MESSAGES.unreachable)), act: enterWallet, ready: shown(WALLET_MESSAGES.unreachable) },
+  { name: 'wallet-done', path: '/wallet', api: wallet(ok(view('wallet-done'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor(), verify: arrived },
+  { name: 'wallet-partial', path: '/wallet', api: wallet(ok(view('wallet-partial'))), act: enterWallet, ready: (p: Page) => p.locator('#wallet-result').waitFor(), verify: arrived },
+  {
+    name: 'wallet-loading',
+    path: '/wallet',
+    api: wallet('hold'),
+    act: enterWallet,
+    ready: shown('Reading the holdings'),
+    // The visitor sees the check start: the button says so and the waiting panel is on screen.
+    verify: async (page) => {
+      const button = (await page.locator('form button[type="submit"]').textContent())?.trim();
+      if (button !== 'Checking…') return `the Check button reads "${button}" while checking`;
+      const box = await page.getByText('Reading the holdings').boundingBox();
+      const height = page.viewportSize().height;
+      return box && box.y < height && box.y + box.height > 0 ? null : `the waiting panel is off screen (top ${Math.round(box?.y ?? -1)}px)`;
+    },
+  },
+  { name: 'wallet-no-tokens', path: '/wallet', api: wallet(problem(404, 'not_found', WALLET_MESSAGES.not_found)), act: enterWallet, ready: shown(WALLET_MESSAGES.not_found), verify: arrived },
+  { name: 'wallet-cap', path: '/wallet', api: wallet(problem(429, 'visitor_wallets', REFUSAL_MESSAGE.visitor_wallets)), act: enterWallet, ready: shown("You've used today's wallet checks"), verify: arrived },
+  { name: 'wallet-coingecko-down', path: '/wallet', api: wallet(problem(503, 'unreachable', WALLET_MESSAGES.unreachable)), act: enterWallet, ready: shown(WALLET_MESSAGES.unreachable), verify: arrived },
 
   { name: 'method', path: '/method', api: nothing, ready: h1(/./) },
   { name: 'not-found', path: '/no-such-page', api: nothing, ready: h1(/./) },
 ];
+
+/** Runs in the page (ui-guide usability, Rules 3 and 13): more than one filled button in view, or a line
+ * whose parts repeat each other ("The tape for Tue, Dec 8 · Tue, Dec 8"). */
+function usability(): string[] {
+  const problems: string[] = [];
+  const filled = Array.from(document.querySelectorAll('main .MuiButton-contained')).filter((el) => (el as HTMLElement).offsetParent !== null);
+  if (filled.length > 1) problems.push(`${filled.length} filled buttons (${filled.map((el) => `"${(el.textContent ?? '').trim()}"`).join(', ')})`);
+  for (const el of Array.from(document.querySelectorAll('main p, main span'))) {
+    const parts = (el.textContent ?? '').split(' · ').map((t) => t.trim()).filter(Boolean);
+    const repeated = parts.some((a, i) => a.length >= 6 && parts.some((b, j) => i !== j && b.includes(a)));
+    if (repeated) problems.push(`repeats itself: "${(el.textContent ?? '').trim().slice(0, 60)}"`);
+  }
+  return [...new Set(problems)];
+}
 
 /** Runs in the page: every text below WCAG AA against what is behind it (see the top of this file). */
 function contrastFailures(worstBackground: string): { failures: string[]; checked: number; skipped: number } {
@@ -325,6 +405,9 @@ function targetsAndNames(minTarget: number): string[] {
   for (const img of Array.from(document.querySelectorAll('img'))) if (!img.hasAttribute('alt')) problems.push(`img ${img.src.slice(-30)} with no alt`);
   for (const svg of Array.from(document.querySelectorAll('svg'))) {
     if (svg.closest('[aria-hidden="true"]') || svg.getAttribute('aria-hidden') === 'true') continue;
+    // A progress bar's drawing is presentational (ARIA: its children are), so the bar's own name covers it.
+    const bar = svg.closest('[role="progressbar"]');
+    if (bar && (bar.getAttribute('aria-label') || bar.getAttribute('aria-labelledby'))) continue;
     if (!svg.getAttribute('aria-label') && !svg.getAttribute('aria-labelledby') && !svg.querySelector('title')) problems.push('svg with no name and not hidden');
   }
   return problems;
@@ -387,7 +470,7 @@ async function main() {
     await waitForServer();
     if (SHOTS) mkdirSync(SHOTS, { recursive: true });
     const browser = await chromium.launch();
-    for (const scenario of SCENARIOS) {
+    for (const scenario of SCENARIOS.filter((x) => !ONLY || ONLY.has(x.name))) {
       for (const { width, height, reduced, name } of VARIANTS) {
         {
           const context = await browser.newContext({
@@ -403,8 +486,10 @@ async function main() {
             if (m.type() === 'error' && !/^Failed to load resource: the server responded with a status of (4|5)\d\d/.test(m.text())) errors.push(m.text());
           });
           page.on('pageerror', (e: Error) => errors.push(e.message));
+          const calls: string[] = [];
           await page.route('**/api/**', async (route: any) => {
             const url = new URL(route.request().url());
+            calls.push(url.pathname);
             const answer = scenario.api(url.pathname, route.request().method());
             if (answer === 'hold') return; // never answered: the loading state
             if (!answer) return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'not_mocked', message: url.pathname }) });
@@ -418,6 +503,12 @@ async function main() {
             if (scenario.act) await scenario.act(page);
             await scenario.ready(page);
             await page.waitForTimeout(reduced ? 300 : 700);
+            if (scenario.verify) {
+              const found = await scenario.verify(page);
+              if (found) problems.push(`usability: ${found}`);
+            }
+            const plain = (await page.evaluate(usability)) as string[];
+            if (plain.length) problems.push(`usability: ${plain.join('; ')}`);
 
             const h1s = await page.locator('h1').count();
             if (h1s !== 1) problems.push(`${h1s} h1`);
@@ -448,6 +539,10 @@ async function main() {
             await page.keyboard.press('Tab');
             const ring = await page.evaluate(focusVisible);
             if (ring) problems.push(ring);
+            if (scenario.interact) {
+              const found = await scenario.interact(page, calls);
+              if (found) problems.push(`usability: ${found}`);
+            }
           } catch (e) {
             problems.push(`didn't reach its state: ${(e as Error).message.split('\n')[0]}`);
           }
@@ -461,8 +556,9 @@ async function main() {
   } finally {
     if (server.pid) process.kill(-server.pid);
   }
-  const total = SCENARIOS.length * VARIANTS.length;
-  console.log(`\ncheck-pages: ${total - failed} of ${total} passed (${SCENARIOS.length} states × ${VARIANTS.map((v) => v.name).join(', ')})`);
+  const states = ONLY ? SCENARIOS.filter((x) => ONLY.has(x.name)).length : SCENARIOS.length;
+  const total = states * VARIANTS.length;
+  console.log(`\ncheck-pages: ${total - failed} of ${total} passed (${states} states × ${VARIANTS.map((v) => v.name).join(', ')})`);
   console.log(`contrast: ${texts.checked} texts measured, ${texts.skipped} on a picture or gradient of their own left to the eye`);
   process.exit(failed ? 1 : 0);
 }
