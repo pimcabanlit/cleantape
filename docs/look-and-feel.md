@@ -49,7 +49,8 @@ What the references share, and what CleanTape takes from each:
    answer: colour belongs to the answers.
 3. **Three answer colours, one meaning each.** Coral for "mostly a few wallets" and "thin", amber for
    "mixed", "tight" and medium or low confidence, mint for "spread across many traders" and "deep". Never
-   decoration, never on links or buttons. Colour is never the only sign: every pill carries its words,
+   decoration, never on links or buttons, never on notices about the service itself (a cap, a time limit,
+   a stored answer, CoinGecko unreachable): those are status notes in white on `--panel-strong`. Colour is never the only sign: every pill carries its words,
    and a coral pill a warning icon.
 4. **The finding is the title.** A check's or a tape's heading says what the data shows, in plain words,
    with the key phrase in its answer's colour ("QAURA: 5 wallets made about half the trades").
@@ -81,8 +82,10 @@ components use the theme's semantic names, never raw hex.
 | `--dusk` | `#1E1A45` | The field's middle | Its middle stop |
 | `--dawn` | `#302B63` | The field's end | Its last stop |
 | `--panel` | `rgba(255,255,255,.06)` (about `#221E4F`) | Cards, rows, tiles; no borders, no shadows | The cards' faint chart panels |
-| `--panel-strong` | `rgba(255,255,255,.12)` | The current nav item, hover | |
-| `--guide` | `rgba(255,255,255,.3)` | Dotted rules and chart guides; never text | The cards' dotted guides |
+| `--panel-strong` | `rgba(255,255,255,.12)` | The current nav item, hover, a status note (with `--ink` text) | |
+| `--guide` | `rgba(255,255,255,.3)` | Dotted rules, chart guides, a chart's unfilled marks, and the edges of outlined buttons whose words already pass; never text, never a field's only edge | The cards' dotted guides |
+| `--outline` | `#9894D0` | The edge of a text field, which needs 3:1 (at least 3.8:1 here; added Dec 13 after the colour guide's check) | White at about 55%, tinted |
+| `--input` | `rgba(15,12,41,.55)` | A text field's fill | `--night` at 55% |
 | `--ink` | `#FFFFFF` | Titles, figures | |
 | `--soft` | `#CBC8EC` | Body text | White at about 80%, tinted to the field |
 | `--faint` | `#AEAADD` | Labels, meta | White at about 60%, tinted (lightened from `#A29DD6` on Dec 10 for AA on cards) |
@@ -100,6 +103,10 @@ is 4.9:1 (it was 4.2:1 at `#A29DD6`, which `scripts/check-pages.ts` caught). On 
 The pills: `--night` text on `--few` 6.9:1, on `--mixed` 11.7:1, on `--spread` 14.9:1. White on
 `--button` 5.9:1. The answer colours also differ in lightness (relative luminance about 0.30, 0.62 and
 0.79), so they stay apart without hue.
+Edges (Dec 13, WCAG 1.4.11): `--outline` is at least 3.8:1 against the field, a panel and the input's own
+fill at every corner; `--guide` is 2.2 to 2.7:1, so it is never a text field's only edge.
+`--few` on a `--panel` at `--dawn` is 3.9:1, so coral text is used only large (titles, figures), where 3:1
+applies.
 
 ## Type
 
@@ -119,6 +126,13 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
   bar ends.
 - Panels are `--panel` with no border and no shadow; separators are 2px dotted `--guide` rules.
 - Touch targets at least 44px tall (buttons 48px, inputs 52px); buttons have 20 to 24px side padding.
+- Running text (every paragraph and bulleted list) stops at `46ch`, about 70 characters a line in Outfit,
+  at every width (`layout.measure`; added Dec 13 after the layout guide's check, which found lines of 86 to
+  159 characters at 1280px). Wide screens get columns, not longer lines. The page check fails a paragraph
+  over about 80 characters a line.
+- Fact tiles sit in a grid that fills each row with tiles at least 200px wide, so they share a row from
+  tablet width up.
+- Layout uses start and end (`paddingInlineStart`, `insetInlineStart`), never left and right.
 - Spacing steps 4, 8, 12, 16, 24, 32, 48, 72. The page gutter is `max(3vw, 16px)`; content is at most
   1180px wide.
 - Icons are simple inline stroke SVGs (2 to 2.4px stroke): a warning circle on coral pills, a lock on
@@ -137,7 +151,12 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 - **Fact tile:** a label, the value (or an outline pill), and one line of context.
 - **Tape row:** the symbol and the short mint with its DEX, two answer columns (label, pill, one line)
   and the figure with its label. A flex row that wraps, so at 375px it is a card with no table.
-- **Search:** one mono input and a Check button.
+- **Search:** one mono input (`--input` fill, 1px `--outline` edge) and a Check button.
+- **Status note:** `--panel-strong`, radius 12, an info circle and `--ink` text, for anything the service
+  says about itself (a cap, a pause, a time limit, an answer stored earlier or made under an older method).
+  It carries no answer colour, so amber keeps meaning "mixed" and medium or low confidence.
+- **Buttons:** one filled `--button` per path (the Check that submits it); every other button is
+  outlined in `--guide` with `--ink` words.
 - **Mockup banner:** `--key` with `--night` text, on every mockup and sample screen.
 
 ## Charts
@@ -153,9 +172,28 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 Every chart: the finding in its title or the sentence beside it, labels on the marks, no legend, its
 window and source under it, a `role="img"` text alternative, and readable without colour.
 
+## States
+
+Added Dec 13 after the interaction guide's check (`ui-guide/interaction.md`), which found no pressed state
+anywhere: the ripple is off and nothing replaced it.
+
+- **Hover** (pointer only): a `--panel` white layer, or the control's own hover tint, plus a second sign:
+  a link's underline thickens to 2px, a tape row's symbol is underlined, a nav item's words turn `--ink`,
+  an outlined button's edge brightens.
+- **Pressed:** a `--panel-strong` white layer over whatever the control shows (filled buttons, outlined
+  buttons, nav items, links, tape rows), at once. White on a pressed `--button` stays 4.6:1. The page
+  check fails a button that looks the same held down as hovered.
+- **Focus:** the 2px `--link` ring, for keyboard focus only (`:focus-visible`); a tape row draws it
+  around the card when its link has keyboard focus.
+- **Current page** in the nav: `--panel-strong` fill and weight 600, so it differs from hover by more
+  than its tint.
+- **Disabled:** MUI's faded look, only while a check runs, with the reason beside it.
+- **Tape rows:** the symbol is the link and the keyboard stop; a click anywhere else on the card opens the
+  same check unless the visitor was selecting text, so a row's words and figures can be copied.
+
 ## Motion
 
-- Hover and press: 180ms colour change.
+- Hover: 180ms colour change. Press: at once, with no fade.
 - An answer that arrives after the page (an uncached check) fades in over 200ms in its place; the space
   is held so nothing jumps.
 - With `prefers-reduced-motion: reduce`, nothing moves.
@@ -279,8 +317,8 @@ moving when motion is reduced.
 - Focus rings: 2px `--link`, offset 2px, on every interactive element, MUI's included
   (`.Mui-focusVisible`).
 - Contrast as in Colour above; meaning never by colour alone; reduced motion respected; no sound.
-- Targets at least 44 × 44px on a phone, except links inside a sentence; a link stretched over its card
-  counts as the card.
+- Targets at least 44 × 44px on a phone, except links inside a sentence; a tape row's symbol link is
+  44 × 44px at least, and the whole card answers a click.
 - Every page reflows at 320px with no sideways scroll, which is a 1280px window at 400% zoom, and at
   640px (200% zoom), and works on a phone on its side (844 × 390).
 - Known limit (Dec 10): the type is sized in px, so it grows with the browser's zoom but not with the

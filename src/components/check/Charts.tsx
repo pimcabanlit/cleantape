@@ -5,7 +5,8 @@ import { colour, font } from '../../theme/tokens';
 import type { Answer } from '../../theme/theme';
 import { count, usd } from '../../check/words';
 
-const REST = 'rgba(255,255,255,.28)';
+// Unfilled marks are `--guide` (look-and-feel.md, Colour).
+const REST = colour.guide;
 const fill = (answer: Answer | null) => (answer ? colour[answer] : REST);
 
 /** 100 dots for the trade sample; the share made by the busiest 5 wallets in the answer's colour. */

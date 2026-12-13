@@ -23,10 +23,11 @@ import {
   usd,
 } from '../../check/words';
 import type { CheckState } from '../../check/useCheck';
-import { colour, motionMs } from '../../theme/tokens';
+import { colour, layout, motionMs } from '../../theme/tokens';
 import { dottedRule, type Answer } from '../../theme/theme';
 import { AnswerPill } from '../AnswerPill';
 import { Panel } from '../Panel';
+import { StatusNote } from '../StatusNote';
 import { NestedCircles, Rings, ringsCaption, UnitsChart } from './Charts';
 
 const QUESTIONS = { activity: 'Who is trading it', exit: 'Could the big holders get out' } as const;
@@ -73,7 +74,7 @@ function Figures({ items }: { items: { value: string | null; label: string }[] }
 function Lines({ view }: { view: CheckView }) {
   if (!view.lines.length) return null;
   return (
-    <Box component="ul" sx={{ pl: 2.5, my: 2, '& li': { mb: 0.75 } }}>
+    <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, my: 2, '& li': { mb: 0.75 } }}>
       {view.lines.map((line) => (
         <Typography component="li" variant="body2" key={line.code}>
           {lineSentence(line, view)}
@@ -91,7 +92,7 @@ function Gaps({ view }: { view: CheckView }) {
       <Typography variant="h3" component="h3" sx={{ fontSize: 16, mb: 1 }}>
         What lowered the confidence
       </Typography>
-      <Box component="ul" sx={{ pl: 2.5, m: 0, '& li': { mb: 0.5 } }}>
+      <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, m: 0, '& li': { mb: 0.5 } }}>
         {view.gaps.map((gap, i) => (
           <Typography component="li" variant="body2" key={`${gap.code}-${i}`}>
             {gap.note}
@@ -138,11 +139,11 @@ function Card({ view, children, onEvidence, evidenceWords }: { view: CheckView; 
           </Box>
         </Box>
         {(view.notice || !view.current) && (
-          <Typography variant="body2" role="note" sx={{ mb: 2, color: colour.mixed }}>
+          <StatusNote role="note" sx={{ mb: 2 }}>
             Checked on {checkedAt(view.madeAt)}.{' '}
             {view.notice?.message}
             {!view.current && ` Made under an older version of the method (${view.methodologyVersion}).`}
-          </Typography>
+          </StatusNote>
         )}
         {children}
         <Gaps view={view} />

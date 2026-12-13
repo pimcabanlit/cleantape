@@ -52,8 +52,8 @@ export function CheckForm({ label = 'A mint address' }: { label?: string }) {
             fontFamily: font.mono,
             fontSize: 15,
             color: colour.ink,
-            backgroundColor: 'rgba(15,12,41,.55)',
-            border: `1px solid ${colour.guide}`,
+            backgroundColor: colour.input,
+            border: `1px solid ${colour.outline}`,
             borderRadius: `${radius.control}px`,
             '&::placeholder': { color: colour.faint, opacity: 1 },
           }}

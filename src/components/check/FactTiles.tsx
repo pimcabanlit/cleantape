@@ -72,5 +72,5 @@ export function FactTiles({ activity, exit }: { activity?: CheckView; exit?: Che
     );
   }
   if (!tiles.length) return null;
-  return <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: `repeat(${tiles.length}, 1fr)` } }}>{tiles}</Box>;
+  return <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))' }}>{tiles}</Box>;
 }

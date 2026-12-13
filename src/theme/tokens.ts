@@ -8,6 +8,8 @@ export const colour = {
   panel: 'rgba(255,255,255,.06)',
   panelStrong: 'rgba(255,255,255,.12)',
   guide: 'rgba(255,255,255,.3)',
+  outline: '#9894D0',
+  input: 'rgba(15,12,41,.55)',
   ink: '#FFFFFF',
   soft: '#CBC8EC',
   faint: '#AEAADD',
@@ -29,7 +31,8 @@ export const font = {
 
 export const radius = { pill: 999, card: 16, control: 12, bar: 7 } as const;
 
-export const layout = { gutter: 'max(3vw, 16px)', content: 1180 } as const;
+/** `measure` caps a line of running text at about 70 characters (Outfit's average letter is about two-thirds of a ch) (ui-guide layout, Rule 5). */
+export const layout = { gutter: 'max(3vw, 16px)', content: 1180, measure: '46ch' } as const;
 
 export const motionMs = 180;
 
@@ -41,6 +44,8 @@ export const cssName: Record<keyof typeof colour, string> = {
   panel: '--panel',
   panelStrong: '--panel-strong',
   guide: '--guide',
+  outline: '--outline',
+  input: '--input',
   ink: '--ink',
   soft: '--soft',
   faint: '--faint',

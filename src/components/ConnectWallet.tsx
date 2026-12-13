@@ -18,6 +18,10 @@ import {
 import { walletClient } from '../wallet/client';
 import { colour, font } from '../theme/tokens';
 
+// One filled button per path (look-and-feel.md, Components: Buttons): connecting is a step toward the
+// wallet page's Check, so its buttons are outlined.
+const outlined = { color: colour.ink, borderColor: colour.guide, '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel } } as const;
+
 function Picker({ onAddress }: { onAddress?: (address: string | null) => void }) {
   const wallets = useWallets(walletClient);
   const connected = useConnectedWallet(walletClient);
@@ -42,7 +46,7 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
           variant="outlined"
           onClick={() => disconnect.dispatch()}
           disabled={disconnect.isRunning}
-          sx={{ color: colour.ink, borderColor: colour.guide, '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel } }}
+          sx={outlined}
         >
           Disconnect
         </Button>
@@ -64,9 +68,10 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
         {wallets.map((wallet) => (
           <Button
             key={wallet.name}
-            variant="contained"
+            variant="outlined"
             onClick={() => connect.dispatch(wallet)}
             disabled={connect.isRunning}
+            sx={outlined}
           >
             Connect {wallet.name} (read-only)
           </Button>

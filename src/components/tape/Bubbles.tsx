@@ -52,7 +52,7 @@ export function Bubbles({ rows }: { rows: TapeRow[] }) {
         {drawn.map((row, i) => {
           const p = placed[i]!;
           const label = row.activity?.label ? LABELS[row.activity.label] : undefined;
-          const fill = label ? colour[label.answer] : 'rgba(255,255,255,.04)';
+          const fill = label ? colour[label.answer] : colour.panel;
           const ink = label ? colour.night : colour.ink;
           const big = p.r >= R_LABEL;
           return (

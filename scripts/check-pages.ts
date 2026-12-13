@@ -10,8 +10,11 @@
 // installed on the machine and says so if there is none.
 //
 // Each page in each state must have exactly one h1, no sideways scroll and no console error. Every text
-// on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), measured
-// against the lightest colour of the page's gradient (--dawn), which is the worst case for light text.
+// on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), and every
+// text field's edge 3:1 against what is around it (WCAG 1.4.11), measured against the lightest colour of
+// the page's gradient (--dawn), which is the worst case for light text. No paragraph or bulleted item may
+// run past about 80 characters a line (the layout guide's 75, with room for the estimate). At 1280px a
+// button held down must look different from the same button hovered.
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
 // once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
 import { spawn } from 'node:child_process';
@@ -178,6 +181,32 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     return (x! + 0.05) / (y! + 0.05);
   };
 
+  // The colour behind an element: its translucent layers from the element outwards over the first opaque
+  // one (or the worst background), or null when a picture or gradient of its own is in the way.
+  const behindOf = (el: Element): number[] | null => {
+    const layers: number[][] = [];
+    let base = hex(worstBackground);
+    for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
+      const s = getComputedStyle(at);
+      // A state layer (one colour as a gradient over the fill, as the theme draws hover and press) is a
+      // colour like any other; any other picture or gradient is left to the eye.
+      const solid = s.backgroundImage.match(/^linear-gradient\((rgba?\([^)]*\)), (rgba?\([^)]*\))\)$/);
+      if (at !== document.body && s.backgroundImage !== 'none' && !(solid && solid[1] === solid[2])) return null;
+      if (solid && solid[1] === solid[2] && at !== document.body) layers.push(parse(solid[1]!)!);
+      const bg = parse(s.backgroundColor);
+      if (at === document.body) break;
+      if (bg && bg[3]! > 0) {
+        layers.push(bg);
+        if (bg[3] === 1) {
+          base = bg;
+          layers.pop();
+          break;
+        }
+      }
+    }
+    return layers.reverse().reduce((below, top) => over(top, below), base);
+  };
+
   const failures: string[] = [];
   let checked = 0;
   let skipped = 0;
@@ -193,33 +222,12 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     // Hidden from assistive technology, or a disabled control (WCAG 1.4.3 exempts inactive controls).
     if (el.closest('[aria-hidden="true"], [disabled], [aria-disabled="true"]')) continue;
 
-    // The layers behind the text, from the element outwards, until one is opaque or a picture.
-    const layers: number[][] = [];
-    let base = hex(worstBackground);
-    let unknown = false;
-    for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
-      const s = getComputedStyle(at);
-      if (at !== document.body && s.backgroundImage !== 'none') {
-        unknown = true;
-        break;
-      }
-      const bg = parse(s.backgroundColor);
-      if (at === document.body) break;
-      if (bg && bg[3]! > 0) {
-        layers.push(bg);
-        if (bg[3] === 1) {
-          base = bg;
-          layers.pop();
-          break;
-        }
-      }
-    }
-    if (unknown) {
+    const behind = behindOf(el);
+    if (!behind) {
       skipped++;
       continue;
     }
     checked++;
-    const behind = layers.reverse().reduce((below, top) => over(top, below), base);
     const fg = parse(style.color);
     if (!fg) continue;
     const ink = over(fg, behind);
@@ -230,7 +238,49 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     const got = ratio(ink, behind);
     if (got < need) failures.push(`${got.toFixed(2)}:1 < ${need}:1 "${node.textContent.trim().slice(0, 40)}" (${style.color}, ${size}px)`);
   }
+
+  // A text field's edge is all that shows where it is, so it needs 3:1 against what is around it
+  // (WCAG 1.4.11; the colour guide's strong outline). Its fill counts instead when it has no border.
+  for (const field of Array.from(document.querySelectorAll<HTMLElement>('input:not([type="hidden"]), textarea'))) {
+    const box = field.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0 || field.closest('[aria-hidden="true"], [disabled]')) continue;
+    const around = field.parentElement ? behindOf(field.parentElement) : null;
+    if (!around) continue;
+    const s = getComputedStyle(field);
+    const fill = over(parse(s.backgroundColor) ?? [0, 0, 0, 0], around);
+    const border = parse(s.borderTopColor);
+    const edge = s.borderTopStyle !== 'none' && parseFloat(s.borderTopWidth) > 0 && border ? over(border, fill) : fill;
+    checked++;
+    const got = ratio(edge, around);
+    if (got < 3) failures.push(`${got.toFixed(2)}:1 < 3:1 the edge of the field "${field.getAttribute('placeholder') ?? field.id}" (${s.borderTopColor})`);
+  }
   return { failures, checked, skipped };
+}
+
+/** Runs in the page: running text longer than `limit` characters a line (ui-guide layout, Rule 5: 40 to 60,
+ * 75 at most). Paragraphs and bulleted list items only; a line's characters are estimated from its share of
+ * the element's width, so only elements with more than one line count. */
+function longLines(limit: number): string[] {
+  const long: string[] = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('p, li'))) {
+    if (el.closest('svg, nav')) continue;
+    const style = getComputedStyle(el);
+    if (el.tagName === 'LI' && (style.display !== 'list-item' || style.listStyleType === 'none')) continue;
+    const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (text.length <= limit) continue;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const lines = new Map<number, number>();
+    for (const r of Array.from(range.getClientRects())) {
+      if (r.width > 0) lines.set(Math.round(r.top / 4), (lines.get(Math.round(r.top / 4)) ?? 0) + r.width);
+    }
+    const widths = [...lines.values()];
+    const total = widths.reduce((a, b) => a + b, 0);
+    if (widths.length < 2 || !total) continue;
+    const chars = Math.round((Math.max(...widths) / total) * text.length);
+    if (chars > limit) long.push(`${chars} characters a line: "${text.slice(0, 40)}"`);
+  }
+  return long;
 }
 
 /** Runs in the page: controls smaller than a finger (44px, skipping links inside a sentence) and controls or
@@ -281,6 +331,22 @@ async function waitForServer() {
     await new Promise((r) => setTimeout(r, 200));
   }
   throw new Error(`vite preview didn't start on ${BASE}. Run npm run build first.`);
+}
+
+/** A press must look different from a hover, and show at once (ui-guide interaction, Rule 7): hovers the
+ * first enabled button, then holds the mouse down on it and compares the two looks. */
+async function pressShows(page: Page): Promise<string | null> {
+  const button = page.locator('main button:not([disabled])').first();
+  if (!(await button.count()) || !(await button.isVisible())) return null;
+  const look = () => button.evaluate((el: Element) => { const s = getComputedStyle(el); return `${s.backgroundColor} ${s.backgroundImage}`; });
+  await button.hover();
+  await page.waitForTimeout(250);
+  const hovered = await look();
+  await page.mouse.down();
+  const held = await look();
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  return hovered === held ? `no pressed state on "${(await button.textContent())?.trim()}"` : null;
 }
 
 async function main() {
@@ -340,6 +406,8 @@ async function main() {
             texts.checked += contrast.checked;
             texts.skipped += contrast.skipped;
             if (low.length) problems.push(`contrast: ${low.slice(0, 3).join('; ')}${low.length > 3 ? ` (+${low.length - 3})` : ''}`);
+            const long = (await page.evaluate(longLines, 80)) as string[];
+            if (long.length) problems.push(`line length: ${long.slice(0, 2).join('; ')}${long.length > 2 ? ` (+${long.length - 2})` : ''}`);
             if (width === 375 && !reduced) {
               const small = (await page.evaluate(targetsAndNames, 44)) as string[];
               if (small.length) problems.push(`targets and names: ${[...new Set(small)].slice(0, 4).join('; ')}${small.length > 4 ? ` (+${small.length - 4})` : ''}`);
@@ -349,6 +417,10 @@ async function main() {
               if (moving) problems.push(`${moving} animations running with reduced motion`);
             }
             if (SHOTS && !reduced) await page.screenshot({ path: join(SHOTS, `${scenario.name}-${name.replace(/\W+/g, '-')}.png`), fullPage: true });
+            if (width === 1280 && !reduced) {
+              const press = await pressShows(page);
+              if (press) problems.push(press);
+            }
             await page.keyboard.press('Tab');
             const ring = await page.evaluate(focusVisible);
             if (ring) problems.push(ring);

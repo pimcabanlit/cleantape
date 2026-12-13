@@ -12,7 +12,7 @@ export function Layout() {
         href="#main"
         sx={{
           position: 'absolute',
-          left: 8,
+          insetInlineStart: 8,
           top: -48,
           zIndex: 10,
           backgroundColor: colour.button,

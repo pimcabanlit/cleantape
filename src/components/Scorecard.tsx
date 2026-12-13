@@ -36,7 +36,7 @@ function Answer({ question, a }: { question: string; a: ScoredAnswer }) {
         </Typography>
       </Box>
       {verdict && (
-        <Typography sx={{ mt: 1, fontWeight: 600, fontSize: 15, color: a.score === 'right' ? colour.ink : colour.mixed }}>
+        <Typography sx={{ mt: 1, fontWeight: 600, fontSize: 15, color: colour.ink }}>
           <span aria-hidden="true">{verdict.mark} </span>
           {verdict.words}
         </Typography>
@@ -64,7 +64,7 @@ function Row({ r }: { r: ScorecardRow }) {
         <Answer question="Is the activity real?" a={r.activity} />
         <Answer question="Could the pools absorb the big holders?" a={r.exit} />
       </Box>
-      <Typography sx={{ mt: 2, fontSize: 15, maxWidth: 900 }}>{r.why}</Typography>
+      <Typography sx={{ mt: 2, fontSize: 15 }}>{r.why}</Typography>
     </Box>
   );
 }
@@ -76,7 +76,7 @@ export function Scorecard({ rows = SCORECARD }: { rows?: ScorecardRow[] }) {
       <Typography variant="h2" id="scorecard" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
         The scorecard: {scorecardTitle(rows)}
       </Typography>
-      <Typography sx={{ maxWidth: 760, mb: 3 }}>{scorecardLine(rows)}</Typography>
+      <Typography sx={{ mb: 3 }}>{scorecardLine(rows)}</Typography>
       <Box component="ul" aria-label="Each token, what was expected and what CleanTape said" sx={{ display: 'grid', gap: 2, p: 0, m: 0 }}>
         {rows.map((r) => (
           <Row key={r.n} r={r} />
