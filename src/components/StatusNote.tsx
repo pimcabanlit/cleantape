@@ -45,7 +45,7 @@ export function StatusNote({
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >
-      <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start', flex: '1 1 280px', minWidth: 0, fontSize: 15, lineHeight: 1.5 }}>
+      <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start', flex: '1 1 280px', minWidth: 0, typography: 'body2', color: 'inherit' }}>
         <InfoIcon />
         <Box component="span" sx={{ maxWidth: layout.measure }}>{children}</Box>
       </Box>

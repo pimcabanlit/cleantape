@@ -89,7 +89,7 @@ function Gaps({ view }: { view: CheckView }) {
   if (!view.gaps.length) return null;
   return (
     <Box sx={{ borderTop: dottedRule, pt: 2, mt: 3 }}>
-      <Typography variant="h3" component="h3" sx={{ fontSize: 16, mb: 1 }}>
+      <Typography variant="subtitle" component="h3" sx={{ mb: 1 }}>
         What lowered the confidence
       </Typography>
       <Box component="ul" sx={{ paddingInlineStart: 2.5, maxWidth: layout.measure, m: 0, '& li': { mb: 0.5 } }}>

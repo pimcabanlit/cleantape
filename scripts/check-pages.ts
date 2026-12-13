@@ -13,7 +13,8 @@
 // on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), and every
 // text field's edge 3:1 against what is around it (WCAG 1.4.11), measured against the lightest colour of
 // the page's gradient (--dawn), which is the worst case for light text. No paragraph or bulleted item may
-// run past about 80 characters a line (the layout guide's 75, with room for the estimate). At 1280px a
+// run past about 80 characters a line (the layout guide's 75, with room for the estimate), and no text may
+// sit off the type scale (Outfit at 14, 15, 16, 17, 20 or 24px outside the page title, mono at 14 or 15). At 1280px a
 // button held down must look different from the same button hovered.
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
 // once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
@@ -283,6 +284,27 @@ function longLines(limit: number): string[] {
   return long;
 }
 
+/** Runs in the page: text off the type scale (look-and-feel.md, Type; ui-guide typography, Rule 2). Outfit
+ * at 14, 15, 16, 17, 20 or 24px, any size inside the page title; IBM Plex Mono at 14 or 15px. Figures (Barlow
+ * Condensed) and chart text (SVG, scaled with its chart) have their own treatments. */
+function offScale(): string[] {
+  const sans = new Set([14, 15, 16, 17, 20, 24]);
+  const mono = new Set([14, 15]);
+  const off = new Set<string>();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!el || !node.textContent?.trim() || el.closest('svg, h1')) continue;
+    if (el.getBoundingClientRect().width === 0) continue;
+    const style = getComputedStyle(el);
+    const family = style.fontFamily.split(',')[0]!.replace(/['"]/g, '').trim();
+    const size = Math.round(parseFloat(style.fontSize) * 10) / 10;
+    const ok = family === 'Outfit' ? sans.has(size) : family === 'IBM Plex Mono' ? mono.has(size) : true;
+    if (!ok) off.add(`${family} ${size}px "${node.textContent.trim().slice(0, 30)}"`);
+  }
+  return [...off];
+}
+
 /** Runs in the page: controls smaller than a finger (44px, skipping links inside a sentence) and controls or
  * pictures with no name a screen reader could read. */
 function targetsAndNames(minTarget: number): string[] {
@@ -406,6 +428,8 @@ async function main() {
             texts.checked += contrast.checked;
             texts.skipped += contrast.skipped;
             if (low.length) problems.push(`contrast: ${low.slice(0, 3).join('; ')}${low.length > 3 ? ` (+${low.length - 3})` : ''}`);
+            const off = (await page.evaluate(offScale)) as string[];
+            if (off.length) problems.push(`type scale: ${off.slice(0, 2).join('; ')}${off.length > 2 ? ` (+${off.length - 2})` : ''}`);
             const long = (await page.evaluate(longLines, 80)) as string[];
             if (long.length) problems.push(`line length: ${long.slice(0, 2).join('; ')}${long.length > 2 ? ` (+${long.length - 2})` : ''}`);
             if (width === 375 && !reduced) {

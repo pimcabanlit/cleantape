@@ -16,7 +16,7 @@ import { CheckForm } from '../components/CheckForm';
 import { ActivityCard, ExitCard, PendingCard } from '../components/check/AnswerCards';
 import { EvidenceDrawer } from '../components/check/Evidence';
 import { FactTiles } from '../components/check/FactTiles';
-import { colour, font } from '../theme/tokens';
+import { colour } from '../theme/tokens';
 import { page } from '../theme/theme';
 import { usePageTitle } from '../usePageTitle';
 
@@ -121,7 +121,7 @@ export function TokenPage() {
       <Finding title={title} activity={a} exit={e} waiting={activity.status === 'loading' || exit.status === 'loading'} />
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'space-between', alignItems: 'flex-end', mb: 4 }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography component="p" sx={{ fontFamily: font.mono, fontSize: 14, color: colour.ink, wordBreak: 'break-all', mb: 0.75 }}>
+          <Typography component="p" variant="mono" sx={{ color: colour.ink, wordBreak: 'break-all', mb: 0.75 }}>
             {mint}
           </Typography>
           {pool && (
@@ -129,7 +129,7 @@ export function TokenPage() {
               {a?.token.name && a.token.name !== title ? `${a.token.name} · ` : ''}
               {a?.pool ? 'Main pool' : 'Pool'}{' '}
               {poolUrl(pool) ? (
-                <Link href={poolUrl(pool)!} rel="noopener noreferrer" target="_blank" sx={{ fontFamily: font.mono, fontSize: 14 }}>
+                <Link href={poolUrl(pool)!} rel="noopener noreferrer" target="_blank" sx={{ typography: 'mono', color: colour.link }}>
                   {shortAddress(pool)}
                 </Link>
               ) : (

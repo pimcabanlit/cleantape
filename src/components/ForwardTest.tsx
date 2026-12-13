@@ -14,7 +14,6 @@ import {
   forwardTitle,
   isInterim,
 } from '../method/forward';
-import { colour } from '../theme/tokens';
 import { Panel } from './Panel';
 
 const REPO = 'https://github.com/pimcabanlit/cleantape/blob/main';
@@ -34,14 +33,16 @@ export function ForwardTest({ result = FORWARD }: { result?: ForwardFile }) {
       <Typography sx={{ mb: 3 }}>{forwardIntro()}</Typography>
       <Panel dashed={!plain}>
         {plain && (
-          <Typography sx={{ color: colour.ink, fontSize: 20, fontWeight: 600, mb: 2 }}>{plain}</Typography>
+          <Typography variant="titleStrong" sx={{ mb: 2 }}>{plain}</Typography>
         )}
         {isInterim(result) && (
-          <Typography sx={{ fontWeight: 600, mb: 1.5 }}>This is an interim result: not every counted day has been graded yet.</Typography>
+          <Typography sx={{ mb: 1.5 }}>
+            <strong>This is an interim result: not every counted day has been graded yet.</strong>
+          </Typography>
         )}
         <Typography sx={{ mb: lines.length ? 1.5 : 0 }}>{forwardDays(result)}</Typography>
         {lines.map((l, i) => (
-          <Typography key={l} sx={{ mb: i < lines.length - 1 ? 1.5 : 0, fontSize: 15 }}>
+          <Typography key={l} variant="body2" sx={{ mb: i < lines.length - 1 ? 1.5 : 0 }}>
             {l}
           </Typography>
         ))}

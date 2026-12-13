@@ -25,6 +25,12 @@ declare module '@mui/material/styles' {
     figureS: CSSProperties;
     mono: CSSProperties;
     label: CSSProperties;
+    titleStrong: CSSProperties;
+    subtitle: CSSProperties;
+    control: CSSProperties;
+    pill: CSSProperties;
+    pillLarge: CSSProperties;
+    field: CSSProperties;
   }
   interface TypographyVariantsOptions {
     figureXL?: CSSProperties;
@@ -33,6 +39,12 @@ declare module '@mui/material/styles' {
     figureS?: CSSProperties;
     mono?: CSSProperties;
     label?: CSSProperties;
+    titleStrong?: CSSProperties;
+    subtitle?: CSSProperties;
+    control?: CSSProperties;
+    pill?: CSSProperties;
+    pillLarge?: CSSProperties;
+    field?: CSSProperties;
   }
 }
 
@@ -44,6 +56,12 @@ declare module '@mui/material/Typography' {
     figureS: true;
     mono: true;
     label: true;
+    titleStrong: true;
+    subtitle: true;
+    control: true;
+    pill: true;
+    pillLarge: true;
+    field: true;
   }
 }
 
@@ -99,6 +117,9 @@ export const theme = createTheme({
     divider: colour.guide,
   },
   shape: { borderRadius: radius.control },
+  // The type scale (look-and-feel.md, Type): Outfit at 14, 15, 16, 17, 20 and 24px, and the page title
+  // from 32 to 52px; Barlow Condensed for figures; IBM Plex Mono at 14 and 15px. Components pick a variant
+  // and never set a size or weight of their own (ui-guide typography, Rules 1 and 2).
   typography: {
     fontFamily: font.sans,
     h1: {
@@ -110,12 +131,23 @@ export const theme = createTheme({
       color: colour.ink,
     },
     h2: { fontWeight: 500, fontSize: 24, lineHeight: 1.2, letterSpacing: '-0.01em', color: colour.ink },
-    h3: { fontWeight: 500, fontSize: 19, lineHeight: 1.3, color: colour.ink },
+    h3: { fontWeight: 500, fontSize: 20, lineHeight: 1.3, color: colour.ink },
+    // The same size as h3, emphasized: a token's symbol, a scorecard row's name, the forward test's result.
+    titleStrong: { fontFamily: font.sans, fontWeight: 600, fontSize: 20, lineHeight: 1.3, color: colour.ink },
+    // A small heading inside a card or a drawer ("What lowered the confidence").
+    subtitle: { fontFamily: font.sans, fontWeight: 500, fontSize: 16, lineHeight: 1.4, color: colour.ink },
     body1: { fontSize: 17, lineHeight: 1.5, color: colour.soft },
     body2: { fontSize: 15, lineHeight: 1.5, color: colour.soft },
     button: { fontWeight: 600, fontSize: 16, textTransform: 'none' },
     label: { fontFamily: font.sans, fontSize: 14, lineHeight: 1.4, color: colour.faint },
+    // Nav items and other controls that aren't MUI buttons: the button's size at the normal weight.
+    control: { fontFamily: font.sans, fontWeight: 400, fontSize: 16, lineHeight: 1.25 },
+    // Answer pills: 15px in rows, 17px on a check (look-and-feel.md, Components: Answer pill).
+    pill: { fontFamily: font.sans, fontWeight: 600, fontSize: 15, lineHeight: 1.2 },
+    pillLarge: { fontFamily: font.sans, fontWeight: 600, fontSize: 17, lineHeight: 1.2 },
     mono: { fontFamily: font.mono, fontSize: 14, lineHeight: 1.4, color: colour.faint },
+    // What a visitor types into an address field.
+    field: { fontFamily: font.mono, fontSize: 15, lineHeight: 1.4, color: colour.ink },
     figureXL: figure('clamp(80px, 14vw, 112px)'),
     figureL: figure('56px'),
     figureM: figure('34px'),
@@ -128,6 +160,8 @@ export const theme = createTheme({
         html: { colorScheme: 'dark', backgroundColor: colour.night },
         body: { background: field, backgroundAttachment: 'fixed', minHeight: '100vh', color: colour.soft },
         a: { color: colour.link },
+        // Emphasis inside running text is the <strong> element at weight 600 (ui-guide typography, Rule 9).
+        strong: { fontWeight: 600, color: colour.ink },
         // Hover on a link thickens its underline, so hover is never colour alone.
         'a:hover': { textDecorationThickness: '2px' },
         // Every control shows a press: a stronger white layer, with no fade (ui-guide interaction, Rule 7).
@@ -149,6 +183,12 @@ export const theme = createTheme({
           figureS: 'span',
           mono: 'span',
           label: 'span',
+          titleStrong: 'p',
+          subtitle: 'h3',
+          control: 'span',
+          pill: 'span',
+          pillLarge: 'span',
+          field: 'span',
         },
       },
     },

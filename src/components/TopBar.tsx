@@ -44,7 +44,7 @@ export function TopBar() {
                     borderRadius: `${radius.pill}px`,
                     color: colour.soft,
                     textDecoration: 'none',
-                    fontSize: 16,
+                    typography: 'control',
                     transition: `background-color ${motionMs}ms, color ${motionMs}ms`,
                     '&:hover': { color: colour.ink, backgroundColor: colour.panel },
                     // The current page: a stronger fill and a heavier weight, so it differs from hover by more

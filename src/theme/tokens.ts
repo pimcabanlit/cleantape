@@ -36,6 +36,9 @@ export const layout = { gutter: 'max(3vw, 16px)', content: 1180, measure: '46ch'
 
 export const motionMs = 180;
 
+/** Sizes inside the SVG charts, in the chart's own units (it draws at about 1:1): labels are never under 14. */
+export const chartType = { label: 14 } as const;
+
 /** The token names as they appear in look-and-feel.md (`--panel-strong` and so on). */
 export const cssName: Record<keyof typeof colour, string> = {
   night: '--night',

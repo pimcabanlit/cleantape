@@ -112,9 +112,29 @@ applies.
 
 | Role | Font | Use |
 | --- | --- | --- |
-| Titles, labels, body | **Outfit** 300, 400, 500, 600 | Titles 32 to 52px (`clamp`), weight 500, line height 1.04, tracking −0.025em, `text-wrap: balance`; section titles 24px; body 17px (15 to 16 in dense rows) at 1.5; labels 13 to 14px; never below 13px. The mark uses 300 and 600 |
+| Titles, labels, body | **Outfit** 400, 500, 600 (300 in the mark only) | Titles 32 to 52px (`clamp`), weight 500, line height 1.04, tracking −0.025em, `text-wrap: balance`; then the scale below. Never below 14px |
 | Figures | **Barlow Condensed** 300 and 400, tabular | Every figure a person compares: XL 96 to 112px for a check's headline figure, L 56, M 30 to 34 in rows and fact tiles, S 22 to 24. Never bold. Units (%, ×) at about 35% of the size, raised |
-| Addresses, hashes | **IBM Plex Mono** 400, 500 | Mint, pool and wallet addresses, transaction hashes; 13 to 14px |
+| Addresses, hashes | **IBM Plex Mono** 400, 500 | Mint, pool and wallet addresses, transaction hashes: 14px, and 15px for what a visitor types |
+
+**The scale (Dec 13, after the typography guide's check, which found Outfit at 13 sizes).** Outfit is
+used at six sizes besides the page title, each a theme variant; a component picks a variant and never sets
+a size or weight of its own:
+
+| Size | Variants | Use |
+| --- | --- | --- |
+| 24px, 500 | `h2` | Section titles |
+| 20px, 500 or 600 | `h3`, `titleStrong` (600) | Card titles; a token's symbol in a row, a scorecard name, the forward test's result |
+| 17px | `body1`, `pillLarge` (600) | Running text; the pills on a check |
+| 16px | `subtitle` (500), `button` (600), `control` (400) | Small headings inside a card, buttons, nav items |
+| 15px | `body2`, `pill` (600) | Dense rows, notes, captions beside a figure; the pills in rows |
+| 14px | `label` | Field labels, chart labels (`chartType.label`), figure captions |
+
+IBM Plex Mono is `mono` (14px) and `field` (15px). Emphasis inside running text is `<strong>` at 600 in
+`--ink`, never a new size. Left outside the scale on purpose: the page title, the mark (its own sizes and
+weights 300 and 600), figures in Barlow Condensed with their raised units, and the figures drawn in a
+chart's SVG. `scripts/check-pages.ts` measures every text on every page and fails one in Outfit or Plex
+Mono at a size not listed here (outside `h1` and `svg`). Spacing uses the theme's steps of the 8px base
+(`theme.spacing`: 1 is 8px, 1.5 is 12px, 2 is 16px, 3 is 24px), never a hand-written pixel gap.
 
 All three are under the Open Font License, self-hosted from the `@fontsource` packages (WOFF2,
 `font-display: swap`) so the content security policy allows fonts from `'self'` only; the mockup loads

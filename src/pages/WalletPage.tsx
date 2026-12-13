@@ -16,7 +16,7 @@ import { Panel } from '../components/Panel';
 import { StatusNote } from '../components/StatusNote';
 import { TapeRows } from '../components/tape/TapeRows';
 import { page } from '../theme/theme';
-import { colour, font, radius } from '../theme/tokens';
+import { colour, radius } from '../theme/tokens';
 import { usePageTitle } from '../usePageTitle';
 import { useWalletCheck } from '../wallet/useWalletCheck';
 import { asTapeRow, coverageLine, NOT_REACHED, PRIVACY, shareFigures, walletFinding } from '../wallet/words';
@@ -57,7 +57,7 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
             minute: '2-digit',
           })}
         </Typography>
-        <Typography id="wallet-result" variant="h2" sx={{ m: 0, fontSize: { xs: 24, md: 28 } }}>
+        <Typography id="wallet-result" variant="h2" sx={{ m: 0 }}>
           {walletFinding(view)}
         </Typography>
         <Box
@@ -98,7 +98,7 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
       </Panel>
       {rows.length > 0 && (
         <Box component="section" aria-labelledby="wallet-tokens" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <Typography id="wallet-tokens" variant="h2" sx={{ fontSize: 22, m: 0 }}>
+          <Typography id="wallet-tokens" variant="h2" sx={{ m: 0 }}>
             The tokens checked, largest first
           </Typography>
           <TapeRows
@@ -197,7 +197,7 @@ export function WalletPage() {
 
         <Box component="form" onSubmit={onSubmit} noValidate sx={{ mb: 2 }}>
           <Box component="label" htmlFor={id} sx={{ display: 'block', mb: 1 }}>
-            <Typography variant="label" sx={{ color: colour.ink, fontWeight: 500 }}>
+            <Typography variant="label">
               Solana wallet address
             </Typography>
           </Box>
@@ -223,9 +223,7 @@ export function WalletPage() {
                 minWidth: 0,
                 height: 52,
                 px: 2,
-                fontFamily: font.mono,
-                fontSize: 15,
-                color: colour.ink,
+                typography: 'field',
                 backgroundColor: colour.input,
                 border: `1px solid ${colour.outline}`,
                 borderRadius: `${radius.control}px`,
@@ -244,7 +242,7 @@ export function WalletPage() {
         </Box>
 
         <Panel sx={{ mb: 2 }}>
-          <Typography variant="h2" sx={{ fontSize: 20, mb: 1.5 }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 1.5 }}>
             Or connect a wallet (read-only)
           </Typography>
           <Suspense
