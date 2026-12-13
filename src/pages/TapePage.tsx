@@ -56,7 +56,7 @@ export function ForwardLine({ result = FORWARD }: { result?: ForwardFile }) {
 function Top({ kicker, title, intro, chart }: { kicker: string; title: ReactNode; intro: ReactNode; chart?: ReactNode }) {
   return (
     <Box component="section" sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 4, md: '32px 56px' }, alignItems: 'center', mb: { xs: 5, md: 6 } }}>
-      <Box sx={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2.25 }}>
+      <Box sx={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Typography variant="label" component="p">
           {kicker}
         </Typography>
@@ -104,7 +104,7 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
   if (tape.state === 'failed') {
     return (
       <Top
-        kicker={`${name} · ${dayWords(tape.day)}`}
+        kicker={today && !asked ? `${name} · ${dayWords(tape.day)}` : name}
         title="There is no tape for this day"
         intro={<p>CoinGecko's trending pools couldn't be read that morning, so no token was checked.</p>}
       />
@@ -139,13 +139,13 @@ function Tape({ tape, asked }: { tape: TapeView; asked: string | undefined }) {
               what its pools could absorb, or its liquidity was pulled.
               {volume !== null ? ` ${usd(volume)} traded in their trending pools in 24 hours.` : ''}
             </p>
-            {thinNote(tape) && <p style={{ margin: '12px 0 0' }}>{thinNote(tape)}</p>}
+            {thinNote(tape) && <Box component="p" sx={{ m: 0, mt: 1.5 }}>{thinNote(tape)}</Box>}
             {unchecked > 0 && (
-              <p style={{ margin: '12px 0 0' }}>
+              <Box component="p" sx={{ m: 0, mt: 1.5 }}>
                 {tape.state === 'running'
                   ? `${tape.checked} of ${tape.entries} tokens checked so far; the rest are checked within the hour.`
                   : `${tape.entries - unchecked} of ${tape.entries} tokens were checked; the rest weren't reached in time.`}
-              </p>
+              </Box>
             )}
           </>
         }

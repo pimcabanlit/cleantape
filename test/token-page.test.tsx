@@ -2,7 +2,8 @@
 // The token check page against the route's own answers for the validation tokens (test/fixtures/views/,
 // written by test/check.test.ts): the finding as the title, both cards with their pills and confidence,
 // evidence linked to Solscan only, untrusted names shown as text, and each state (loading, not found,
-// a refusal with its stored answer, a failure). Plus the words and numbers it uses.
+// a refusal with its stored answer, a failure, and "Check again" only where a second try can help). Plus
+// the words and numbers it uses.
 import { ThemeProvider } from '@mui/material/styles';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
@@ -178,6 +179,29 @@ describe('the token check page', () => {
     await waitFor(() => expect(screen.getAllByRole('alert')).toHaveLength(2));
     expect(screen.getAllByRole('alert')[0]!.textContent).toBe("Couldn't check this token. Try again in a moment.");
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/: couldn't be checked just now$/);
+  });
+
+  it('offers "Check again" for a failure a second try can clear, asking again only for that answer', async () => {
+    const a = view('JUP-JUPy', 'activity');
+    const calls = serve({ activity: ok(a), exit: { status: 503, body: { error: 'unreachable', message: "CoinGecko couldn't be reached. Try again in a minute." } } });
+    show(`/token/${a.mint}`);
+    const again = await screen.findByRole('button', { name: 'Check again' });
+    // The main action in this state, and the only filled button; "Check another token" steps down.
+    expect(again.className).toMatch(/MuiButton-contained/);
+    expect(screen.getByRole('link', { name: 'Check another token' }).className).toMatch(/MuiButton-outlined/);
+    expect(calls.map((c) => c.split('/').pop()).sort()).toEqual(['activity', 'exit']);
+    fireEvent.click(again);
+    await waitFor(() => expect(calls).toHaveLength(3));
+    expect(calls[2]).toMatch(/\/exit$/);
+  });
+
+  it('offers no "Check again" where trying again can\'t help, and "Check another token" outlined', async () => {
+    const a = view('JUP-JUPy', 'activity');
+    serve({ activity: ok(a), exit: { status: 429, body: { error: 'visitor_checks', message: "You've used today's live checks." } } });
+    show(`/token/${a.mint}`);
+    await screen.findByText("You've used today's live checks.");
+    expect(screen.queryByRole('button', { name: 'Check again' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Check another token' }).className).toMatch(/MuiButton-outlined/);
   });
 
   it('says it is checking only while an answer is on its way', async () => {

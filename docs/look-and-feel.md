@@ -112,9 +112,29 @@ applies.
 
 | Role | Font | Use |
 | --- | --- | --- |
-| Titles, labels, body | **Outfit** 300, 400, 500, 600 | Titles 32 to 52px (`clamp`), weight 500, line height 1.04, tracking −0.025em, `text-wrap: balance`; section titles 24px; body 17px (15 to 16 in dense rows) at 1.5; labels 13 to 14px; never below 13px. The mark uses 300 and 600 |
+| Titles, labels, body | **Outfit** 400, 500, 600 (300 in the mark only) | Titles 32 to 52px (`clamp`), weight 500, line height 1.04, tracking −0.025em, `text-wrap: balance`; then the scale below. Never below 14px |
 | Figures | **Barlow Condensed** 300 and 400, tabular | Every figure a person compares: XL 96 to 112px for a check's headline figure, L 56, M 30 to 34 in rows and fact tiles, S 22 to 24. Never bold. Units (%, ×) at about 35% of the size, raised |
-| Addresses, hashes | **IBM Plex Mono** 400, 500 | Mint, pool and wallet addresses, transaction hashes; 13 to 14px |
+| Addresses, hashes | **IBM Plex Mono** 400, 500 | Mint, pool and wallet addresses, transaction hashes: 14px, and 15px for what a visitor types |
+
+**The scale (Dec 13, after the typography guide's check, which found Outfit at 13 sizes).** Outfit is
+used at six sizes besides the page title, each a theme variant; a component picks a variant and never sets
+a size or weight of its own:
+
+| Size | Variants | Use |
+| --- | --- | --- |
+| 24px, 500 | `h2` | Section titles |
+| 20px, 500 or 600 | `h3`, `titleStrong` (600) | Card titles; a token's symbol in a row, a scorecard name, the forward test's result |
+| 17px | `body1`, `pillLarge` (600) | Running text; the pills on a check |
+| 16px | `subtitle` (500), `button` (600), `control` (400) | Small headings inside a card, buttons, nav items |
+| 15px | `body2`, `pill` (600) | Dense rows, notes, captions beside a figure; the pills in rows |
+| 14px | `label` | Field labels, chart labels (`chartType.label`), figure captions |
+
+IBM Plex Mono is `mono` (14px) and `field` (15px). Emphasis inside running text is `<strong>` at 600 in
+`--ink`, never a new size. Left outside the scale on purpose: the page title, the mark (its own sizes and
+weights 300 and 600), figures in Barlow Condensed with their raised units, and the figures drawn in a
+chart's SVG. `scripts/check-pages.ts` measures every text on every page and fails one in Outfit or Plex
+Mono at a size not listed here (outside `h1` and `svg`). Spacing uses the theme's steps of the 8px base
+(`theme.spacing`: 1 is 8px, 1.5 is 12px, 2 is 16px, 3 is 24px), never a hand-written pixel gap.
 
 All three are under the Open Font License, self-hosted from the `@fontsource` packages (WOFF2,
 `font-display: swap`) so the content security policy allows fonts from `'self'` only; the mockup loads
@@ -155,8 +175,11 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 - **Status note:** `--panel-strong`, radius 12, an info circle and `--ink` text, for anything the service
   says about itself (a cap, a pause, a time limit, an answer stored earlier or made under an older method).
   It carries no answer colour, so amber keeps meaning "mixed" and medium or low confidence.
-- **Buttons:** one filled `--button` per path (the Check that submits it); every other button is
-  outlined in `--guide` with `--ink` words.
+- **Buttons:** at most one filled `--button` in view, for the screen's main action (a Check that
+  submits, or "Check again" when a check failed in a way a second try can clear); every other button
+  is outlined in `--guide` with `--ink` words, from the theme's one outlined style. "Check another token"
+  is outlined: on a check, reading the finding is the main task. The page check fails a view with two
+  filled buttons.
 - **Mockup banner:** `--key` with `--night` text, on every mockup and sample screen.
 
 ## Charts
@@ -188,6 +211,15 @@ anywhere: the ripple is off and nothing replaced it.
 - **Current page** in the nav: `--panel-strong` fill and weight 600, so it differs from hover by more
   than its tint.
 - **Disabled:** MUI's faded look, only while a check runs, with the reason beside it.
+- **Working:** the wallet check's button keeps its fill, shows a spinner and reads "Checking…"; the
+  waiting panel scrolls into view, and when the answer (or the reason there is none) arrives, the page
+  moves to it and it takes the focus, so on a phone the result is never below the screen (added Dec 13,
+  after the usability guide's check, which found the panel at 975px on a 812px phone).
+- **Retry:** a check that failed in a way a second try can clear (CoinGecko unreachable, the site busy, a
+  failed request) shows "Check again", which asks again only for the answers that failed; a cap, a pause
+  or a token not found doesn't, because trying again can't help.
+- **Opens:** a disclosure ("Evidence and how this is computed") ends with a chevron that turns when it
+  opens.
 - **Tape rows:** the symbol is the link and the keyboard stop; a click anywhere else on the card opens the
   same check unless the visitor was selecting text, so a row's words and figures can be copied.
 
@@ -206,6 +238,17 @@ as pills with the current page on `--panel-strong` and `aria-current="page"`, an
 underneath. At 375px the nav wraps under the mark.
 
 ## Screen by screen
+
+What each screen is for, ranked (the usability guide's Rule 1, added Dec 13). The primary goal gets the
+strongest emphasis and the one filled button, if any; the secondary steps down; the tertiary sits in plain
+text or a closed panel.
+
+| Screen | Primary | Secondary | Tertiary |
+| --- | --- | --- | --- |
+| Today's tape | Read the day's finding (the title) and see which tokens it is about (the rows) | Check a token of one's own (the search, its filled Check) | Share, the forward test, past tapes, the disclaimer |
+| A token check | Read the finding (the title) | The two answer cards with their pills and charts; checking again or another token (outlined) | The fact tiles, the evidence panel, the method link |
+| The wallet check | Check a wallet, then read how much of it sits in each kind of token | Connect a wallet or use the sample (outlined) | What was counted and left out, the privacy note |
+| Method | Read how the answers are made, and the scorecard's total | Each validation token's card | The forward test, the links to the formulas, what CleanTape keeps |
 
 ### Today's tape (`/`, `/tape/:date`)
 

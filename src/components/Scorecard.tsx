@@ -17,7 +17,7 @@ function Answer({ question, a }: { question: string; a: ScoredAnswer }) {
       <Typography variant="label" component="p" sx={{ mb: 0.5 }}>
         {question}
       </Typography>
-      <Typography sx={{ mb: 1, fontSize: 15 }}>
+      <Typography variant="body2" sx={{ mb: 1 }}>
         Expected:{' '}
         <Box component="span" sx={{ color: colour.ink }}>
           {a.expected}
@@ -31,14 +31,16 @@ function Answer({ question, a }: { question: string; a: ScoredAnswer }) {
         ) : (
           <AnswerPill kind="none">{s.words}</AnswerPill>
         )}
-        <Typography component="span" sx={{ fontSize: 15 }}>
+        <Typography component="span" variant="body2">
           {s.confidence}
         </Typography>
       </Box>
       {verdict && (
-        <Typography sx={{ mt: 1, fontWeight: 600, fontSize: 15, color: colour.ink }}>
-          <span aria-hidden="true">{verdict.mark} </span>
-          {verdict.words}
+        <Typography variant="body2" sx={{ mt: 1 }}>
+          <strong>
+            <span aria-hidden="true">{verdict.mark} </span>
+            {verdict.words}
+          </strong>
         </Typography>
       )}
     </Box>
@@ -50,10 +52,10 @@ function Row({ r }: { r: ScorecardRow }) {
     <Box component="li" sx={{ listStyle: 'none', backgroundColor: colour.panel, borderRadius: `${radius.card}px`, p: { xs: 2.5, md: 3 } }}>
       <Box sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1.2fr 1fr 1fr' } }}>
         <Box sx={{ gridColumn: { sm: '1 / -1', md: 'auto' } }}>
-          <Typography variant="h3" sx={{ fontSize: 22, fontWeight: 600, color: colour.ink, mb: 0.5 }}>
+          <Typography variant="titleStrong" component="h3" sx={{ mb: 0.5 }}>
             {r.token}
           </Typography>
-          <Typography sx={{ fontSize: 15, mb: 1 }}>{r.tests}</Typography>
+          <Typography variant="body2" sx={{ mb: 1 }}>{r.tests}</Typography>
           <Typography variant="label" component="p">
             Recorded {dayWords(r.recorded)} ·{' '}
             <Link component={RouterLink} to={`/token/${r.mint}`}>
@@ -64,7 +66,7 @@ function Row({ r }: { r: ScorecardRow }) {
         <Answer question="Is the activity real?" a={r.activity} />
         <Answer question="Could the pools absorb the big holders?" a={r.exit} />
       </Box>
-      <Typography sx={{ mt: 2, fontSize: 15 }}>{r.why}</Typography>
+      <Typography variant="body2" sx={{ mt: 2 }}>{r.why}</Typography>
     </Box>
   );
 }

@@ -10,7 +10,18 @@ export type CheckState =
 
 const FAILED: CheckProblem = { error: 'failed', message: "Couldn't check this token. Try again in a moment." };
 
-export function useCheck(mint: string | null, answer: AnswerName): CheckState {
+/** Refusals a second try can clear (CoinGecko unreachable, the per-minute limit, a failed request); a cap,
+ * a pause or a token not found can't be cleared by trying again, so they offer no retry. */
+export const RETRYABLE = new Set(['failed', 'unreachable', 'per_minute']);
+
+export function canRetry(state: CheckState): boolean {
+  if (state.status === 'problem') return RETRYABLE.has(state.problem.error);
+  // A stored answer shown because CoinGecko couldn't be reached or the site was busy.
+  return state.status === 'ok' && !!state.view.notice && RETRYABLE.has(state.view.notice.code);
+}
+
+/** One answer; `attempt` asks again when it changes (the page's "Check again"). */
+export function useCheck(mint: string | null, answer: AnswerName, attempt = 0): CheckState {
   const [state, setState] = useState<CheckState>({ status: 'loading' });
 
   useEffect(() => {
@@ -37,7 +48,7 @@ export function useCheck(mint: string | null, answer: AnswerName): CheckState {
       }
     })();
     return () => controller.abort();
-  }, [mint, answer]);
+  }, [mint, answer, attempt]);
 
   return state;
 }

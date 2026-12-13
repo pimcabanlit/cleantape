@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import { useId, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { cleanSearch, isAddress } from '../../shared/validate';
-import { colour, font, radius } from '../theme/tokens';
+import { colour, radius } from '../theme/tokens';
 
 /** One mono input and a Check button (look-and-feel.md, Components: Search). */
 export function CheckForm({ label = 'A mint address' }: { label?: string }) {
@@ -49,9 +49,7 @@ export function CheckForm({ label = 'A mint address' }: { label?: string }) {
             minWidth: 0,
             height: 52,
             px: 2,
-            fontFamily: font.mono,
-            fontSize: 15,
-            color: colour.ink,
+            typography: 'field',
             backgroundColor: colour.input,
             border: `1px solid ${colour.outline}`,
             borderRadius: `${radius.control}px`,

@@ -1,7 +1,7 @@
 // The token check's charts (look-and-feel.md, Charts): units for the trade sample, area-true nested
 // circles for the exit, rings for turnover. Each is an SVG with role="img" and a text alternative, its
 // labels on the marks, and readable without colour.
-import { colour, font } from '../../theme/tokens';
+import { chartType, colour, font } from '../../theme/tokens';
 import type { Answer } from '../../theme/theme';
 import { count, usd } from '../../check/words';
 
@@ -46,7 +46,7 @@ export function NestedCircles({ holders, depth, answer, label }: { holders: numb
   const outerFill = room ? colour.night : colour.ink;
   const innerY = inner.r >= 40 ? base - inner.r + 4 : base - 2 * inner.r - 22;
   const text = { fontFamily: font.figure, textAnchor: 'middle' as const };
-  const small = { fontFamily: font.sans, textAnchor: 'middle' as const, fontSize: 12 };
+  const small = { fontFamily: font.sans, textAnchor: 'middle' as const, fontSize: chartType.label };
   return (
     <svg viewBox={`0 0 ${W} ${base}`} width="100%" style={{ maxWidth: W, display: 'block' }} role="img" aria-label={label}>
       <circle cx={W / 2} cy={base - outer.r} r={outer.r} fill={outer.fillColour} />

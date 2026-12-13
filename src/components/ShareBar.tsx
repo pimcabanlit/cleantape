@@ -3,9 +3,6 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { postText, xPostUrl } from '../../shared/share';
-import { colour } from '../theme/tokens';
-
-const outlined = { color: colour.ink, borderColor: colour.guide, '&:hover': { borderColor: colour.soft, backgroundColor: colour.panel } } as const;
 
 /**
  * Share a check or a tape: copy its share link (which unfurls with its card), or open X with the finding,
@@ -24,10 +21,10 @@ export function ShareBar({ path, finding, label }: { path: string; finding: stri
   };
   return (
     <Box component="section" aria-label={label} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}>
-      <Button variant="outlined" onClick={onCopy} sx={outlined}>
+      <Button variant="outlined" onClick={onCopy}>
         {copy === 'copied' ? 'Link copied' : 'Copy share link'}
       </Button>
-      <Button variant="outlined" href={xPostUrl(postText(finding), url)} target="_blank" rel="noopener noreferrer" sx={outlined}>
+      <Button variant="outlined" href={xPostUrl(postText(finding), url)} target="_blank" rel="noopener noreferrer">
         Post on X
       </Button>
       <Typography variant="label" role="status" sx={{ overflowWrap: 'anywhere' }}>

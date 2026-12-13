@@ -80,7 +80,7 @@ export function Bubbles({ rows }: { rows: TapeRow[] }) {
           );
         })}
       </Box>
-      <Typography component="figcaption" variant="body2" sx={{ fontSize: 13, color: colour.faint, textAlign: 'center', maxWidth: 380 }}>
+      <Typography component="figcaption" variant="label" sx={{ textAlign: 'center', maxWidth: 380 }}>
         Circle area is the trending pool's 24-hour volume. Colour is who is trading it; a dashed ring has no answer.
         {left > 0 ? ` ${left} with no 24-hour volume ${left === 1 ? 'is' : 'are'} not drawn.` : ''}
       </Typography>

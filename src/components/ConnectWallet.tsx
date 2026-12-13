@@ -16,11 +16,10 @@ import {
   useWallets,
 } from '@solana/kit-plugin-wallet/react';
 import { walletClient } from '../wallet/client';
-import { colour, font } from '../theme/tokens';
+import { colour } from '../theme/tokens';
 
 // One filled button per path (look-and-feel.md, Components: Buttons): connecting is a step toward the
-// wallet page's Check, so its buttons are outlined.
-const outlined = { color: colour.ink, borderColor: colour.guide, '&:hover': { borderColor: colour.ink, backgroundColor: colour.panel } } as const;
+// wallet page's Check, so its buttons are outlined (the theme's outlined look).
 
 function Picker({ onAddress }: { onAddress?: (address: string | null) => void }) {
   const wallets = useWallets(walletClient);
@@ -38,7 +37,7 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
         <Typography component="p" sx={{ m: 0 }}>
           Connected read-only:{' '}
-          <Box component="span" sx={{ fontFamily: font.mono, color: colour.ink, wordBreak: 'break-all' }}>
+          <Box component="span" sx={{ typography: 'mono', color: colour.ink, wordBreak: 'break-all' }}>
             {address}
           </Box>
         </Typography>
@@ -46,7 +45,6 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
           variant="outlined"
           onClick={() => disconnect.dispatch()}
           disabled={disconnect.isRunning}
-          sx={outlined}
         >
           Disconnect
         </Button>
@@ -71,7 +69,6 @@ function Picker({ onAddress }: { onAddress?: (address: string | null) => void })
             variant="outlined"
             onClick={() => connect.dispatch(wallet)}
             disabled={connect.isRunning}
-            sx={outlined}
           >
             Connect {wallet.name} (read-only)
           </Button>

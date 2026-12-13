@@ -20,7 +20,6 @@ type Props =
  * circle; an amber outline qualifies an answer; a dashed white outline means no data.
  */
 export function AnswerPill(props: Props) {
-  const fontSize = props.size === 'check' ? 17 : 15;
   const base = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -28,9 +27,7 @@ export function AnswerPill(props: Props) {
     minHeight: 30,
     px: 1.5,
     borderRadius: `${radius.pill}px`,
-    fontWeight: 600,
-    fontSize,
-    lineHeight: 1.2,
+    typography: props.size === 'check' ? 'pillLarge' : 'pill',
     whiteSpace: 'nowrap',
   } as const;
   if (props.kind === 'answer') {

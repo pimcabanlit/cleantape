@@ -12,7 +12,7 @@ import type { TapeRow } from '../../../shared/tape';
 import { shortAddress } from '../../../shared/validate';
 import { CONFIDENCE_WORDS, count, usd } from '../../check/words';
 import { rowLine, rowPill, rowTitle } from '../../tape/words';
-import { colour, font, radius } from '../../theme/tokens';
+import { colour, radius } from '../../theme/tokens';
 import { AnswerPill } from '../AnswerPill';
 
 const QUESTION = { activity: 'Who is trading it', exit: 'Could the big holders get out' } as const;
@@ -84,7 +84,8 @@ export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure
             p: { xs: 2, md: 2.5 },
             display: 'flex',
             flexWrap: 'wrap',
-            gap: '14px 28px',
+            rowGap: 1.75,
+            columnGap: 3,
             alignItems: 'flex-start',
             // The row opens its token: hover tints it and underlines the symbol, a press is stronger and
             // instant, and the ring shows for keyboard focus only (ui-guide interaction, Rules 2, 3 and 7).
@@ -100,9 +101,7 @@ export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure
               to={`/token/${row.mint}`}
               underline="none"
               sx={{
-                color: colour.ink,
-                fontWeight: 600,
-                fontSize: 20,
+                typography: 'titleStrong',
                 // A 44px target of its own for touch, without moving the row's text (negative margin).
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -117,7 +116,7 @@ export function TapeRows({ rows, figure, notReached }: { rows: TapeRow[]; figure
             >
               {rowTitle(row)}
             </Link>
-            <Typography component="span" sx={{ fontFamily: font.mono, fontSize: 13, color: colour.faint }}>
+            <Typography component="span" variant="mono">
               {shortAddress(row.mint)}
               {row.dex ? ` · ${row.dex}` : ''}
             </Typography>
