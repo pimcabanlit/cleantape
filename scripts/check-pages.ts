@@ -243,7 +243,7 @@ const SCENARIOS: Scenario[] = [
     // Each scorecard reason stays in its own column: it never runs on under the answers beside it (Dec 13).
     verify: async (page) =>
       page.evaluate(() => {
-        for (const li of Array.from(document.querySelectorAll<HTMLElement>('[aria-labelledby="scorecard"] li'))) {
+        for (const li of Array.from(document.querySelectorAll<HTMLElement>('[aria-labelledby="scorecard"] ul[aria-label^="Each token"] > li'))) {
           const why = li.lastElementChild as HTMLElement;
           const label = Array.from(li.querySelectorAll('p')).find((p) => p.textContent === 'Is the activity real?');
           const answer = label?.parentElement;
@@ -284,6 +284,28 @@ function usability(): string[] {
     for (const r of Array.from(range.getClientRects())) if (r.width > 0) right = Math.max(right, r.right);
     const used = (right - box.left) / box.width;
     if (right > box.left && used < 0.6) problems.push(`a ${Math.round(box.width)}px panel uses ${Math.round(used * 100)}% of its width: "${(el.textContent ?? '').trim().slice(0, 40)}"`);
+  }
+  // A section's title and opening paragraph that leave most of a wide row empty beside them (the
+  // scorecard's head, Dec 13): put the section's figures beside them, as SectionHead does.
+  for (const h of Array.from(document.querySelectorAll<HTMLElement>('main h2'))) {
+    const p = h.nextElementSibling;
+    const row = h.closest('section') ?? h.parentElement;
+    if (!p || p.tagName !== 'P' || !row) continue;
+    const box = row.getBoundingClientRect();
+    if (box.width < 700) continue;
+    const top = h.getBoundingClientRect().top;
+    const bottom = p.getBoundingClientRect().bottom;
+    let right = box.left;
+    for (const el of Array.from(row.querySelectorAll<HTMLElement>('*'))) {
+      if (el.contains(h)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.top < bottom && r.bottom > top) right = Math.max(right, r.right);
+    }
+    const range = document.createRange();
+    range.selectNodeContents(p);
+    for (const r of Array.from(range.getClientRects())) if (r.width > 0) right = Math.max(right, r.right);
+    const used = (right - box.left) / box.width;
+    if (used < 0.6) problems.push(`the head of "${(h.textContent ?? '').trim().slice(0, 40)}" uses ${Math.round(used * 100)}% of a ${Math.round(box.width)}px row`);
   }
   return [...new Set(problems)];
 }

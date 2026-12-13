@@ -28,6 +28,16 @@ export function scorecardTitle(rows?: ScorecardRow[]): string {
   return `${t.right} of ${t.scored} answers right`;
 }
 
+/** The totals as figures beside the title: right, missed and unclear, the misses never hidden. */
+export function scorecardFigures(rows?: ScorecardRow[]): { value: string; label: string }[] {
+  const t = scorecardTotals(rows);
+  return [
+    { value: String(t.right), label: 'answers right' },
+    { value: String(t.wrong), label: 'missed' },
+    { value: String(t.unclear), label: 'unclear' },
+  ];
+}
+
 /** The line under the title: the misses counted, never hidden. */
 export function scorecardLine(rows?: ScorecardRow[]): string {
   const t = scorecardTotals(rows);

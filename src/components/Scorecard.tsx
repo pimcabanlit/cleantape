@@ -4,7 +4,8 @@ import Typography from '@mui/material/Typography';
 import { Link as RouterLink } from 'react-router';
 import type { ScoredAnswer, ScorecardRow } from '../../shared/scorecard';
 import { SCORECARD } from '../../shared/scorecard';
-import { said, scorecardLine, scorecardTitle, VERDICT } from '../method/words';
+import { said, scorecardFigures, scorecardLine, scorecardTitle, VERDICT } from '../method/words';
+import { SectionHead } from './SectionHead';
 import { colour, radius } from '../theme/tokens';
 import { AnswerPill } from './AnswerPill';
 import { dayWords } from '../tape/words';
@@ -99,10 +100,7 @@ function Row({ r }: { r: ScorecardRow }) {
 export function Scorecard({ rows = SCORECARD }: { rows?: ScorecardRow[] }) {
   return (
     <Box component="section" aria-labelledby="scorecard" sx={{ mb: 6 }}>
-      <Typography variant="h2" id="scorecard" sx={{ mb: 1.5, scrollMarginTop: 24 }}>
-        The scorecard: {scorecardTitle(rows)}
-      </Typography>
-      <Typography sx={{ mb: 3 }}>{scorecardLine(rows)}</Typography>
+      <SectionHead id="scorecard" title={`The scorecard: ${scorecardTitle(rows)}`} intro={scorecardLine(rows)} figures={scorecardFigures(rows)} />
       <Box component="ul" aria-label="Each token, what was expected and what CleanTape said" sx={{ display: 'grid', gap: 2, p: 0, m: 0 }}>
         {rows.map((r) => (
           <Row key={r.n} r={r} />

@@ -44,6 +44,15 @@ export function forwardIntro(): string {
   return `Each day's tape is locked in the repository, with a proof anchored in Bitcoin, before anything can happen to its tokens. ${WINDOW_HOURS} hours later, each token is graded on its pool's price, by rules written before the first grade. The test counts the tapes of ${joined(COUNTED_DAYS.map(shortDay))}.`;
 }
 
+/** Where the test stands, as figures beside its title. */
+export function forwardFigures(r: ForwardFile): { value: string; label: string }[] {
+  return [
+    { value: `${r.daysGraded.length} of ${COUNTED_DAYS.length}`, label: 'days graded' },
+    { value: String(r.graded), label: 'tokens graded' },
+    { value: String(WINDOW_HOURS), label: 'hours from lock to grade' },
+  ];
+}
+
 /** The thin tokens against the rest, in plain words. Null before any grade. */
 export function forwardPlain(r: ForwardFile): string | null {
   const { thin, others } = r.secondary;
