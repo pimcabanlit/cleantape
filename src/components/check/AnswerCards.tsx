@@ -27,6 +27,7 @@ import { colour, motionMs } from '../../theme/tokens';
 import { dottedRule, type Answer } from '../../theme/theme';
 import { AnswerPill } from '../AnswerPill';
 import { Panel } from '../Panel';
+import { StatusNote } from '../StatusNote';
 import { NestedCircles, Rings, ringsCaption, UnitsChart } from './Charts';
 
 const QUESTIONS = { activity: 'Who is trading it', exit: 'Could the big holders get out' } as const;
@@ -138,11 +139,11 @@ function Card({ view, children, onEvidence, evidenceWords }: { view: CheckView; 
           </Box>
         </Box>
         {(view.notice || !view.current) && (
-          <Typography variant="body2" role="note" sx={{ mb: 2, color: colour.mixed }}>
+          <StatusNote role="note" sx={{ mb: 2 }}>
             Checked on {checkedAt(view.madeAt)}.{' '}
             {view.notice?.message}
             {!view.current && ` Made under an older version of the method (${view.methodologyVersion}).`}
-          </Typography>
+          </StatusNote>
         )}
         {children}
         <Gaps view={view} />

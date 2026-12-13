@@ -13,6 +13,7 @@ import { isAddress, shortAddress } from '../../shared/validate';
 import { SAMPLE_WALLET, SAMPLE_WALLET_NOTE, type WalletView } from '../../shared/wallet';
 import { pct, usd } from '../check/words';
 import { Panel } from '../components/Panel';
+import { StatusNote } from '../components/StatusNote';
 import { TapeRows } from '../components/tape/TapeRows';
 import { page } from '../theme/theme';
 import { colour, font, radius } from '../theme/tokens';
@@ -82,25 +83,17 @@ function Result({ view, onAgain }: { view: WalletView; onAgain: () => void }) {
           The circles fill to each share by area. {coverageLine(view)}
         </Typography>
         {view.notice && (
-          <Box
-            role="status"
-            sx={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 1.5,
-              alignItems: 'center',
-              border: `2px solid ${colour.mixed}`,
-              borderRadius: `${radius.control}px`,
-              p: 1.5,
-            }}
+          <StatusNote
+            action={
+              view.notice.code === 'time' || view.notice.code === 'unreachable' ? (
+                <Button variant="contained" onClick={onAgain}>
+                  Check again
+                </Button>
+              ) : undefined
+            }
           >
-            <Typography sx={{ color: colour.mixed, m: 0, flex: '1 1 280px' }}>{view.notice.message}</Typography>
-            {(view.notice.code === 'time' || view.notice.code === 'unreachable') && (
-              <Button variant="contained" onClick={onAgain}>
-                Check again
-              </Button>
-            )}
-          </Box>
+            {view.notice.message}
+          </StatusNote>
         )}
       </Panel>
       {rows.length > 0 && (
@@ -191,10 +184,12 @@ export function WalletPage() {
             p: 2,
             borderRadius: 2,
             color: colour.ink,
-            backgroundColor: 'rgba(97,254,195,.18)',
+            backgroundColor: colour.panelStrong,
           }}
         >
-          <LockIcon />
+          <Box component="span" sx={{ display: 'flex', color: colour.link }}>
+            <LockIcon />
+          </Box>
           <Typography component="p" sx={{ color: 'inherit', m: 0 }}>
             Read-only: CleanTape reads the public address. Nothing to sign, no private key, no seed phrase.
           </Typography>
@@ -231,8 +226,8 @@ export function WalletPage() {
                 fontFamily: font.mono,
                 fontSize: 15,
                 color: colour.ink,
-                backgroundColor: 'rgba(15,12,41,.55)',
-                border: `1px solid ${colour.guide}`,
+                backgroundColor: colour.input,
+                border: `1px solid ${colour.outline}`,
                 borderRadius: `${radius.control}px`,
                 '&::placeholder': { color: colour.faint, opacity: 1 },
               }}

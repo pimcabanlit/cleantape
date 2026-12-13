@@ -49,7 +49,8 @@ What the references share, and what CleanTape takes from each:
    answer: colour belongs to the answers.
 3. **Three answer colours, one meaning each.** Coral for "mostly a few wallets" and "thin", amber for
    "mixed", "tight" and medium or low confidence, mint for "spread across many traders" and "deep". Never
-   decoration, never on links or buttons. Colour is never the only sign: every pill carries its words,
+   decoration, never on links or buttons, never on notices about the service itself (a cap, a time limit,
+   a stored answer, CoinGecko unreachable): those are status notes in white on `--panel-strong`. Colour is never the only sign: every pill carries its words,
    and a coral pill a warning icon.
 4. **The finding is the title.** A check's or a tape's heading says what the data shows, in plain words,
    with the key phrase in its answer's colour ("QAURA: 5 wallets made about half the trades").
@@ -81,8 +82,10 @@ components use the theme's semantic names, never raw hex.
 | `--dusk` | `#1E1A45` | The field's middle | Its middle stop |
 | `--dawn` | `#302B63` | The field's end | Its last stop |
 | `--panel` | `rgba(255,255,255,.06)` (about `#221E4F`) | Cards, rows, tiles; no borders, no shadows | The cards' faint chart panels |
-| `--panel-strong` | `rgba(255,255,255,.12)` | The current nav item, hover | |
-| `--guide` | `rgba(255,255,255,.3)` | Dotted rules and chart guides; never text | The cards' dotted guides |
+| `--panel-strong` | `rgba(255,255,255,.12)` | The current nav item, hover, a status note (with `--ink` text) | |
+| `--guide` | `rgba(255,255,255,.3)` | Dotted rules, chart guides, a chart's unfilled marks, and the edges of outlined buttons whose words already pass; never text, never a field's only edge | The cards' dotted guides |
+| `--outline` | `#9894D0` | The edge of a text field, which needs 3:1 (at least 3.8:1 here; added Dec 13 after the colour guide's check) | White at about 55%, tinted |
+| `--input` | `rgba(15,12,41,.55)` | A text field's fill | `--night` at 55% |
 | `--ink` | `#FFFFFF` | Titles, figures | |
 | `--soft` | `#CBC8EC` | Body text | White at about 80%, tinted to the field |
 | `--faint` | `#AEAADD` | Labels, meta | White at about 60%, tinted (lightened from `#A29DD6` on Dec 10 for AA on cards) |
@@ -100,6 +103,10 @@ is 4.9:1 (it was 4.2:1 at `#A29DD6`, which `scripts/check-pages.ts` caught). On 
 The pills: `--night` text on `--few` 6.9:1, on `--mixed` 11.7:1, on `--spread` 14.9:1. White on
 `--button` 5.9:1. The answer colours also differ in lightness (relative luminance about 0.30, 0.62 and
 0.79), so they stay apart without hue.
+Edges (Dec 13, WCAG 1.4.11): `--outline` is at least 3.8:1 against the field, a panel and the input's own
+fill at every corner; `--guide` is 2.2 to 2.7:1, so it is never a text field's only edge.
+`--few` on a `--panel` at `--dawn` is 3.9:1, so coral text is used only large (titles, figures), where 3:1
+applies.
 
 ## Type
 
@@ -137,7 +144,12 @@ them from Google Fonts. Sentence case everywhere; no tracked capitals.
 - **Fact tile:** a label, the value (or an outline pill), and one line of context.
 - **Tape row:** the symbol and the short mint with its DEX, two answer columns (label, pill, one line)
   and the figure with its label. A flex row that wraps, so at 375px it is a card with no table.
-- **Search:** one mono input and a Check button.
+- **Search:** one mono input (`--input` fill, 1px `--outline` edge) and a Check button.
+- **Status note:** `--panel-strong`, radius 12, an info circle and `--ink` text, for anything the service
+  says about itself (a cap, a pause, a time limit, an answer stored earlier or made under an older method).
+  It carries no answer colour, so amber keeps meaning "mixed" and medium or low confidence.
+- **Buttons:** one filled `--button` per path (the Check that submits it); every other button is
+  outlined in `--guide` with `--ink` words.
 - **Mockup banner:** `--key` with `--night` text, on every mockup and sample screen.
 
 ## Charts

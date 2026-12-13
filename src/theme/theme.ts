@@ -10,7 +10,7 @@ declare module '@mui/material/styles' {
     few: Palette['primary'];
     mixed: Palette['primary'];
     spread: Palette['primary'];
-    night: { night: string; dusk: string; dawn: string; panel: string; panelStrong: string; guide: string; key: string; link: string };
+    night: { night: string; dusk: string; dawn: string; panel: string; panelStrong: string; guide: string; outline: string; input: string; key: string; link: string };
   }
   interface PaletteOptions {
     few?: PaletteOptions['primary'];
@@ -77,9 +77,18 @@ export const theme = createTheme({
       panel: colour.panel,
       panelStrong: colour.panelStrong,
       guide: colour.guide,
+      outline: colour.outline,
+      input: colour.input,
       key: colour.key,
       link: colour.link,
     },
+    // CleanTape shows no status by colour alone and has no red: notices about the service are neutral
+    // status notes (look-and-feel.md, Components). These keep MUI's stock red, orange, blue and green out
+    // if a component ever asks for them, and never borrow an answer colour.
+    error: { main: colour.ink, contrastText: colour.night },
+    warning: { main: colour.ink, contrastText: colour.night },
+    info: { main: colour.ink, contrastText: colour.night },
+    success: { main: colour.ink, contrastText: colour.night },
     text: { primary: colour.ink, secondary: colour.soft, disabled: colour.faint },
     background: { default: colour.night, paper: colour.panel },
     divider: colour.guide,

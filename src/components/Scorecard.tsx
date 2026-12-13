@@ -36,7 +36,7 @@ function Answer({ question, a }: { question: string; a: ScoredAnswer }) {
         </Typography>
       </Box>
       {verdict && (
-        <Typography sx={{ mt: 1, fontWeight: 600, fontSize: 15, color: a.score === 'right' ? colour.ink : colour.mixed }}>
+        <Typography sx={{ mt: 1, fontWeight: 600, fontSize: 15, color: colour.ink }}>
           <span aria-hidden="true">{verdict.mark} </span>
           {verdict.words}
         </Typography>

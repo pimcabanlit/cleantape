@@ -10,8 +10,9 @@
 // installed on the machine and says so if there is none.
 //
 // Each page in each state must have exactly one h1, no sideways scroll and no console error. Every text
-// on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), measured
-// against the lightest colour of the page's gradient (--dawn), which is the worst case for light text.
+// on it must reach WCAG AA contrast against what is behind it (4.5:1, or 3:1 for large text), and every
+// text field's edge 3:1 against what is around it (WCAG 1.4.11), measured against the lightest colour of
+// the page's gradient (--dawn), which is the worst case for light text.
 // Tab must land on a control with a visible focus ring, and with reduced motion on, nothing may be moving
 // once the page has settled. Text inside the tape's bubbles (SVG) is left to the look's own check.
 import { spawn } from 'node:child_process';
@@ -178,6 +179,28 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     return (x! + 0.05) / (y! + 0.05);
   };
 
+  // The colour behind an element: its translucent layers from the element outwards over the first opaque
+  // one (or the worst background), or null when a picture or gradient of its own is in the way.
+  const behindOf = (el: Element): number[] | null => {
+    const layers: number[][] = [];
+    let base = hex(worstBackground);
+    for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
+      const s = getComputedStyle(at);
+      if (at !== document.body && s.backgroundImage !== 'none') return null;
+      const bg = parse(s.backgroundColor);
+      if (at === document.body) break;
+      if (bg && bg[3]! > 0) {
+        layers.push(bg);
+        if (bg[3] === 1) {
+          base = bg;
+          layers.pop();
+          break;
+        }
+      }
+    }
+    return layers.reverse().reduce((below, top) => over(top, below), base);
+  };
+
   const failures: string[] = [];
   let checked = 0;
   let skipped = 0;
@@ -193,33 +216,12 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     // Hidden from assistive technology, or a disabled control (WCAG 1.4.3 exempts inactive controls).
     if (el.closest('[aria-hidden="true"], [disabled], [aria-disabled="true"]')) continue;
 
-    // The layers behind the text, from the element outwards, until one is opaque or a picture.
-    const layers: number[][] = [];
-    let base = hex(worstBackground);
-    let unknown = false;
-    for (let at: Element | null = el; at && at !== document.documentElement; at = at.parentElement) {
-      const s = getComputedStyle(at);
-      if (at !== document.body && s.backgroundImage !== 'none') {
-        unknown = true;
-        break;
-      }
-      const bg = parse(s.backgroundColor);
-      if (at === document.body) break;
-      if (bg && bg[3]! > 0) {
-        layers.push(bg);
-        if (bg[3] === 1) {
-          base = bg;
-          layers.pop();
-          break;
-        }
-      }
-    }
-    if (unknown) {
+    const behind = behindOf(el);
+    if (!behind) {
       skipped++;
       continue;
     }
     checked++;
-    const behind = layers.reverse().reduce((below, top) => over(top, below), base);
     const fg = parse(style.color);
     if (!fg) continue;
     const ink = over(fg, behind);
@@ -229,6 +231,22 @@ function contrastFailures(worstBackground: string): { failures: string[]; checke
     const need = large ? 3 : 4.5;
     const got = ratio(ink, behind);
     if (got < need) failures.push(`${got.toFixed(2)}:1 < ${need}:1 "${node.textContent.trim().slice(0, 40)}" (${style.color}, ${size}px)`);
+  }
+
+  // A text field's edge is all that shows where it is, so it needs 3:1 against what is around it
+  // (WCAG 1.4.11; the colour guide's strong outline). Its fill counts instead when it has no border.
+  for (const field of Array.from(document.querySelectorAll<HTMLElement>('input:not([type="hidden"]), textarea'))) {
+    const box = field.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0 || field.closest('[aria-hidden="true"], [disabled]')) continue;
+    const around = field.parentElement ? behindOf(field.parentElement) : null;
+    if (!around) continue;
+    const s = getComputedStyle(field);
+    const fill = over(parse(s.backgroundColor) ?? [0, 0, 0, 0], around);
+    const border = parse(s.borderTopColor);
+    const edge = s.borderTopStyle !== 'none' && parseFloat(s.borderTopWidth) > 0 && border ? over(border, fill) : fill;
+    checked++;
+    const got = ratio(edge, around);
+    if (got < 3) failures.push(`${got.toFixed(2)}:1 < 3:1 the edge of the field "${field.getAttribute('placeholder') ?? field.id}" (${s.borderTopColor})`);
   }
   return { failures, checked, skipped };
 }
