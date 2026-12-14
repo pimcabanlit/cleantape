@@ -65,13 +65,13 @@ is submitted ([build-plan.md](build-plan.md)).
 | --- | --- | --- |
 | Link to the live app | Implemented | https://cleantape.vercel.app, public, no sign-in |
 | Public GitHub repo | Implemented | `pimcabanlit/cleantape`, public; the full-history gitleaks scan is clean (Dec 11) |
-| Demo video, at most 3 minutes, viewable by anyone with the link | Not started | Pim records and narrates; Claude writes the script, shot list and captions from the Judge's walkthrough ([build-plan.md](build-plan.md)) |
+| Demo video, at most 3 minutes, viewable by anyone with the link | Implemented | https://youtu.be/aEaOzP3TRuQ (2:58, unlisted on YouTube), linked at the top of the README and in its "For judges" table |
 | README: setup steps and `.env.example` with no real keys | Implemented | `env.example` with empty values; the README's "Run it yourself" |
 | README: "How Coingecko API is used" | Implemented | Each endpoint, what it feeds, its cache time |
 | README: "How Solana is used" | Implemented | Onchain data for Solana tokens and pools; CoinGecko's Solana wallet data; the read-only wallet connect |
 | README: two to four screenshots or GIFs | Implemented | Today's tape, a token check, the wallet check, a share card |
 | Anything else (docs) in the repo | Implemented | `docs/`, including the method, the validation results and the forward test; the README's "For judges" table maps each criterion to its evidence |
-| Submitted on the listing before the deadline | Not started | Build plan, Phase 7, task 4 |
+| Submitted on the listing before the deadline | Implemented | Submitted Mon Dec 14, 10:28 AM Manila (02:28 UTC), on the Analytics, Data & Media listing only |
 
 ## Judging
 
@@ -84,7 +84,7 @@ can win one prize.
 | CoinGecko data at work | The data drives the product, and it's used well | Implemented | Eleven onchain endpoints, each answering part of a question; matching windows from one response; trades by time range with their evidence; a cache per endpoint so the free key lasts |
 | Execution | It works end to end, and a judge can run it from the README | Implemented | Fixtures-first tests, a preview deploy per PR, every page checked in each state, a README a fresh clone runs from (checked Dec 11); a fresh-visitor test on Dec 15 |
 | Solana integration | Meaningful use of Solana: onchain data, wallets, payments, programs, Actions or Blinks | Implemented | Solana pools, trades and holders throughout, with Solscan links as evidence; a wallet check by address (CoinGecko's Solana wallet data) or read-only connect |
-| Design and demo | Clear UX and a clear 3-minute story | In progress | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video; the video is still to record (Dec 15) |
+| Design and demo | Clear UX and a clear 3-minute story | Implemented | Two plain answers first, the detail after; a look chosen from three directions on Dec 8, Night chart (`look-and-feel.md`); the walkthrough scripted before the video; the 3-minute video (https://youtu.be/aEaOzP3TRuQ) |
 | Track lens: original and accurate, and would people share it? | — | Implemented | Original: the trading behind the volume and the holders against the depth, with market buyers apart. Accurate: published thresholds checked on a validation set with deep controls that must not be flagged (14 of 17 right), and a forward test with each day's lock timestamped in Bitcoin, interim on the site from Dec 13 and final on Dec 14. Shareable: a daily tape and a card per check |
 
 ## Prizes

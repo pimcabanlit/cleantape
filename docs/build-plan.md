@@ -589,9 +589,9 @@ the same path the home page leads a visitor through, on real data with its date 
 From [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA) and the
 [listing](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data).
 
-- [ ] Submitted on the Analytics, Data & Media listing, and only there (one project, one track)
-- [ ] Link to the live app, public and working without sign-in
-- [ ] Public GitHub repo, full-history gitleaks scan clean
+- [x] Submitted on the Analytics, Data & Media listing, and only there (one project, one track)
+- [x] Link to the live app, public and working without sign-in
+- [x] Public GitHub repo, full-history gitleaks scan clean
 - [x] Demo video of at most 3 minutes (YouTube, Loom or X), viewable by anyone with the link
 - [x] The video's link in the README: under the live link at the top, and in the "For judges" table's
       Design and demo row
@@ -599,13 +599,13 @@ From [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA) and th
       used", two to four screenshots or GIFs
 - [x] README says it was built during the hackathon (from Dec 1) and not on a Builder Kit recipe, with
       commit history to show it
-- [ ] "Data by Coingecko API" wherever Coingecko data is shown (pages, share cards, embeds), following
+- [x] "Data by Coingecko API" wherever Coingecko data is shown (pages, share cards, embeds), following
       the attribution guide
-- [ ] Scores and labels marked as CleanTape's own, with "not financial advice"
-- [ ] Coingecko data at the core, and Solana used: onchain data and the wallet check
-- [ ] No leaked key and no fabricated results; demo or sample states say so
-- [ ] A privacy note: what is stored (wallet addresses, for how long) and that nothing is sold or shared
-- [ ] Caps and caches set to keep the site up through Dec 31, and readable after the key ends
+- [x] Scores and labels marked as CleanTape's own, with "not financial advice"
+- [x] Coingecko data at the core, and Solana used: onchain data and the wallet check
+- [x] No leaked key and no fabricated results; demo or sample states say so
+- [x] A privacy note: what is stored (wallet addresses, for how long) and that nothing is sold or shared
+- [x] Caps and caches set to keep the site up through Dec 31, and readable after the key ends
 
 ## Spike log
 
