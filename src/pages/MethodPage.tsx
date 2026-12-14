@@ -59,6 +59,10 @@ export function MethodPage() {
         <Typography component="li">No account, and no email.</Typography>
         <Typography component="li">A random visitor ID in a cookie counts today's checks, and is kept for a day.</Typography>
         <Typography component="li">
+          Page views are counted with Vercel Web Analytics, which sets no cookie and keeps no IP address. It records the page, the site you came
+          from, your country, and your browser and device type.
+        </Typography>
+        <Typography component="li">
           A wallet address you check is used to read its holdings from CoinGecko, kept only under a one-way hash for 10 minutes, then deleted. It is
           not logged or shared.
         </Typography>

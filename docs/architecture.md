@@ -219,6 +219,10 @@ The note (in the footer and on the wallet check) says, in plain words:
 
 - CleanTape keeps no account and asks for no email.
 - A random visitor ID in a cookie counts today's checks for the caps; it is kept for a day.
+- Page views are counted with Vercel Web Analytics (`@vercel/analytics`, from Dec 14), which sets no
+  cookie and keeps no IP address: it records the page, the referrer, the country, and the browser and
+  device type. `src/analytics.ts` sends the page's path with any `utm_` tag only, dropping every other
+  query parameter and the hash, so nothing typed into the address bar rides along.
 - A wallet address you check is used to read its holdings from CoinGecko, kept only in the cache, under
   a one-way hash, for `CACHE_WALLET_MINUTES`, then deleted. It is not logged or shared, and the results
   are not stored with it.

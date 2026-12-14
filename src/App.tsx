@@ -1,6 +1,8 @@
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
+import { Analytics } from '@vercel/analytics/react';
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
+import { pathOnly } from './analytics';
 import { Layout } from './components/Layout';
 import { MethodPage } from './pages/MethodPage';
 import { ErrorPage } from './pages/ErrorPage';
@@ -38,6 +40,8 @@ export function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <RouterProvider router={router} />
+      {/* Page views for Vercel Web Analytics: no cookie, no IP address kept (the Method page's privacy note). */}
+      <Analytics beforeSend={pathOnly} />
     </ThemeProvider>
   );
 }
