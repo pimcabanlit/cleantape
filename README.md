@@ -153,6 +153,9 @@ once per graded token, through CoinGecko's MCP connector rather than the app ([d
 
 - CleanTape has no accounts and asks for no email.
 - A random visitor ID in a cookie counts the day's checks for the caps, and is kept for a day.
+- Page views are counted with Vercel Web Analytics, which sets no cookie and keeps no IP address. It
+  records the page (with any `utm_` tag, nothing else from the link), the referrer, the country, and the
+  browser and device type.
 - A checked wallet address is sent to CoinGecko to read its holdings. It is kept only in the cache, under
   a one-way hash, for 10 minutes. It is never logged, and the results are not stored with it. The page
   sends the address in a POST body, never in a link.
