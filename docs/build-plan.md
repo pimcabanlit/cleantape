@@ -592,8 +592,8 @@ From [hackathon_facts](https://claude.ai/artifact/PJjCm7Q1kfZhxMDxejrBCA) and th
 - [ ] Submitted on the Analytics, Data & Media listing, and only there (one project, one track)
 - [ ] Link to the live app, public and working without sign-in
 - [ ] Public GitHub repo, full-history gitleaks scan clean
-- [ ] Demo video of at most 3 minutes (YouTube, Loom or X), viewable by anyone with the link
-- [ ] The video's link in the README: under the live link at the top, and in the "For judges" table's
+- [x] Demo video of at most 3 minutes (YouTube, Loom or X), viewable by anyone with the link
+- [x] The video's link in the README: under the live link at the top, and in the "For judges" table's
       Design and demo row
 - [x] README: setup steps and `env.example` (no real keys), "How Coingecko API is used", "How Solana is
       used", two to four screenshots or GIFs
