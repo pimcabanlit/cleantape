@@ -31,12 +31,13 @@ export function isInterim(r: ForwardFile): boolean {
 /** The section's title: the finding, or that there is none yet. */
 export function forwardTitle(r: ForwardFile): string {
   if (r.graded === 0) return 'The forward test: waiting for its first grade';
+  const interim = isInterim(r);
   const finding = r.primary.supported
     ? 'higher exit ratios went with bigger falls'
     : r.primary.n < 3
-      ? 'too few tokens graded to say yet'
-      : 'no clear link yet between the exit ratio and the fall';
-  return `The forward test${isInterim(r) ? ' so far' : ''}: ${finding}`;
+      ? `too few tokens graded to say${interim ? ' yet' : ''}`
+      : `no clear link${interim ? ' yet' : ''} between the exit ratio and the fall`;
+  return `The forward test${interim ? ' so far' : ''}: ${finding}`;
 }
 
 /** What the test is, in one paragraph. */
