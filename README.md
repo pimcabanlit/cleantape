@@ -92,9 +92,9 @@ and never an accusation about a token or a wallet.
   scored on recordings of CoinGecko's data. There were two misses and one unclear answer, and the
   Method page shows them first-class, with why
   ([docs/validation.md](docs/validation.md)).
-- **The forward test, running now.** Each day's production tape is copied into
-  [`forward-test/`](forward-test) before anyone can know what happens next. The tapes of Dec 9, 10 and
-  11 are graded 72 hours later against each token's price, by rules written down before the first grade
+- **The forward test, finished.** Each day's production tape was copied into
+  [`forward-test/`](forward-test) before anyone could know what happened next. The tapes of Dec 9, 10 and
+  11 were graded 72 hours later against each token's price, by rules written down before the first grade
   ([docs/forward-test.md](docs/forward-test.md)). The main question: does a higher exit ratio go with a
   bigger fall? The result is on the Method page whatever it shows. **The final result, Dec 9, 10 and 11
   (59 tokens graded): no clear link.** Spearman's correlation is +0.02 across the 56 with an exit ratio
