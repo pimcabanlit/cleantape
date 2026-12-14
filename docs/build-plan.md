@@ -473,6 +473,13 @@ The rules for every phase:
    `forward-test/ohlcv/2026-12-10/`. The interim result over Dec 9 and 10 (39 tokens): correlation +0.02
    (p 0.54, no support so far); 4 of 29 thin tokens fell by more than half against 2 of 10 others. Dec 11's
    grade on Dec 14 makes it final.
+   Status (Dec 14): **Dec 11 is graded, and the result is final.** Its 20 pools are recorded in
+   `forward-test/ohlcv/2026-12-11/`; no call failed and no pool stopped trading. Over the three days, 59 tokens
+   were graded and 56 had an exit ratio: correlation +0.02 (p 0.57), so the test found no support for a
+   higher exit ratio going with a bigger fall; 4 of 41 thin tokens fell by more than half against 2 of 14
+   others (Fisher p 0.83). Described only: the three tokens left out for having no exit ratio (QEPE, bob,
+   SHRINCS) and DEADFRESH, whose ratio came with no label, all fell by more than 60%. The section's title
+   drops "yet" now that the result is final.
 
 **Feature freeze: end of Sat Dec 12** (moved from Dec 14 on Dec 11). After this, only bug fixes and
 submission material.

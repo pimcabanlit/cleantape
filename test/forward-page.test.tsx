@@ -89,6 +89,7 @@ describe('the forward test words', () => {
 
   it('gives an interim result in plain words, with what is still to come', () => {
     expect(forwardTitle(interim)).toBe('The forward test so far: no clear link yet between the exit ratio and the fall');
+    expect(forwardTitle({ ...interim, daysWaiting: [] })).toBe('The forward test: no clear link between the exit ratio and the fall');
     expect(forwardPlain(interim)).toBe(
       '9 of the 27 tokens called thin (33%) fell by more than half within 72 hours, against 2 of the 10 called tight or deep (20%).',
     );
