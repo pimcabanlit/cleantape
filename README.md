@@ -17,27 +17,6 @@ track. Built from scratch during the hackathon (from Dec 1, 2026), not from the 
 
 *Today's tape, drawn from the Dec 8 recordings the tests use. The live page shows today's.*
 
-## For judges
-
-Each judging criterion, what CleanTape does for it, and where to check it on the live site or in this
-repo.
-
-| Criterion | What CleanTape does | Where to check |
-| --- | --- | --- |
-| **Usefulness** | Answers the two questions anyone looking at a trending Solana token has: is its trading real, and could the big holders get out? Today's tape answers them for the day's trending tokens every morning, so it is worth opening daily. The wallet check answers them for the tokens a wallet holds | [Today's tape](https://cleantape.vercel.app), and the [wallet check](https://cleantape.vercel.app/wallet) with its sample wallet |
-| **CoinGecko data at work** | Every answer is computed from 11 CoinGecko onchain endpoints. A trade sample is compared with the pool's own 24-hour counts over a matching window, the top holders are valued against every pool's depth, and pulled liquidity is read from liquidity events. One server module holds the key, a cache per endpoint and the caps. Empty Beta data lowers the confidence instead of failing the check | [How the CoinGecko API is used](#how-the-coingecko-api-is-used), [`server/coingecko.ts`](server/coingecko.ts) |
-| **Execution** | Works end to end on the live site, with no sign-in. Over 400 tests run on recorded CoinGecko responses with no key and no network, and every page is checked in Chromium at phone and laptop sizes for contrast, keyboard focus and reduced motion. CI scans every commit for secrets, and a scan of the whole history is clean. A fresh clone runs from this README | [Run it yourself](#run-it-yourself), [the CI runs](https://github.com/pimcabanlit/cleantape/actions) |
-| **Solana integration** | Every answer is about a Solana token: its pools on Solana DEXes, its trades and its holders' accounts, each linked to Solscan. The wallet check reads any Solana address through CoinGecko's Solana wallet data, or connects a Wallet Standard wallet read-only with `@solana/kit` | [How Solana is used](#how-solana-is-used), [JUP's check](https://cleantape.vercel.app/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN) |
-| **Design and demo** | The tape's and each check's title is its finding, in a plain sentence. The two answers come first and the detail after. The look was chosen from three directions, and every page is checked for WCAG AA contrast | [The 3-minute demo video](https://youtu.be/aEaOzP3TRuQ), the screenshots in this README, [docs/look-and-feel.md](docs/look-and-feel.md) |
-| **Original** (track lens) | Reads the trading behind the volume and the holders against the pools' depth, together. Market makers, arbitrage bots and split orders are set aside and named, so normal Jupiter routing isn't flagged. Wallets that never bought on the market are shown apart and never called insiders | [The two answers](#the-two-answers), [docs/methodology.md](docs/methodology.md) |
-| **Accurate** (track lens) | A validation set whose expected answers were written on Dec 6, before any scoring: 14 of 17 answers right, with the misses shown and explained. No deep control (JUP, BONK, SOL/USDC) is flagged. A forward test locks each day's tape before its outcome, with an OpenTimestamps proof anchored in Bitcoin, and grades it 72 hours later; the result is published whatever it shows. The final result over Dec 9, 10 and 11 (56 tokens with an exit ratio) finds no clear link between the exit ratio and the fall. Where data is missing, the answer says so instead of guessing | [The Method page](https://cleantape.vercel.app/method), [docs/validation.md](docs/validation.md), [docs/forward-test.md](docs/forward-test.md) |
-| **Shareable** (track lens) | Every check and every tape has a link that unfurls as a 1200 × 630 card. The X post is filled in with the finding, the attribution and "not financial advice", and is posted only by you | The share bar on any token page or tape |
-
-The listing's rules: CleanTape was built from scratch from Dec 1 (the commit history shows it), not from
-a Builder Kit recipe ([How CleanTape differs](#how-cleantape-differs)). No key is in the repository, and
-CI runs gitleaks on every commit. Every number shown comes from code over CoinGecko data, and the
-sample wallet is labelled as one.
-
 ## Try it
 
 | Page | What it does | Try |
@@ -84,29 +63,26 @@ and never an accusation about a token or a wallet.
 
 *JUP's check, recorded live on Dec 9.*
 
-## How accurate is it
+## For judges
 
-- **The validation set: 14 of 17 answers right.** Twelve Solana tokens with known stories: drained
-  pools, micro-trades, look-alike mints, bots, and deep markets that must not raise an alarm. What
-  CleanTape should say about each was written on Dec 6, before it computed anything. Each token was then
-  scored on recordings of CoinGecko's data. There were two misses and one unclear answer, and the
-  Method page shows them first-class, with why
-  ([docs/validation.md](docs/validation.md)).
-- **The forward test, finished.** Each day's production tape was copied into
-  [`forward-test/`](forward-test) before anyone could know what happened next. The tapes of Dec 9, 10 and
-  11 were graded 72 hours later against each token's price, by rules written down before the first grade
-  ([docs/forward-test.md](docs/forward-test.md)). The main question: does a higher exit ratio go with a
-  bigger fall? The result is on the Method page whatever it shows. **The final result, Dec 9, 10 and 11
-  (59 tokens graded): no clear link.** Spearman's correlation is +0.02 across the 56 with an exit ratio
-  (one-sided p 0.57, where support needed a negative correlation under 0.05), and 4 of the 41 tokens
-  called thin fell by more than half within 72 hours, against 2 of the 14 called tight or deep. A thin exit
-  is a risk, not a forecast. Each lock also has an
-  [OpenTimestamps](https://opentimestamps.org) proof anchored in Bitcoin, so anyone can check it existed
-  before its outcome without trusting this repository.
-- **Every formula and threshold** is in [docs/methodology.md](docs/methodology.md), with its known false
-  positives.
+Each judging criterion, what CleanTape does for it, and where to check it on the live site or in this
+repo.
 
-![The Method page's scorecard, misses included](docs/screenshots/method-scorecard.jpg)
+| Criterion | What CleanTape does | Where to check |
+| --- | --- | --- |
+| **Usefulness** | Answers the two questions anyone looking at a trending Solana token has: is its trading real, and could the big holders get out? Today's tape answers them for the day's trending tokens every morning, so it is worth opening daily. The wallet check answers them for the tokens a wallet holds | [Today's tape](https://cleantape.vercel.app), and the [wallet check](https://cleantape.vercel.app/wallet) with its sample wallet |
+| **CoinGecko data at work** | Every answer is computed from 11 CoinGecko onchain endpoints. A trade sample is compared with the pool's own 24-hour counts over a matching window, the top holders are valued against every pool's depth, and pulled liquidity is read from liquidity events. One server module holds the key, a cache per endpoint and the caps. Empty Beta data lowers the confidence instead of failing the check | [How the CoinGecko API is used](#how-the-coingecko-api-is-used), [`server/coingecko.ts`](server/coingecko.ts) |
+| **Execution** | Works end to end on the live site, with no sign-in. Over 400 tests run on recorded CoinGecko responses with no key and no network, and every page is checked in Chromium at phone and laptop sizes for contrast, keyboard focus and reduced motion. CI scans every commit for secrets, and a scan of the whole history is clean. A fresh clone runs from this README | [Run it yourself](#run-it-yourself), [the CI runs](https://github.com/pimcabanlit/cleantape/actions) |
+| **Solana integration** | Every answer is about a Solana token: its pools on Solana DEXes, its trades and its holders' accounts, each linked to Solscan. The wallet check reads any Solana address through CoinGecko's Solana wallet data, or connects a Wallet Standard wallet read-only with `@solana/kit` | [How Solana is used](#how-solana-is-used), [JUP's check](https://cleantape.vercel.app/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN) |
+| **Design and demo** | The tape's and each check's title is its finding, in a plain sentence. The two answers come first and the detail after. The look was chosen from three directions, and every page is checked for WCAG AA contrast | [The 3-minute demo video](https://youtu.be/aEaOzP3TRuQ), the screenshots in this README, [docs/look-and-feel.md](docs/look-and-feel.md) |
+| **Original** (track lens) | Reads the trading behind the volume and the holders against the pools' depth, together. Market makers, arbitrage bots and split orders are set aside and named, so normal Jupiter routing isn't flagged. Wallets that never bought on the market are shown apart and never called insiders | [The two answers](#the-two-answers), [docs/methodology.md](docs/methodology.md) |
+| **Accurate** (track lens) | A validation set whose expected answers were written on Dec 6, before any scoring: 14 of 17 answers right, with the misses shown and explained. No deep control (JUP, BONK, SOL/USDC) is flagged. A forward test locks each day's tape before its outcome, with an OpenTimestamps proof anchored in Bitcoin, and grades it 72 hours later; the result is published whatever it shows. The final result over Dec 9, 10 and 11 (56 tokens with an exit ratio) finds no clear link between the exit ratio and the fall. Where data is missing, the answer says so instead of guessing | [The Method page](https://cleantape.vercel.app/method), [docs/validation.md](docs/validation.md), [docs/forward-test.md](docs/forward-test.md) |
+| **Shareable** (track lens) | Every check and every tape has a link that unfurls as a 1200 × 630 card. The X post is filled in with the finding, the attribution and "not financial advice", and is posted only by you | The share bar on any token page or tape |
+
+The listing's rules: CleanTape was built from scratch from Dec 1 (the commit history shows it), not from
+a Builder Kit recipe (how it differs: [docs/concept.md](docs/concept.md#positioning)). No key is in the
+repository, and CI runs gitleaks on every commit. Every number shown comes from code over CoinGecko data,
+and the sample wallet is labelled as one.
 
 ## How the CoinGecko API is used
 
@@ -149,25 +125,29 @@ once per graded token, through CoinGecko's MCP connector rather than the app ([d
   `@solana/kit-plugin-wallet` and `@solana/react` (`@solana/kit` 8), and uses only the connected public
   address. Nothing is signed, and no private key or seed phrase is ever asked for.
 
-## Privacy
+## How accurate is it
 
-- CleanTape has no accounts and asks for no email.
-- A random visitor ID in a cookie counts the day's checks for the caps, and is kept for a day.
-- Page views are counted with Vercel Web Analytics, which sets no cookie and keeps no IP address. It
-  records the page (with any `utm_` tag, nothing else from the link), the referrer, the country, and the
-  browser and device type.
-- A checked wallet address is sent to CoinGecko to read its holdings. It is kept only in the cache, under
-  a one-way hash, for 10 minutes. It is never logged, and the results are not stored with it. The page
-  sends the address in a POST body, never in a link.
+- **The validation set: 14 of 17 answers right.** Twelve Solana tokens with known stories: drained
+  pools, micro-trades, look-alike mints, bots, and deep markets that must not raise an alarm. What
+  CleanTape should say about each was written on Dec 6, before it computed anything. Each token was then
+  scored on recordings of CoinGecko's data. There were two misses and one unclear answer, and the
+  Method page shows them first-class, with why
+  ([docs/validation.md](docs/validation.md)).
+- **The forward test, finished.** Each day's production tape was copied into
+  [`forward-test/`](forward-test) before anyone could know what happened next. The tapes of Dec 9, 10 and
+  11 were graded 72 hours later against each token's price, by rules written down before the first grade
+  ([docs/forward-test.md](docs/forward-test.md)). The main question: does a higher exit ratio go with a
+  bigger fall? The result is on the Method page whatever it shows. **The final result, Dec 9, 10 and 11
+  (59 tokens graded): no clear link.** Spearman's correlation is +0.02 across the 56 with an exit ratio
+  (one-sided p 0.57, where support needed a negative correlation under 0.05), and 4 of the 41 tokens
+  called thin fell by more than half within 72 hours, against 2 of the 14 called tight or deep. A thin exit
+  is a risk, not a forecast. Each lock also has an
+  [OpenTimestamps](https://opentimestamps.org) proof anchored in Bitcoin, so anyone can check it existed
+  before its outcome without trusting this repository.
+- **Every formula and threshold** is in [docs/methodology.md](docs/methodology.md), with its known false
+  positives.
 
-## How CleanTape differs
-
-| Tool | Its question | CleanTape |
-| --- | --- | --- |
-| Screeners (DEX Screener, Birdeye, GeckoTerminal) | Show volume, trades, holders and liquidity as numbers | Says what the numbers mean: who is trading, and whether the pools could absorb the holders |
-| Token safety checkers (RugCheck and similar) | Check the contract: who can mint or freeze, the LP lock, top-holder share | Reads the market itself: the trades, and the holders' positions against every pool's depth |
-| Holder scanners | Who really holds a new memecoin, ending in a score and a verdict | Reads the trading as well as the holders, sets market makers and arbitrage aside, and gives two answers with evidence instead of a verdict |
-| The Builder Kit's `trading-screener` recipe | Scores tokens and ends in Buy / Watch / Avoid | No trade call, a different question, no shared code |
+![The Method page's scorecard, misses included](docs/screenshots/method-scorecard.jpg)
 
 ## Run it yourself
 
@@ -207,6 +187,17 @@ variables, never with a `VITE_` prefix.
   of the repo checking that only `server/coingecko.ts` touches the API or the key.
 
 ![A share card, drawn from a stored check](docs/screenshots/share-card.jpg)
+
+## Privacy
+
+- CleanTape has no accounts and asks for no email.
+- A random visitor ID in a cookie counts the day's checks for the caps, and is kept for a day.
+- Page views are counted with Vercel Web Analytics, which sets no cookie and keeps no IP address. It
+  records the page (with any `utm_` tag, nothing else from the link), the referrer, the country, and the
+  browser and device type.
+- A checked wallet address is sent to CoinGecko to read its holdings. It is kept only in the cache, under
+  a one-way hash, for 10 minutes. It is never logged, and the results are not stored with it. The page
+  sends the address in a POST body, never in a link.
 
 ## Not financial advice
 
