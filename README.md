@@ -6,12 +6,26 @@ CleanTape answers those two questions for any Solana token from CoinGecko's onch
 comes with its numbers, its time window, its confidence and links to the trades and wallets behind it.
 Every morning it checks the day's trending Solana tokens.
 
-**Live:** https://cleantape.vercel.app · free, no sign-in, no wallet needed
+**[Live site](https://cleantape.vercel.app)** ·
+**[Check a token](https://cleantape.vercel.app/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)** ·
+**[Wallet check](https://cleantape.vercel.app/wallet)** ·
+**[Scorecard](https://cleantape.vercel.app/method#scorecard)** ·
+**[Forward test](https://cleantape.vercel.app/method#forward-test)** ·
+**[Demo video (2:58)](https://youtu.be/aEaOzP3TRuQ)** ·
+[Methodology](docs/methodology.md) ·
+[Validation set](docs/validation.md) ·
+[Forward test rules](docs/forward-test.md)
 
-**Demo video (3 minutes):** https://youtu.be/aEaOzP3TRuQ
+[![checks](https://github.com/pimcabanlit/cleantape/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/pimcabanlit/cleantape/actions/workflows/checks.yml)
+[![Solana: mainnet, read-only](https://img.shields.io/badge/Solana-mainnet%2C%20read--only-9945FF?logo=solana&logoColor=white)](#how-solana-is-used)
+[![data by: CoinGecko API](https://img.shields.io/badge/data%20by-CoinGecko%20API-8DC63F)](#how-the-coingecko-api-is-used)
+[![validation: 14 of 17 right](https://img.shields.io/badge/validation-14%20of%2017%20right-61FEC3)](docs/validation.md)
+[![forward test: final, no clear link](https://img.shields.io/badge/forward%20test-final%2C%20no%20clear%20link-302B63)](docs/forward-test.md)
+[![Long Tail: Analytics, Data & Media](https://img.shields.io/badge/Long%20Tail-Analytics%2C%20Data%20%26%20Media-0F0C29)](https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data)
 
-An entry in the **Long Tail** hackathon by CoinGecko API and Superteam Earn, Analytics, Data & Media
-track. Built from scratch during the hackathon (from Dec 1, 2026), not from the Builder Kit recipes.
+Free, no sign-in, no wallet needed. An entry in the **Long Tail** hackathon by CoinGecko API and
+Superteam Earn, Analytics, Data & Media track. Built from scratch during the hackathon (from Dec 1,
+2026), not from the Builder Kit recipes.
 
 ![Today's tape: the day's trending Solana tokens, ranked by how concentrated their trading is](docs/screenshots/todays-tape.jpg)
 
